@@ -1,0 +1,1 @@
+2026-12-06 01:33:32,986 [INFO] Starting RGB 'rgb_mobilenet_v3_small_mode_A_r256_f100' | arch=mobilenet_v3-small | mode=A (3ch) | r=256 | frac=1.00 | bs=16 (req=32) | dev=cuda | RAM=1134.9MB

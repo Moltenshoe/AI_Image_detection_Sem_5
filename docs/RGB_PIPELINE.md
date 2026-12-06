@@ -266,43 +266,42 @@ ready for Block 3.
 
 ## 8. Output organization and on-the-fly execution
 
-In accordance with project storage and non-duplication rules, the RGB pipeline operates on-the-fly during data loading:
+In accordance with project storage and non-duplication rules, the RGB pipeline operates on the fly during data loading:
 
-- **Canonical Source:** Original images reside exclusively in Block 1 (`data/processed/train/part-*.parquet`).
-- **On-the-Fly Processing:** `RGBDataset` generates Branch A (Lab local correlation maps) and Branch B (PiD YCbCr residuals) dynamically upon request during `__getitem__()`.
+- **Canonical Source:** Original images reside in Block 1 (`data/processed/train/part-*.parquet` for train; `data/defactify/data/` on demand for validation and test).
+- **On-the-Fly Processing:** `RGBDataset` (`src/rgb/dataset.py`) and `RGBSplitDataset` (`src/rgb/split_dataset.py`) generate Branch A (Lab local correlation maps) and Branch B (PiD YCbCr `s=0.2` residuals) dynamically during `__getitem__()`.
+- **Supported Resolutions & Subsets (`RGBSplitDataset`):** Resolutions `{128, 192, 224, 256}` (applied deterministically via `cv2.INTER_AREA` after canonical `256x256` preprocessing) and stratified training fractions `{0.1, 0.25, 0.5, 0.75, 1.0}`.
 - **Zero Image Duplication:** No separate `rgb_dataset` directory or persistent feature maps are created on disk.
 - **Optional Cache Support:** `src/rgb/materializer.py` remains available strictly as an optional offline caching utility (`data/rgb_cache/`), but is not invoked or required by the normal training path.
 
-## 9. Block 3 integration contract
+## 9. Block 3 integration contract & registered RGB experiments
 
+Block 2 does not train models. Block 3 consumes `RGBSplitDataset` across four input modes:
 
-Block 2 does not train models. Block 3 must be able to run these
-controlled ablations:
+| Mode | Channels | Composition |
+|---|---:|---|
+| `A` | 3 | Original RGB |
+| `B` | 6 | Original RGB + Branch A Lab maps |
+| `C` | 6 | Original RGB + Branch B PiD residual maps (`s=0.2`) |
+| `D` | 9 | Original RGB + Branch A Lab maps + Branch B PiD residual maps |
 
-  Experiment   Inputs
-  ------------ -----------------------------------
-  A            Original RGB
-  B            Original RGB + Lab maps
-  C            Original RGB + PiD map (Branch B, s=0.2)
-  D            Original RGB + Lab maps + PiD map
+### Registered RGB Models & Training/Test Entry Points
+- **Training runner:** `src/rgb/train_run.py`
+- **Test evaluation runner:** `src/rgb/test_run.py`
+- **Model architectures (`src/training/models.py`):** `MobileNetV3Classifier` (`small`), `ShuffleNetV2Classifier` (`small` = `x0_5`, `large` = `x1_5`), with first convolution adapted to 3/6/9 input channels.
+- **Finalized RGB Model Decision (DEC-016):** `MobileNetV3-Large` has been **removed from the active RGB experiment matrix**.
+  - *Registry discrepancy note:* `src/experiments/registry.py` (`build_default_registry()`) still contains 13 RGB entries including `rgb_mobilenet_v3_large_mode_D_r256_f100` alongside 12 active MobileNetV3-Small and ShuffleNetV2 experiments (`rgb_modes`: 4, `rgb_models`: 2 active + 1 deprecated, `rgb_resolutions`: 3, `rgb_fractions`: 3). Documentation treats only the 12 non-MobileNetV3-Large configurations as active RGB experiments until the registry is updated.
+- **Current RGB Execution Status:** Full-scale RGB training is **not completed** — the first run (`rgb_mobilenet_v3_small_mode_A_r256_f100`) was interrupted during execution (`outputs/experiments/rgb_run_summary.json`: `completed: 0, interrupted: 1`).
 
-Original RGB comes from Block 1; maps come from the RGB pipeline and are
-joined by sample ID.
-
-Model architecture and fusion strategy are Block 3 decisions. Do not
-blindly merge CHROMA's and CoDA's model architectures. Do not apply mRMR
-to spatial maps; assess contribution through ablations.
+Model architecture and fusion strategy are Block 3/4 decisions. Do not blindly merge CHROMA's and CoDA's model architectures. Do not apply mRMR to spatial maps; assess contribution through ablations.
 
 ## 10. Block 4 evaluation requirements
 
-Document for later implementation; do not implement evaluation here: -
-Overall metrics including ROC-AUC. - Per-generator metrics. -
-Held-out-generator evaluation. - Particular attention to DALL-E 3. -
-Per-perturbation results for perturbations present in the project test
-data. - JPEG/compression robustness. - Comparisons across all four Block
-3 ablations.
-
-Design held-out-generator protocols without data leakage.
+Evaluated via `src/rgb/test_run.py`, `src/evaluation/`, and `src/fusion/`:
+- Overall metrics: ROC-AUC, PR-AUC, balanced accuracy, precision, recall, F1, TPR at fixed FPR.
+- Per-generator metrics (`Label_B`: Real, SD2.1, SDXL, SD3, DALL-E3, Midjourney).
+- Compression/perturbation robustness and efficiency profiling.
+- Comparisons across Modes A–D, resolutions (`128, 192, 224, 256`), and training fractions (`10%, 25%, 50%, 100%`).
 
 ## 11. Research references and fidelity
 

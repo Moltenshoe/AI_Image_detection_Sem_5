@@ -1,0 +1,27 @@
+{
+  "method": "branch_f_precomputed_mrmr",
+  "fit_split": "train",
+  "manifest_path": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/data/forensic_dataset/selected/selected_features_16.json",
+  "train_samples_used": 42000,
+  "candidate_count": 111,
+  "selected_count": 16,
+  "representation": "Full_111",
+  "selected_features": [
+    "synth_r_p8_y_mean",
+    "lbp_bin_8",
+    "synth_b_p8_x_mean",
+    "lbp_std_code",
+    "synth_b_p8_y_mean",
+    "grid_h_ratio",
+    "synth_r_p8_x_mean",
+    "synth_g_p8_y_mean",
+    "lbp_bin_4",
+    "lbp_bin_0",
+    "dct_high_freq_ratio",
+    "synth_g_p8_x_mean",
+    "synth_g_fft_highfreq_ratio",
+    "dct_low_freq_ratio",
+    "synth_b_p2_x_mean",
+    "grid_strength"
+  ]
+}

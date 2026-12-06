@@ -658,8 +658,15 @@ This document defines the responsibility, inputs, outputs, public interfaces, de
 - **Public Interface:** `RGBDataset(mode="A"|"B"|"C"|"D", processed_train_dir, rgb_dir, transform, stack_channels)`.
 
 ### `src/rgb/materializer.py`
-- **Responsibility:** Production materialization engine under `data/rgb/` generating Branch A Lab and Branch B PiD ($s=0.2$) maps.
+- **Responsibility:** Optional offline caching utility (`data/rgb_cache/`) generating Branch A Lab and Branch B PiD ($s=0.2$) maps; not invoked by the normal on-the-fly training path.
 - **Public Interface:** `materialize_rgb_representations(branches, processed_train_dir, output_base_dir, max_samples, dtype, overwrite)`.
+
+### `src/rgb/split_dataset.py`
+- **Responsibility:** Split-aware (`train`, `validation`, `test`) and resolution-aware (`128, 192, 224, 256`) on-the-fly RGB dataset wrapping `SplitImageDataset` for Modes A–D (`3/6/6/9` channels).
+- **Public Interface:** `RGBSplitDataset`, `MODE_CHANNELS`.
+
+### `src/rgb/train_run.py` & `src/rgb/test_run.py`
+- **Responsibility:** Standalone one-click training and test evaluation runners for RGB CNN experiments.
 
 ### `src/rgb/__init__.py`
 - **Responsibility:** Package entrypoint exposing `RGBPipeline`, `RGBDataset`, `extract_branch_a_lab_maps`, `compute_branch_b_residual`, `compute_pid_residual`, `validate_branch_b_map`, `validate_pid_map`, `materialize_rgb_representations`, etc.
@@ -671,6 +678,32 @@ This document defines the responsibility, inputs, outputs, public interfaces, de
 - `src/rgb/tests/test_branch_a_lab.py`: 7 tests verifying CIE Lab conversion, 7x7 Pearson sliding window correlation, constant/zero window handling, $[-1, 1]$ bounds, determinism, batching, and real Defactify sample extraction.
 - `src/rgb/tests/test_branch_b_nqp.py`: 10 tests verifying seed derivation, probe contract, determinism, integer degeneracy verification, fractional input behavior, FP16 vs FP32 storage fidelity, PiD residual contract and shapes, PiD determinism, PiD non-degeneracy/density, and pipeline active Branch B integration.
 - `src/rgb/tests/test_branch_c_validation.py`: 5 tests verifying Lab maps validation, Branch B / PiD / NQP map validation, 1:1 ID alignment, read-after-write checks, and validation report generation.
-- `src/rgb/tests/run_tests.py`: Master test runner executing all **22 RGB tests**. Exit code 0.
+- `src/rgb/tests/test_dataset.py`: 8 tests verifying on-the-fly `RGBDataset` integration across Modes A–D.
+- `src/rgb/tests/run_tests.py`: Master test runner executing all **30 RGB tests**. Exit code 0.
+
+---
+
+## Block 2–4: Autoencoder (AE) & Hybrid AE v2 Pipeline (`src/ae/`)
+
+- `src/ae/dataset.py`, `src/ae/loader.py`: `AEDataset`, `RealAEDataset`, `AIAEDataset`, `AEDictAdapter`, and DataLoader factories reading directly from Block 1 images with zero duplication.
+- `src/ae/model.py`: `CAEConfig`, `ConvolutionalAutoencoder` (5-stage encoder/decoder, `[B, 256, 8, 8]` bottleneck, `2,103,779` params).
+- `src/ae/feature_extractor.py`, `src/ae/feature_dataset.py`: Frozen `MobileNetV3FeatureExtractor` (`mobilenet_v3_large` 960-d / `mobilenet_v3_small` 576-d) and resumable compact `[N, D]` feature cache (`InMemoryFeatureDataset`).
+- `src/ae/feature_model.py`: `FeatureAEConfig`, `FeatureAutoencoder` (`D -> 256 -> 128 -> 64 -> 128 -> 256 -> D`).
+- `src/ae/trainer.py`, `src/ae/feature_trainer.py`: Independent `AETrainer` and `FeatureAETrainer` with class-purity enforcement, AMP, and atomic checkpointing.
+- `src/ae/inference.py`, `src/ae/fusion.py`: `DualAEInference`, `FeatureDualAEInference`, `HybridAEInference`, `HybridDetectorBundle`, `FusionClassifier`, `split_validation_three_way`.
+- `src/ae/evaluation.py`, `src/ae/robustness.py`, `src/ae/benchmark.py`: Validation threshold selection, frozen-threshold test metrics, residual visualizations, perturbation robustness, and latency/memory benchmarking.
+- `src/ae/train_run.py`, `src/ae/test_run.py`, `src/ae/run_pipeline.py`: Standalone training/test runners and CLI orchestrator.
+
+---
+
+## Block 3–4: Experiments, Training, Fusion & Evaluation
+
+- `src/data/split_dataset.py`: `SplitImageDataset` unified split/resolution/subset dataset (`128, 192, 224, 256`; `0.1, 0.25, 0.5, 0.75, 1.0`).
+- `src/experiments/config.py`, `src/experiments/registry.py`: `ExperimentConfig` and `build_default_registry()` (44 forensic, 13 RGB [12 active + 1 deprecated MobileNetV3-Large], 5 AE/Hybrid).
+- `src/training/models.py`, `src/training/trainer.py`, `src/training/runner.py`, `src/training/forensic_features.py`, `src/training/resource_safety.py`: Forensic (`LightGBMClassifierWrapper`, `XGBoostClassifierWrapper`, `CatBoostClassifierWrapper`, `LogisticRegressionWrapper`, `TinyMLP`) and RGB (`MobileNetV3Classifier`, `ShuffleNetV2Classifier`) models, trainers, feature cache, RAM/VRAM guards, and `PREDICTION_COLUMNS` contract.
+- `src/forensics/train_run.py`, `src/forensics/test_run.py`: Standalone Forensics training and test evaluation runners.
+- `src/fusion/predictors.py`, `src/fusion/late_fusion.py`, `src/fusion/evaluation.py`, `src/fusion/cli.py`, `src/fusion/test_run.py`: Standardized prediction alignment, `ScoreCalibrator`, `EqualWeightFusion`, `LearnedWeightedFusion`, `LogisticStackingFusion`, `UnifiedLateFusionEnsemble`.
+- `src/evaluation/metrics.py`, `src/evaluation/analysis.py`, `src/evaluation/evaluator.py`, `src/evaluation/robustness.py`, `src/evaluation/comparison.py`, `src/evaluation/report.py`, `src/evaluation/test_artifacts.py`, `src/evaluation/visualizations.py`, `src/evaluation/cli.py`: Block 4 metrics, per-generator analysis, compression robustness, and standard test artifact generation.
+
 
 

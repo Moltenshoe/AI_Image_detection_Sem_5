@@ -1,0 +1,670 @@
+{
+  "experiment_id": "forensic_mlp_small_b111_r256_f100",
+  "pipeline": "forensic",
+  "feature_count": 111,
+  "feature_names": [
+    "fft_low_freq_ratio",
+    "fft_mid_freq_ratio",
+    "fft_high_freq_ratio",
+    "fft_spectral_centroid",
+    "synth_r_p2_x_mean",
+    "synth_r_p2_y_mean",
+    "synth_r_p2_d_mean",
+    "synth_r_p4_x_mean",
+    "synth_r_p4_y_mean",
+    "synth_r_p4_d_mean",
+    "synth_r_p8_x_mean",
+    "synth_r_p8_y_mean",
+    "synth_r_p8_d_mean",
+    "synth_r_fft_highfreq_ratio",
+    "synth_g_p2_x_mean",
+    "synth_g_p2_y_mean",
+    "synth_g_p2_d_mean",
+    "synth_g_p4_x_mean",
+    "synth_g_p4_y_mean",
+    "synth_g_p4_d_mean",
+    "synth_g_p8_x_mean",
+    "synth_g_p8_y_mean",
+    "synth_g_p8_d_mean",
+    "synth_g_fft_highfreq_ratio",
+    "synth_b_p2_x_mean",
+    "synth_b_p2_y_mean",
+    "synth_b_p2_d_mean",
+    "synth_b_p4_x_mean",
+    "synth_b_p4_y_mean",
+    "synth_b_p4_d_mean",
+    "synth_b_p8_x_mean",
+    "synth_b_p8_y_mean",
+    "synth_b_p8_d_mean",
+    "synth_b_fft_highfreq_ratio",
+    "LL3_energy",
+    "LL3_entropy",
+    "LH3_energy",
+    "LH3_absmean",
+    "LH3_entropy",
+    "HL3_energy",
+    "HL3_absmean",
+    "HL3_entropy",
+    "HH3_energy",
+    "HH3_absmean",
+    "HH3_entropy",
+    "LH2_energy",
+    "LH2_absmean",
+    "LH2_entropy",
+    "HL2_energy",
+    "HL2_absmean",
+    "HL2_entropy",
+    "HH2_energy",
+    "HH2_absmean",
+    "HH2_entropy",
+    "LH1_energy",
+    "LH1_absmean",
+    "LH1_entropy",
+    "HL1_energy",
+    "HL1_absmean",
+    "HL1_entropy",
+    "HH1_energy",
+    "HH1_absmean",
+    "HH1_entropy",
+    "detail_energy_ratio",
+    "lbp_bin_0",
+    "lbp_bin_1",
+    "lbp_bin_2",
+    "lbp_bin_3",
+    "lbp_bin_4",
+    "lbp_bin_5",
+    "lbp_bin_6",
+    "lbp_bin_7",
+    "lbp_bin_8",
+    "lbp_bin_nonuniform",
+    "lbp_entropy",
+    "lbp_uniformity",
+    "lbp_dominant_bin",
+    "lbp_mean_code",
+    "lbp_std_code",
+    "lbp_nonuniform_ratio",
+    "mfr_absmean",
+    "mfr_std",
+    "mfr_energy",
+    "mfr_kurtosis",
+    "mfr_entropy",
+    "dct_ac_mean_abs",
+    "dct_ac_energy",
+    "dct_ac_kurtosis",
+    "dct_sparsity_ratio",
+    "dct_low_freq_ratio",
+    "dct_mid_freq_ratio",
+    "dct_high_freq_ratio",
+    "dct_anisotropy",
+    "dct_benford_ssd",
+    "dct_block_var_mean",
+    "ela_q95_mean",
+    "ela_q90_mean",
+    "ela_q75_mean",
+    "ela_q60_mean",
+    "ela_q90_energy",
+    "ela_slope_q90_q75",
+    "ela_ratio_q90_q75",
+    "ela_q90_gini",
+    "phase_corr_q90",
+    "phase_corr_q75",
+    "phase_diff_energy_q90",
+    "phase_hf_stability_q90",
+    "grid_h_ratio",
+    "grid_v_ratio",
+    "grid_strength",
+    "grid_anisotropy"
+  ],
+  "split": "validation",
+  "validation_protocol": "standard_val",
+  "frozen_threshold": 0.5098159611225128,
+  "threshold_selection": {
+    "threshold": 0.5098159611225128,
+    "criterion": "balanced_accuracy",
+    "validation_criterion_value": 0.49622222222222223,
+    "split": "validation"
+  },
+  "metrics": {
+    "num_samples": 2700,
+    "threshold": 0.5098159611225128,
+    "accuracy": 0.4922222222222222,
+    "balanced_accuracy": 0.49622222222222223,
+    "precision": 0.8311981914091937,
+    "recall": 0.4902222222222222,
+    "f1_score": 0.6167179200447303,
+    "roc_auc": 0.4803318518518518,
+    "pr_auc": 0.8271237747866994,
+    "tpr_at_1pct_fpr": 0.0,
+    "tpr_at_5pct_fpr": 0.0,
+    "fpr_real": 0.49777777777777776,
+    "fnr_ai": 0.5097777777777778,
+    "confusion_matrix": {
+      "tn": 226,
+      "fp": 224,
+      "fn": 1147,
+      "tp": 1103,
+      "matrix": [
+        [
+          226,
+          224
+        ],
+        [
+          1147,
+          1103
+        ]
+      ]
+    }
+  },
+  "real_vs_ai": {
+    "real": {
+      "count": 1500,
+      "accuracy": 0.9393333333333334,
+      "error_rate": 0.06066666666666667,
+      "score_stats": {
+        "count": 1500,
+        "mean": 0.16496924944575775,
+        "std": 0.26044061639871996,
+        "median": 0.044330211356282234,
+        "q25": 0.008230775594711304,
+        "q75": 0.17309116199612617
+      }
+    },
+    "ai": {
+      "count": 7500,
+      "accuracy": 0.9581333333333333,
+      "error_rate": 0.04186666666666667,
+      "score_stats": {
+        "count": 7500,
+        "mean": 0.9715671152477463,
+        "std": 0.1003354126059411,
+        "median": 0.9986380934715271,
+        "q25": 0.9916829317808151,
+        "q75": 0.9997542500495911
+      }
+    }
+  },
+  "per_generator": [
+    {
+      "generator_name": "DALL-E3",
+      "label_a": 1,
+      "count": 1500,
+      "accuracy": 0.974,
+      "mean_score": 0.9787201396177212,
+      "roc_auc_vs_real": 0.9914244444444443,
+      "pr_auc_vs_real": 0.9902047422582287
+    },
+    {
+      "generator_name": "Midjourney",
+      "label_a": 1,
+      "count": 1500,
+      "accuracy": 0.986,
+      "mean_score": 0.9873307276368141,
+      "roc_auc_vs_real": 0.9941046666666666,
+      "pr_auc_vs_real": 0.9923823751377526
+    },
+    {
+      "generator_name": "Real",
+      "label_a": 0,
+      "count": 1500,
+      "accuracy": 0.9393333333333334,
+      "mean_score": 0.16496924944575775,
+      "roc_auc_vs_real": NaN,
+      "pr_auc_vs_real": NaN
+    },
+    {
+      "generator_name": "SD2.1",
+      "label_a": 1,
+      "count": 1500,
+      "accuracy": 0.864,
+      "mean_score": 0.9178019007717569,
+      "roc_auc_vs_real": 0.9722404444444445,
+      "pr_auc_vs_real": 0.9643562996058312
+    },
+    {
+      "generator_name": "SD3",
+      "label_a": 1,
+      "count": 1500,
+      "accuracy": 0.9746666666666667,
+      "mean_score": 0.980242466668288,
+      "roc_auc_vs_real": 0.9921582222222222,
+      "pr_auc_vs_real": 0.9917490056305308
+    },
+    {
+      "generator_name": "SDXL",
+      "label_a": 1,
+      "count": 1500,
+      "accuracy": 0.992,
+      "mean_score": 0.9937403415441513,
+      "roc_auc_vs_real": 0.9971211111111112,
+      "pr_auc_vs_real": 0.9967950928716931
+    }
+  ],
+  "error_analysis": {
+    "false_positive_count": 91,
+    "false_negative_count": 314,
+    "top_false_positives": [
+      {
+        "sample_idx": 4773,
+        "image_id": "validation_004773",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.9998966455459595
+      },
+      {
+        "sample_idx": 4674,
+        "image_id": "validation_004674",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.9997568726539612
+      },
+      {
+        "sample_idx": 102,
+        "image_id": "validation_000102",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.9986826777458191
+      },
+      {
+        "sample_idx": 866,
+        "image_id": "validation_000866",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.997495710849762
+      },
+      {
+        "sample_idx": 536,
+        "image_id": "validation_000536",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.9963961243629456
+      },
+      {
+        "sample_idx": 1677,
+        "image_id": "validation_001677",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.9963273406028748
+      },
+      {
+        "sample_idx": 6116,
+        "image_id": "validation_006116",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.9946905970573425
+      },
+      {
+        "sample_idx": 7116,
+        "image_id": "validation_007116",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.9937812685966492
+      },
+      {
+        "sample_idx": 2646,
+        "image_id": "validation_002646",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.9936599135398865
+      },
+      {
+        "sample_idx": 342,
+        "image_id": "validation_000342",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.9909681677818298
+      },
+      {
+        "sample_idx": 8761,
+        "image_id": "validation_008761",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.9904798865318298
+      },
+      {
+        "sample_idx": 40,
+        "image_id": "validation_000040",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.9900252819061279
+      },
+      {
+        "sample_idx": 7733,
+        "image_id": "validation_007733",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.9890672564506531
+      },
+      {
+        "sample_idx": 8634,
+        "image_id": "validation_008634",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.9883328080177307
+      },
+      {
+        "sample_idx": 7476,
+        "image_id": "validation_007476",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.9853466749191284
+      },
+      {
+        "sample_idx": 2848,
+        "image_id": "validation_002848",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.9846038222312927
+      },
+      {
+        "sample_idx": 1645,
+        "image_id": "validation_001645",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.9843127131462097
+      },
+      {
+        "sample_idx": 8032,
+        "image_id": "validation_008032",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.9798575043678284
+      },
+      {
+        "sample_idx": 3784,
+        "image_id": "validation_003784",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.9792042970657349
+      },
+      {
+        "sample_idx": 8386,
+        "image_id": "validation_008386",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.9757970571517944
+      },
+      {
+        "sample_idx": 5187,
+        "image_id": "validation_005187",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.9745757579803467
+      },
+      {
+        "sample_idx": 5253,
+        "image_id": "validation_005253",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.9726758003234863
+      },
+      {
+        "sample_idx": 3794,
+        "image_id": "validation_003794",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.9717105627059937
+      },
+      {
+        "sample_idx": 4982,
+        "image_id": "validation_004982",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.969525158405304
+      },
+      {
+        "sample_idx": 7322,
+        "image_id": "validation_007322",
+        "label_a": 0,
+        "label_b": 0,
+        "generator_name": "Real",
+        "score": 0.9691458940505981
+      }
+    ],
+    "top_false_negatives": [
+      {
+        "sample_idx": 581,
+        "image_id": "validation_000581",
+        "label_a": 1,
+        "label_b": 3,
+        "generator_name": "SD3",
+        "score": 0.02433338761329651
+      },
+      {
+        "sample_idx": 345,
+        "image_id": "validation_000345",
+        "label_a": 1,
+        "label_b": 4,
+        "generator_name": "DALL-E3",
+        "score": 0.04336759075522423
+      },
+      {
+        "sample_idx": 8173,
+        "image_id": "validation_008173",
+        "label_a": 1,
+        "label_b": 1,
+        "generator_name": "SD2.1",
+        "score": 0.05295109748840332
+      },
+      {
+        "sample_idx": 6410,
+        "image_id": "validation_006410",
+        "label_a": 1,
+        "label_b": 4,
+        "generator_name": "DALL-E3",
+        "score": 0.05726418271660805
+      },
+      {
+        "sample_idx": 4566,
+        "image_id": "validation_004566",
+        "label_a": 1,
+        "label_b": 1,
+        "generator_name": "SD2.1",
+        "score": 0.0575905479490757
+      },
+      {
+        "sample_idx": 7372,
+        "image_id": "validation_007372",
+        "label_a": 1,
+        "label_b": 1,
+        "generator_name": "SD2.1",
+        "score": 0.058201104402542114
+      },
+      {
+        "sample_idx": 7933,
+        "image_id": "validation_007933",
+        "label_a": 1,
+        "label_b": 1,
+        "generator_name": "SD2.1",
+        "score": 0.06210556626319885
+      },
+      {
+        "sample_idx": 4957,
+        "image_id": "validation_004957",
+        "label_a": 1,
+        "label_b": 3,
+        "generator_name": "SD3",
+        "score": 0.07383615523576736
+      },
+      {
+        "sample_idx": 1418,
+        "image_id": "validation_001418",
+        "label_a": 1,
+        "label_b": 1,
+        "generator_name": "SD2.1",
+        "score": 0.07679738849401474
+      },
+      {
+        "sample_idx": 495,
+        "image_id": "validation_000495",
+        "label_a": 1,
+        "label_b": 1,
+        "generator_name": "SD2.1",
+        "score": 0.08010364323854446
+      },
+      {
+        "sample_idx": 1464,
+        "image_id": "validation_001464",
+        "label_a": 1,
+        "label_b": 1,
+        "generator_name": "SD2.1",
+        "score": 0.08142934739589691
+      },
+      {
+        "sample_idx": 2928,
+        "image_id": "validation_002928",
+        "label_a": 1,
+        "label_b": 4,
+        "generator_name": "DALL-E3",
+        "score": 0.09700242429971695
+      },
+      {
+        "sample_idx": 3925,
+        "image_id": "validation_003925",
+        "label_a": 1,
+        "label_b": 3,
+        "generator_name": "SD3",
+        "score": 0.10542536526918411
+      },
+      {
+        "sample_idx": 8550,
+        "image_id": "validation_008550",
+        "label_a": 1,
+        "label_b": 1,
+        "generator_name": "SD2.1",
+        "score": 0.10741683095693588
+      },
+      {
+        "sample_idx": 3562,
+        "image_id": "validation_003562",
+        "label_a": 1,
+        "label_b": 4,
+        "generator_name": "DALL-E3",
+        "score": 0.10761000216007233
+      },
+      {
+        "sample_idx": 2271,
+        "image_id": "validation_002271",
+        "label_a": 1,
+        "label_b": 3,
+        "generator_name": "SD3",
+        "score": 0.1098976582288742
+      },
+      {
+        "sample_idx": 4712,
+        "image_id": "validation_004712",
+        "label_a": 1,
+        "label_b": 1,
+        "generator_name": "SD2.1",
+        "score": 0.11038774996995926
+      },
+      {
+        "sample_idx": 8540,
+        "image_id": "validation_008540",
+        "label_a": 1,
+        "label_b": 1,
+        "generator_name": "SD2.1",
+        "score": 0.11603576689958572
+      },
+      {
+        "sample_idx": 5428,
+        "image_id": "validation_005428",
+        "label_a": 1,
+        "label_b": 1,
+        "generator_name": "SD2.1",
+        "score": 0.13351808488368988
+      },
+      {
+        "sample_idx": 2006,
+        "image_id": "validation_002006",
+        "label_a": 1,
+        "label_b": 2,
+        "generator_name": "SDXL",
+        "score": 0.13914072513580322
+      },
+      {
+        "sample_idx": 379,
+        "image_id": "validation_000379",
+        "label_a": 1,
+        "label_b": 4,
+        "generator_name": "DALL-E3",
+        "score": 0.14982153475284576
+      },
+      {
+        "sample_idx": 6077,
+        "image_id": "validation_006077",
+        "label_a": 1,
+        "label_b": 1,
+        "generator_name": "SD2.1",
+        "score": 0.15248703956604004
+      },
+      {
+        "sample_idx": 2671,
+        "image_id": "validation_002671",
+        "label_a": 1,
+        "label_b": 1,
+        "generator_name": "SD2.1",
+        "score": 0.15626266598701477
+      },
+      {
+        "sample_idx": 8200,
+        "image_id": "validation_008200",
+        "label_a": 1,
+        "label_b": 1,
+        "generator_name": "SD2.1",
+        "score": 0.16104629635810852
+      },
+      {
+        "sample_idx": 1103,
+        "image_id": "validation_001103",
+        "label_a": 1,
+        "label_b": 1,
+        "generator_name": "SD2.1",
+        "score": 0.17384561896324158
+      }
+    ]
+  },
+  "efficiency": {
+    "params_total": 9473,
+    "params_trainable": 9473,
+    "checkpoint_size_mb": 0.1436,
+    "macs": 9184,
+    "flops": 18368,
+    "inference_ms_per_img": 0.0018,
+    "throughput_img_per_sec": 550682.59,
+    "device": "cpu"
+  },
+  "robustness": null,
+  "plots": {
+    "loss_curves": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/experiments/forensic_mlp_small_b111_r256_f100/plots/loss_curves.png",
+    "roc_curve": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/experiments/forensic_mlp_small_b111_r256_f100/plots/val_roc_curve.png",
+    "pr_curve": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/experiments/forensic_mlp_small_b111_r256_f100/plots/val_pr_curve.png",
+    "confusion_matrix": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/experiments/forensic_mlp_small_b111_r256_f100/plots/val_confusion_matrix.png",
+    "score_distribution": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/experiments/forensic_mlp_small_b111_r256_f100/plots/val_score_distribution.png",
+    "per_generator": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/experiments/forensic_mlp_small_b111_r256_f100/plots/val_per_generator.png"
+  },
+  "threshold_selection_partition": "threshold_sel_2700"
+}

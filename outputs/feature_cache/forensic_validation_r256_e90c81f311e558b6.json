@@ -1,0 +1,25 @@
+{
+  "feature_cache_key": "e90c81f311e558b6",
+  "split": "validation",
+  "resolution": 256,
+  "preprocessing_version": "v2",
+  "feature_names": [
+    "lbp_bin_0",
+    "lbp_bin_1",
+    "lbp_bin_2",
+    "lbp_bin_3",
+    "lbp_bin_4",
+    "lbp_bin_5",
+    "lbp_bin_6",
+    "lbp_bin_7",
+    "lbp_bin_8",
+    "lbp_bin_nonuniform",
+    "lbp_entropy",
+    "lbp_uniformity",
+    "lbp_dominant_bin",
+    "lbp_mean_code",
+    "lbp_std_code",
+    "lbp_nonuniform_ratio"
+  ],
+  "num_samples": 9000
+}

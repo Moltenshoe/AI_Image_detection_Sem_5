@@ -1,0 +1,3 @@
+2026-12-05 23:11:20,324 [INFO] Starting Forensics experiment 'forensic_xgb_default_b111_r256_f75' | arch=xgboost | rep=Full_111 | budget=111 | frac=0.75 | seed=42 | RAM=1621.8 MB
+2026-12-05 23:11:20,569 [INFO] Data verified: train=31500 (real=5250, ai=26250) | val=9000 (real=1500, ai=7500) | features=111 | RAM=1694.8 MB
+2026-12-05 23:11:21,714 [INFO] Completed 'forensic_xgb_default_b111_r256_f75' in 1.39s | val_roc_auc=0.4924 | thr=0.8315 | RAM=1662.5 MB

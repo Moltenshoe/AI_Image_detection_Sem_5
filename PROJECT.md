@@ -4,7 +4,7 @@
 
 ## 1. Project Status
 
-**Current phase:** Block 2 — Image Analysis COMPLETE (Forensic Feature Bank materialized, RGB Pipeline finalized with active on-the-fly PiD YCbCr s=0.2 residual extraction and Lab local correlation maps per DEC-014/DEC-015, zero redundant image datasets; 142/142 tests PASS).
+**Current phase:** Block 1 & Block 2 complete (Forensics, RGB on-the-fly, and AE data interface); Block 3 & Block 4 frameworks implemented (`src/experiments/`, `src/training/`, `src/ae/`, `src/fusion/`, `src/evaluation/`); **44/44 Forensics validation experiments completed** (`outputs/experiments/`); RGB full-scale training interrupted on first run (`rgb_mobilenet_v3_small_mode_A_r256_f100`); AE full-scale training, Late Fusion calibration, and 45,000-image Test evaluations remain pending.
 
 
 This document describes the current project state.
@@ -126,9 +126,9 @@ data/defactify/
 
 ### Current Processed Status
 
-- **Block 1 Processed Dataset:** Currently materialized for the **train split only** (42,000 images at `data/processed/train/`).
-- **Block 2 Forensic Dataset:** Materialized for the **train split only** (42,000 rows × 111 canonical forensic features at `data/forensic_dataset/features.parquet`).
-- **Validation & Test Splits:** Will be deterministically processed and materialized from the raw Defactify validation (9,000) and test (45,000) splits later, after Block 2 is fully finalized.
+- **Block 1 Processed Dataset:** Materialized for the **train split** (42,000 images at `data/processed/train/`). Validation (9,000) and test (45,000) are preprocessed identically on demand from `data/defactify/data/` via `SplitImageDataset` / `DefactifyDataset` (DEC-009).
+- **Block 2 Forensic Dataset:** Materialized for the **train split** (42,000 rows × 111 canonical forensic features at `data/forensic_dataset/features.parquet`). Validation and test forensic features are extracted and cached on demand under `outputs/feature_cache/`.
+- **Block 2 RGB & AE Interfaces:** Operate on the fly directly from Block 1 images (`RGBSplitDataset`, `AEDataset`) with zero duplicate image datasets.
 
 ---
 
@@ -287,62 +287,61 @@ data/forensic_dataset/
 
 ---
 
-# 13. Models (Block 3 — Planned, Not Started)
+# 13. Models (Block 3 — Implemented; Partial Execution)
 
-Block 3 is planned to consume the persistent outputs of Block 2:
+Block 3 consumes the independent Block 2 outputs/interfaces (`src/forensics/train_run.py`, `src/rgb/train_run.py`, `src/ae/train_run.py`):
 
-## Forensic Models
-- **Primary:** LightGBM (tabular gradient-boosted decision trees).
-- **Secondary:** Tiny MLP (compact neural model for nonlinear interaction comparison).
+## Forensic Models (`src/training/models.py`)
+- **Models:** LightGBM (`small`, `large`), XGBoost, CatBoost, Logistic Regression, TinyMLP (`small`, `large`).
+- **Status:** **44/44** registered forensic experiments completed (validation results and predictions saved under `outputs/experiments/`).
 
-## RGB Models
-- Candidate lightweight CNNs: MobileNetV3-Small, ShuffleNetV2.
+## RGB Models (`src/training/models.py`)
+- **Active RGB Matrix:** MobileNetV3-Small, ShuffleNetV2 (`small` = `x0_5`, `large` = `x1_5`) across Modes A–D (`3/6/6/9` channels), resolutions `{128, 192, 224, 256}`, and fractions `{0.1, 0.25, 0.5, 1.0}`. (`MobileNetV3-Large` removed per DEC-016; `src/experiments/registry.py` still contains 1 deprecated entry.)
+- **Status:** **Not completed** — first full-scale run (`rgb_mobilenet_v3_small_mode_A_r256_f100`) was interrupted during execution.
 
-## Fusion
-- Optional feature-level or decision-level fusion will be evaluated only after independent baselines are established.
+## Dual Autoencoders & Hybrid AE v2 (`src/ae/`)
+- **Models:** Independent Real & AI Pixel CAEs (`ConvolutionalAutoencoder`), frozen MobileNetV3 feature extractor (`mobilenet_v3_large` 960-d / `mobilenet_v3_small` 576-d) + Real & AI `FeatureAutoencoder`, and Hybrid AE v2 `FusionClassifier`.
+- **Status:** Implemented and unit-tested; full-scale training not yet executed.
 
----
-
-# 14. Evaluation Metrics (Block 4 — Planned, Not Started)
-
-Planned evaluation metrics:
-- ROC-AUC, PR-AUC, F1, TPR at fixed FPR (e.g. FPR=0.01, 0.05).
-- Per-generator AUC, mean generator AUC, worst-generator AUC.
-- Efficiency: feature count, model size, parameter count, FLOPs, inference runtime, RAM usage.
+## Late Fusion (`src/fusion/`)
+- **Design:** Post-hoc decision-level fusion (`equal_weight`, `learned_weighted`, `logistic_stacking`) with `ScoreCalibrator`, operating strictly on `fusion_cal` (2,700 val) and `threshold_sel` (2,700 val) after independent model predictions are available.
 
 ---
 
-# 15. Generator Generalization Protocol (Planned)
+# 14. Evaluation Metrics (Block 4 — Implemented; Full Test Pending)
 
-Generator-disjoint evaluation (leave-one-generator-out) across the five Defactify AI generators:
-- Train: real + four AI generators.
-- Test: real + one held-out AI generator.
-- Rotated across all five generators to measure generalization to unseen architectures.
+Implemented in `src/evaluation/` and `src/*/test_run.py`:
+- ROC-AUC, PR-AUC, balanced accuracy, precision, recall, F1, TPR@1%FPR, TPR@5%FPR, FPR(real), FNR(AI).
+- Per-generator analysis (`Label_B`: Real, SD2.1, SDXL, SD3, DALL-E3, Midjourney).
+- Efficiency: feature count, parameter count, model size, latency, RAM/RSS, CUDA VRAM.
 
 ---
 
-# 16. Compression Robustness Protocol (Planned)
+# 15. Generator Generalization Protocol (Protocol Defined)
 
-Symmetric JPEG evaluation grid:
+Generator-disjoint evaluation (leave-one-generator-out) across the five Defactify AI generators remains a protocol design for measuring unseen-generator generalization (not yet executed in full-scale training).
+
+---
+
+# 16. Compression Robustness Protocol (Implemented; Sweep Pending)
+
+Symmetric JPEG evaluation grid implemented in `src/evaluation/robustness.py`:
 ```text
 Clean, Q95, Q80, Q60, Q40, Q20
 ```
-Applied symmetrically to real and AI images to evaluate degradation of forensic vs. RGB representations.
+Full-scale robustness sweeps across trained models remain pending.
 
 ---
 
-# 17. Planned Research Pipeline & Future Extension Path
-
-The intended project progression is:
+# 17. Research Pipeline & Next Steps
 
 ```text
-1. Complete and freeze the RGB pipeline (Block 2).
-2. Finalize Block 2 closeout.
-3. Generate deterministic Block 1 validation (9k) and test (45k) processed splits.
-4. Generate corresponding Block 2 validation and test forensic datasets.
-5. Train and compare planned forensic (LightGBM, Tiny MLP) and RGB models (Block 3).
-6. Perform Block 4 experiments (data budgets, feature budgets 8..111, model complexity, generator-disjoint generalization, compression robustness).
-7. Future research extensions (larger feature banks, additional evidence families, dynamic/image-conditioned routing).
+1. Complete Block 1 & Block 2 (Forensics, RGB, AE data interface) [DONE]
+2. Run Forensics validation experiments (44/44)                  [DONE]
+3. Audit/optimize training runtime & complete RGB CNN training    [PENDING]
+4. Execute full-scale AE / Hybrid AE v2 training                  [PENDING]
+5. Run untouched 45,000-image test evaluations & Late Fusion      [PENDING]
+6. Execute Block 4 compression robustness & generator-disjoint    [PENDING]
 ```
 
 ---
@@ -372,15 +371,19 @@ The intended project progression is:
 - Block 2 RGB test suite verified: **30/30 PASS** (`src/rgb/tests/run_tests.py`), including on-the-fly `RGBDataset` integration across all four ablation configurations.
 - Total repository test suite: **142/142 PASS** (Block 1: 23, Forensics: 89, RGB: 30).
 
+- Block 2 AE data interface (`src/ae/dataset.py`, `src/ae/loader.py`) and Dual AE / Hybrid AE v2 pipeline (`src/ae/`) implemented and unit-tested (`src/ae/tests/`).
+- Experiment registry (`src/experiments/`), training framework (`src/training/`), late fusion (`src/fusion/`), and Block 4 evaluation framework (`src/evaluation/`) implemented and unit-tested (`tests/`).
+- Forensics Block 3 validation runs: **44/44 registered experiments completed** (`outputs/experiments/forensic_*`).
+
 ---
 
 # 19. Current Pending Work
 
-1. Generate deterministic Block 1 validation (9,000) and test (45,000) processed datasets.
-2. Generate corresponding Block 2 validation and test forensic datasets.
-3. Implement Block 3 forensic models (LightGBM, Tiny MLP) and RGB baseline models.
-4. Conduct Block 4 experiments (training data budgets, feature budgets, generator-disjoint evaluation, compression robustness, efficiency).
-5. Future Research Extensions (larger feature banks, additional evidence families, dynamic feature routing).
+1. Remove deprecated `rgb_mobilenet_v3_large_mode_D_r256_f100` entry from `src/experiments/registry.py` (DEC-016).
+2. Audit and optimize training/testing runtime and complete full-scale RGB CNN training (`src/rgb/train_run.py`).
+3. Execute full-scale AE / Hybrid AE v2 training (`src/ae/train_run.py`).
+4. Execute untouched 45,000-image test evaluations (`src/forensics/test_run.py`, `src/rgb/test_run.py`, `src/ae/test_run.py`) and Late Fusion calibration/testing (`src/fusion/cli.py`, `src/fusion/test_run.py`).
+5. Execute Block 4 compression robustness sweeps and generator-disjoint evaluations.
 
 
 

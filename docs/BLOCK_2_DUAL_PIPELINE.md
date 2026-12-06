@@ -1,32 +1,34 @@
-# Block 2 — Dual Image Analysis Pipeline
+# Block 2 — Three-Pathway Image Analysis Architecture
 
 ## Purpose
 
-Block 2 transforms the canonical images produced by Block 1 into the two representations consumed by Block 3:
+Block 2 transforms or exposes the canonical Block 1 images (`256 x 256` RGB `uint8`) through **three independent pathways**, each with its own data interface and output contract for Block 3:
 
-1. forensic dataset
-2. RGB dataset
+1. **Forensic Pipeline (`src/forensics/`)** — extracts and selects handcrafted low-level forensic features.
+2. **RGB Pipeline (`src/rgb/`)** — computes spatial Lab local-correlation and PiD residual maps on the fly.
+3. **Autoencoder (AE) Data Interface (`src/ae/dataset.py`, `src/ae/loader.py`)** — provides class-filtered and shared evaluation access to canonical Block 1 images.
 
 ```text
-                Block 1
-                   ↓
-             Canonical RGB
-                   │
-          ┌────────┴────────┐
-          ↓                 ↓
-     Forensic              RGB
-     pipeline             pipeline
-          ↓                 ↓
-  analysis/selection  analysis/selection
-          ↓                 ↓
-   Forensic Dataset     RGB Dataset
+                        Block 1 (Canonical RGB)
+        train: data/processed/train/ | val/test: raw Parquet (on-demand)
+                                  │
+           ┌──────────────────────┼──────────────────────┐
+           ↓                      ↓                      ↓
+    Forensic Pipeline        RGB Pipeline        AE Data Interface
+    (Branches A-E + F)      (Branches A-C)      (Real / AI / Eval)
+           │                      │                      │
+           ↓                      ↓                      ↓
+ data/forensic_dataset/     On-the-fly tensors    Direct Block 1 tensors
+  (42k x 111 persisted)     (Modes A/B/C/D:       (class_filter='real'/'ai'/None,
+  + on-demand cache          3/6/6/9 channels;     zero image duplication)
+                             no duplicate dataset)
 ```
 
 ---
 
-# Part A — Forensic pipeline
+## Pathway 1 — Forensic Pipeline (`src/forensics/`)
 
-The canonical forensic pipeline contains exactly five branches producing 111 features:
+The canonical forensic pipeline contains five branches producing **111 scalar float32 features**:
 
 | Branch | Subbranch | Domain / Description | Canonical Count |
 |---|---|---|---:|
@@ -37,75 +39,46 @@ The canonical forensic pipeline contains exactly five branches producing 111 fea
 | E | `E1_DCT` (10) + `E2_RESP` (8) + `E3_PHASE` (4) + `E4_GRID` (4) | JPEG / compression-aware forensics | 26 |
 | | | **Total Canonical Bank** | **111** |
 
-All five canonical branches (A–E) and the orchestration pipeline are fully implemented and verified.
-
-## Candidate versus selected feature
-
-The feature lifecycle follows a strict sequence:
-
-```text
-candidate extraction (111 features)
-       ↓
-quality / validity checks (0 NaN, 0 Inf)
-       ↓
-univariate relevance analysis (effective ROC-AUC, MI)
-       ↓
-redundancy analysis (111×111 Pearson & Spearman matrices)
-       ↓
-branch complementarity & generator stability diagnostics
-       ↓
-train-only mRMR feature selection (budgets: 111, 64, 32, 16, 8)
-       ↓
-persistent forensic dataset materialization (data/forensic_dataset/)
-```
-
-## Branch alternatives
-
-Branches C and D have isolated alternative candidate implementations for ablation experiments:
-
-Canonical:
-- C_LBP = 16
-- D_MFR = 5
-
-Alternatives:
-- C_GLCM = 24
-- C_LBP_EDGE = 16
-- D_HIGHPASS = 5
-- D_LAPLACIAN = 5
-
-These alternatives are evaluated independently in ablation studies and are not concatenated into the canonical 111-feature dataset.
+- **Feature Analysis & Selection (Branch F, `src/forensics/branch_f/`):** Train-only validity, univariate effective ROC-AUC and MI, 111×111 Pearson/Spearman redundancy matrices, complementarity, generator stability, compression degradation, and mRMR selection for budgets `111, 64, 32, 16, 8`.
+- **Output Contract:** Materialized training dataset at `data/forensic_dataset/` (`features.parquet`, `selected/features_{8,16,32,64,111}.parquet`, `feature_registry.{csv,json}`, `dataset_manifest.csv`, `dataset_metadata.json`), consumed via `ForensicDataset` (`src/forensics/dataset.py`). Validation and test forensic features are extracted and cached on demand under `outputs/feature_cache/` (`src/training/forensic_features.py`).
+- **Ablation Alternatives (Isolated):** `C_GLCM` (24), `C_LBP_EDGE` (16), `D_HIGHPASS` (5), `D_LAPLACIAN` (5).
 
 ---
 
-# Part B — RGB pipeline
+## Pathway 2 — RGB Pipeline (`src/rgb/`)
 
-The RGB pipeline is intentionally separate from handcrafted forensic features.
+The RGB pipeline retains spatial image structure and operates **on the fly** from Block 1 images (`RGBDataset` in `src/rgb/dataset.py`, `RGBSplitDataset` in `src/rgb/split_dataset.py`):
 
-Planned lightweight model families include:
-- MobileNetV3-Small
-- ShuffleNetV2
-
-The exact representation extraction and feature-analysis/selection workflow remains to be implemented.
-
-The final design will be documented after implementation.
+- **Branch A (`src/rgb/branch_a_lab/`):** CIE Lab conversion (`cv2.COLOR_RGB2LAB`, float32) followed by `7x7` sliding-window Pearson correlation maps for `(L, a)`, `(L, b)`, and `(a, b)` -> `[3, R, R]` in `[-1, 1]`.
+- **Branch B (`src/rgb/branch_b_nqp/pid.py`):** Active **PiD** (Projected Inversion Dynamics) ITU-R BT.601 full-range YCbCr round-trip residual with `s=0.2` and clipped reconstruction -> `[3, R, R]` signed residuals in `[-255, 255]` (DEC-015). NQP (`probe.py`, `pilot.py`) is retained for research reproducibility only.
+- **Branch C (`src/rgb/branch_c_validation/`):** Quality-control validation of shapes, ranges, finite values, and 1:1 Block 1 ID alignment.
+- **Output Contract (Input Modes):**
+  - Mode `A`: Original RGB (`[3, R, R]`)
+  - Mode `B`: Original RGB + Lab maps (`[6, R, R]`)
+  - Mode `C`: Original RGB + PiD residual maps (`[6, R, R]`)
+  - Mode `D`: Original RGB + Lab maps + PiD residual maps (`[9, R, R]`)
+  - Supported resolutions `R`: `128, 192, 224, 256`. **No separate persistent RGB image dataset is required or created.**
 
 ---
 
-# Block 2 Completion Status
+## Pathway 3 — Autoencoder (AE) Data Interface (`src/ae/dataset.py`, `src/ae/loader.py`)
 
-Block 2 status is **in progress**:
+The AE Block 2 interface exposes canonical Block 1 images directly to dual reconstruction models without creating a duplicate image dataset:
 
-- [x] Branch A implemented and verified (34 features)
-- [x] Branch B implemented and verified (30 features)
-- [x] Branch C implemented and verified (16 canonical features)
-- [x] Branch D implemented and verified (5 canonical features)
-- [x] Branch E implemented and verified (26 features)
-- [x] Forensic feature analysis & mRMR selection (Branch F) complete
-- [x] Persistent forensic dataset materialized (`data/forensic_dataset/`, 42,000 rows × 111 features)
-- [x] `ForensicDataset` reader interface verified
-- [ ] RGB representation pipeline implemented
-- [ ] RGB analysis & selection complete
-- [ ] Final persistent RGB dataset materialized
+- **Class-Specific Training Loaders:**
+  - `RealAEDataset` (`class_filter="real"`, `label_a == 0`, 7,000 training images).
+  - `AIAEDataset` (`class_filter="ai"`, `label_a == 1`, 35,000 training images).
+- **Shared Evaluation Loader:**
+  - `AEDataset` / `AEDictAdapter` (`class_filter=None`) yields identical unfiltered validation/test samples (`[3, 256, 256]` float32 in `[0, 1]`, `label_a`, `sample_idx`, `image_id`, `split`) for both Real AE and AI AE.
+- **Compact Feature Cache (Branch B2, `src/ae/feature_dataset.py`):**
+  - For the feature-based AE pathway, `extract_features_from_dataset` caches only `[N, D]` pooled MobileNetV3 vectors and metadata under `outputs/ae_feature_cache/` (never raw RGB duplicates).
 
-Block 2 is fully complete only after both the Forensic and RGB persistent datasets are stored and ready for Block 3 consumption.
+See [`docs/AE_PIPELINE.md`](AE_PIPELINE.md) for the full AE specification.
 
+---
+
+## Block 2 Completion Status
+
+- [x] **Forensic Pipeline:** Branches A–E (111 features), Branch F (mRMR), `data/forensic_dataset/` (42,000 rows), `ForensicDataset` — **89/89 tests PASS**.
+- [x] **RGB Pipeline:** Branch A (Lab), Branch B (PiD YCbCr `s=0.2`), Branch C (validation), on-the-fly `RGBDataset` / `RGBSplitDataset` (Modes A–D) — **30/30 tests PASS**.
+- [x] **AE Data Interface:** `AEDataset`, `RealAEDataset`, `AIAEDataset`, `AEDictAdapter`, `InMemoryFeatureDataset` — implemented and unit-tested in `src/ae/tests/`.

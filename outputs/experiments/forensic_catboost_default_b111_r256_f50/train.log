@@ -1,0 +1,3 @@
+2026-12-05 23:11:27,029 [INFO] Starting Forensics experiment 'forensic_catboost_default_b111_r256_f50' | arch=catboost | rep=Full_111 | budget=111 | frac=0.50 | seed=42 | RAM=1609.4 MB
+2026-12-05 23:11:27,261 [INFO] Data verified: train=21000 (real=3500, ai=17500) | val=9000 (real=1500, ai=7500) | features=111 | RAM=1675.9 MB
+2026-12-05 23:11:32,282 [INFO] Completed 'forensic_catboost_default_b111_r256_f50' in 5.25s | val_roc_auc=0.4481 | thr=0.7821 | RAM=1646.2 MB

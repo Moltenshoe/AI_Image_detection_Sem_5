@@ -2,165 +2,93 @@
 
 ## 1. Purpose
 
-This document defines the authoritative high-level architecture of the AI-generated image detection project.
+This document defines the authoritative high-level architecture of the AI-generated image detection project, synchronized with the current implementation and finalized decisions.
 
-The system is divided into four sequential blocks:
+The system is organized into four sequential blocks:
 
-```text
-Block 1
-Data Loading + Preprocessing
-        ↓
-Stored Processed Data
-        ↓
-Block 2
-Image Analysis
-   ├── RGB
-   └── Forensic
-        ↓
-Two Stored Block-2 Datasets
-        ↓
-Block 3
-Models
-        ↓
-Predictions
-        ↓
-Block 4
-Evaluation + Experiments
-```
+```mermaid
+flowchart TD
+    RAW["Raw Defactify Dataset<br/>data/defactify/data/ (96,000 images)<br/>train=42k, val=9k, test=45k"]
+    B1["Block 1: Data Loading & Preprocessing<br/>Largest centered square crop -> 256x256 cv2.INTER_AREA (RGB uint8)<br/>Train materialized: data/processed/train/<br/>Val/Test: on-demand via SplitImageDataset"]
 
-The architecture is intentionally modular so that later experiments can operate on persistent Block 1 and Block 2 artifacts rather than repeatedly recomputing earlier stages.
+    RAW --> B1
 
----
+    subgraph B2["Block 2: Image Analysis (3 Independent Pathways)"]
+        direction LR
+        B2_F["Forensic Pipeline<br/>Branches A-E (111 features) + Branch F (mRMR)<br/>Persisted: data/forensic_dataset/"]
+        B2_R["RGB Pipeline<br/>Branch A (Lab 7x7 corr) + Branch B (PiD YCbCr s=0.2)<br/>On-the-fly via RGBSplitDataset (Modes A-D)<br/>No duplicate image dataset"]
+        B2_A["AE Data Interface<br/>RealAEDataset (label_a=0), AIAEDataset (label_a=1),<br/>Shared Eval AEDataset (class_filter=None)<br/>Reads Block 1 directly (zero duplication)"]
+    end
 
-## 2. Block boundaries
+    B1 --> B2_F
+    B1 --> B2_R
+    B1 --> B2_A
 
-### Block 1
+    subgraph B3["Block 3: Independent Model Training"]
+        direction LR
+        M_F["Forensic Models<br/>LightGBM, XGBoost, CatBoost,<br/>LogisticRegression, TinyMLP"]
+        M_R["RGB CNN Models<br/>MobileNetV3-Small, ShuffleNetV2<br/>(MobileNetV3-Large removed by decision)"]
+        M_A["Dual AE & Hybrid AE v2<br/>Pixel CAE (Real/AI) + Frozen MobileNetV3<br/>Feature AE (Real/AI) + Hybrid Fusion"]
+    end
 
-Input:
+    B2_F --> M_F
+    B2_R --> M_R
+    B2_A --> M_A
 
-- raw Defactify dataset
+    M_F -->|"PREDICTION_COLUMNS (raw_score)"| FUS["Post-Hoc Late Fusion (src/fusion/)<br/>Calibrated on fusion_cal (2,700 val)<br/>Thresholded on threshold_sel (2,700 val)"]
+    M_R -->|"PREDICTION_COLUMNS (raw_score)"| FUS
+    M_A -->|"PREDICTION_COLUMNS (raw_score)"| FUS
 
-Output:
-
-- canonical processed image representation
-
-### Block 2
-
-Input:
-
-- Block 1 processed images (`data/processed/train/`)
-
-Outputs:
-
-- **Forensic Dataset:** Materialized at `data/forensic_dataset/features.parquet` (42,000 rows × 111 float32 features + 11 metadata columns) with 5 selected budget views (`selected/features_{8,16,32,64,111}.parquet`) and explicit registry manifests. [COMPLETED & VERIFIED]
-- **RGB Dataset:** Learned representation dataset. [PENDING]
-
-### Block 3 (Planned, Not Started)
-
-Input:
-
-- Block 2 persistent datasets (`data/forensic_dataset/`, RGB dataset)
-
-Output:
-
-- trained models (LightGBM, Tiny MLP, MobileNetV3-Small, ShuffleNetV2)
-- predictions
-
-### Block 4 (Planned, Not Started)
-
-Input:
-
-- Block 3 predictions and experiment logs
-
-Output:
-
-- performance analysis
-- robustness analysis (compression grid)
-- generator generalization analysis (generator-disjoint)
-- efficiency analysis
-- final comparisons
-
----
-
-## 3. Block 2 completion definition
-
-Block 2 is not complete when individual feature functions exist.
-
-It is complete when:
-
-```text
-Block 1 processed data (train)
-        ↓
- ┌──────┴──────┐
- ↓             ↓
-Forensic      RGB
-analysis      analysis
- ↓             ↓
-selection     selection
- ↓             ↓
-FOR_DATA      RGB_DATA
-[COMPLETED]   [PENDING]
-```
-
-Both datasets must be reproducible and consumable independently by Block 3.
-
----
-
-## 4. Forensic branch philosophy
-
-The forensic branches cover five complementary low-level evidence domains:
-
-- **Branch A (Frequency & Periodicity, 34 feats):** A1 global FFT spectral ratios + A2 Synthbuster per-channel cross-difference periodicity.
-- **Branch B (Haar Wavelet, 30 feats):** 3-level 2D Haar DWT multiscale directional subband statistics.
-- **Branch C_LBP (Local Texture, 16 feats):** Rotation-invariant uniform LBP histogram and summary statistics. (Ablations: C_GLCM=24, C_LBP_EDGE=16).
-- **Branch D_MFR (Residual / Noise, 5 feats):** 3×3 median filter residual summary statistics. (Ablations: D_HIGHPASS=5, D_LAPLACIAN=5).
-- **Branch E (JPEG / Compression-Aware, 26 feats):** E1 8×8 block DCT + E2 recompression response (Q95..Q60) + E3 phase stability + E4 canonical 8×8 grid.
-
-Total canonical candidate bank = **111 features**.
-
-Statistical overlap is expected; complementarity is measured empirically via 111×111 redundancy matrices, branch ablation, and mRMR selection.
-
----
-
-## 5. RGB branch philosophy
-
-The RGB branch represents conventional spatial/image information.
-
-It exists as a separate path so that the project can answer:
-
-- how much useful information is available from RGB learned representations?
-- how does RGB compare with handcrafted forensic evidence?
-- does combining RGB and forensic information provide measurable benefit?
-
-Fusion is a later experiment, not a premise.
-
----
-
-## 6. Persistent data principle
-
-Each block produces a defined, immutable output artifact:
-
-```text
-Block 1 Output: data/processed/train/ (42,000 images, 256×256 RGB uint8)
-       ↓
-Block 2 Outputs:
-  1. data/forensic_dataset/ (42,000 rows × 111 features + selected views 8..111)
-  2. RGB persistent dataset (pending)
-       ↓
-Block 3: Consumes persistent datasets without recomputing upstream features
-       ↓
-Block 4: Evaluates models on frozen evaluation datasets
+    M_F --> B4
+    M_R --> B4
+    M_A --> B4
+    FUS --> B4["Block 4: Evaluation & Experiments<br/>Metrics, Per-Generator, Compression Robustness,<br/>Data/Feature Budgets, Efficiency, Untouched Test"]
 ```
 
 ---
 
-## 7. Future Extension Path
+## 2. Block Boundaries & Output Contracts
 
-1. Complete and freeze the RGB pipeline (Block 2).
-2. Finalize Block 2 closeout.
-3. Generate deterministic Block 1 validation (9,000) and test (45,000) processed splits.
-4. Generate corresponding Block 2 validation and test forensic datasets.
-5. Train and compare planned forensic and RGB models in Block 3.
-6. Perform Block 4 experiments (data budgets 1k..20k, feature budgets 8..111, model complexity, generator-disjoint generalization, compression robustness).
-7. Future research extensions (larger feature banks with alternative branches, additional evidence families, dynamic/image-conditioned feature routing).
+### Block 1 — Data Loading and Preprocessing
+- **Input:** Raw Defactify Parquet dataset (`data/defactify/data/`, 96,000 images: 42,000 train, 9,000 validation, 45,000 test; binary `Label_A`: `0=real`, `1=AI-generated`; `Label_B`: `0=Real, 1=SD2.1, 2=SDXL, 3=SD3, 4=DALL-E3, 5=Midjourney`).
+- **Canonical Preprocessing (`src/data/preprocessing.py`, DEC-008, DEC-010):** Largest centered square crop followed by `256 x 256` area-based downsampling (`cv2.INTER_AREA`) to RGB `uint8` (`PREPROCESSING_VERSION = "v2"`).
+- **Storage Policy (DEC-009):** Training images are materialized once under `data/processed/train/` (`part-*.parquet` with `image_rgb` and `label_a`, plus `manifest.json`). Validation and test images are preprocessed identically on demand via `DefactifyDataset` (`src/data/loader.py`) or `SplitImageDataset` (`src/data/split_dataset.py`).
+- **Sample Identity & Metadata Isolation:** `SplitImageDataset` assigns deterministic `sample_idx` and split-scoped `image_id` (`train_XXXXXX`, `validation_XXXXXX`, `test_XXXXXX`). `Label_B`, `generator_name`, and `Caption` are never passed as detector inputs.
 
+### Block 2 — Image Analysis (Three Independent Pathways)
+Block 2 provides three independent pathways with distinct output contracts:
+
+1. **Forensic Pipeline (`src/forensics/`):**
+   - Extracts **111 canonical scalar float32 features** across Branches A–E (`A=34, B=30, C_LBP=16, D_MFR=5, E=26`), performs train-only analysis and mRMR selection (Branch F, budgets `111, 64, 32, 16, 8`), and persists the training feature bank under `data/forensic_dataset/` (`ForensicDataset` reader). Validation/test forensic features are extracted and cached on demand under `outputs/feature_cache/`.
+2. **RGB Pipeline (`src/rgb/`):**
+   - Computes Branch A (CIE Lab `7x7` local correlation maps, `[3, R, R]`) and Branch B (PiD BT.601 YCbCr `s=0.2` signed residuals, `[3, R, R]`; DEC-015) **on the fly** from Block 1 images via `RGBDataset` / `RGBSplitDataset` across Modes A (3ch), B (6ch), C (6ch), and D (9ch). Branch C validates shapes, ranges, and 1:1 ID alignment. **No duplicate RGB image dataset is created.**
+3. **Autoencoder (AE) Data Interface (`src/ae/dataset.py`, `src/ae/loader.py`):**
+   - Provides class-filtered training datasets (`RealAEDataset` for `label_a == 0`, `AIAEDataset` for `label_a == 1`) and shared unfiltered evaluation datasets (`AEDataset` / `AEDictAdapter` with `class_filter=None`) reading directly from Block 1 images with zero duplication.
+
+### Block 3 — Independent Model Training & Post-Hoc Fusion
+Block 3 trains three independent model families (`src/forensics/train_run.py`, `src/rgb/train_run.py`, `src/ae/train_run.py`) using `ExperimentConfig` (`src/experiments/config.py`) and `build_default_registry()` (`src/experiments/registry.py`):
+
+- **Forensic Models:** LightGBM (small/large), XGBoost, CatBoost, Logistic Regression, TinyMLP (small/large).
+- **RGB CNN Models:** MobileNetV3-Small, ShuffleNetV2 (small `x0_5` / large `x1_5`). *Note: MobileNetV3-Large is removed from the RGB experiment matrix by finalized decision (DEC-016).*
+- **Dual AE & Hybrid AE v2 Models (`src/ae/`):** Independent Real & AI Pixel CAEs (`ConvolutionalAutoencoder`), optional frozen MobileNetV3 feature extractor (`mobilenet_v3_large` 960-d / `mobilenet_v3_small` 576-d) + Real & AI Feature AEs (`FeatureAutoencoder`), and Hybrid AE v2 `FusionClassifier`.
+- **Late Fusion (`src/fusion/`):** Operates **after** independent model predictions are available, combining standardized `PREDICTION_COLUMNS` (`sample_idx, image_id, split, label_a, label_b, generator_name, raw_score`) using `ScoreCalibrator` + `EqualWeightFusion`, `LearnedWeightedFusion`, or `LogisticStackingFusion`.
+
+### Block 4 — Evaluation & Experiments
+Implemented in `src/evaluation/`, `src/fusion/`, `src/ae/evaluation.py`, and standalone `test_run.py` runners:
+- Enforces the 3-way disjoint validation split (`3,600 ae_val / 2,700 fusion_cal / 2,700 threshold_sel`) and keeps the `45,000`-sample `test` split untouched until final evaluation with frozen thresholds.
+- Computes binary metrics (ROC-AUC, PR-AUC, balanced accuracy, precision, recall, F1, TPR@FPR), per-generator metrics, compression/perturbation robustness (`src/evaluation/robustness.py`, `src/ae/robustness.py`), efficiency metrics, and late-fusion complementarity (`src/fusion/evaluation.py`).
+
+---
+
+## 3. Current Implementation vs. Execution Status
+
+| Stage | Implementation Status | Execution / Verification Status |
+|---|---|---|
+| **Block 1** | Complete (`src/data/`) | 42,000 train materialized; 23/23 data tests passed |
+| **Block 2 — Forensics** | Complete (`src/forensics/`) | 42k × 111 materialized; 89/89 forensic tests passed |
+| **Block 2 — RGB** | Complete (`src/rgb/`) | On-the-fly Modes A–D verified; 30/30 RGB tests passed |
+| **Block 2 — AE Interface** | Complete (`src/ae/dataset.py`, `loader.py`) | Unit-tested in `src/ae/tests/` |
+| **Block 3 — Forensics** | Complete (`src/forensics/train_run.py`) | **44/44 registered experiments completed** (validation) |
+| **Block 3 — RGB** | Implemented (`src/rgb/train_run.py`) | **Not completed** (1st run `rgb_mobilenet_v3_small_mode_A_r256_f100` interrupted) |
+| **Block 3 — AE / Hybrid AE v2** | Implemented (`src/ae/train_run.py`) | **Not executed at full scale** (unit/smoke-tested only) |
+| **Block 4 & Late Fusion** | Implemented (`src/evaluation/`, `src/fusion/`, `*/test_run.py`) | **Not executed at full scale** (unit-tested only; no full 45k test evaluations completed) |

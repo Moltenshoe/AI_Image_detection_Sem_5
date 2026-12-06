@@ -34,6 +34,7 @@ def create_ae_loader(
     data_dir: Optional[str] = None,
     transform: Optional[Callable] = None,
     return_metadata: bool = True,
+    return_dict: bool = False,
     **kwargs: Any,
 ) -> DataLoader:
     """Create a PyTorch DataLoader for Autoencoder workflows.
@@ -67,6 +68,7 @@ def create_ae_loader(
         data_dir=data_dir,
         transform=transform,
         return_metadata=return_metadata,
+        return_dict=return_dict,
     )
 
     return DataLoader(
@@ -88,6 +90,7 @@ def create_real_ae_loader(
     data_dir: Optional[str] = None,
     transform: Optional[Callable] = None,
     return_metadata: bool = True,
+    return_dict: bool = False,
     **kwargs: Any,
 ) -> DataLoader:
     """Create a DataLoader selecting only real images (label_a == 0).
@@ -118,6 +121,7 @@ def create_ai_ae_loader(
     data_dir: Optional[str] = None,
     transform: Optional[Callable] = None,
     return_metadata: bool = True,
+    return_dict: bool = False,
     **kwargs: Any,
 ) -> DataLoader:
     """Create a DataLoader selecting only AI-generated images (label_a == 1).
@@ -153,6 +157,7 @@ def create_ae_eval_loader(
     data_dir: Optional[str] = None,
     transform: Optional[Callable] = None,
     return_metadata: bool = True,
+    return_dict: bool = False,
     **kwargs: Any,
 ) -> DataLoader:
     """Create an evaluation DataLoader (shuffle=False).

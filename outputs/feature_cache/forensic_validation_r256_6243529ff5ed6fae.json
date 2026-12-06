@@ -1,0 +1,14 @@
+{
+  "feature_cache_key": "6243529ff5ed6fae",
+  "split": "validation",
+  "resolution": 256,
+  "preprocessing_version": "v2",
+  "feature_names": [
+    "mfr_absmean",
+    "mfr_std",
+    "mfr_energy",
+    "mfr_kurtosis",
+    "mfr_entropy"
+  ],
+  "num_samples": 9000
+}

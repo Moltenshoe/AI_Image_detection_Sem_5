@@ -1,0 +1,3 @@
+2026-12-05 23:11:37,262 [INFO] Starting Forensics experiment 'forensic_logreg_default_b111_r256_f25' | arch=logistic_regression | rep=Full_111 | budget=111 | frac=0.25 | seed=42 | RAM=1659.0 MB
+2026-12-05 23:11:37,492 [INFO] Data verified: train=10500 (real=1750, ai=8750) | val=9000 (real=1500, ai=7500) | features=111 | RAM=1723.0 MB
+2026-12-05 23:11:41,409 [INFO] Completed 'forensic_logreg_default_b111_r256_f25' in 4.14s | val_roc_auc=0.4963 | thr=0.0000 | RAM=1649.8 MB

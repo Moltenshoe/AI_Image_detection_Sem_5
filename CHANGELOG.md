@@ -1053,3 +1053,16 @@ Finalized the Block 2 RGB pipeline to operate exclusively via on-the-fly feature
 
 
 
+
+---
+
+## 2026-12-06 — Comprehensive Project Documentation and Architecture Synchronization
+
+### Purpose
+Synchronized all project documentation, architecture specifications, model matrices, experimental contracts, and status trackers with the current local implementation (`src/ae/`, `src/experiments/`, `src/training/`, `src/fusion/`, `src/evaluation/`, `src/*/train_run.py`, `src/*/test_run.py`) and finalized decisions.
+
+### Documentation Added & Updated
+- **Created [`docs/AE_PIPELINE.md`](docs/AE_PIPELINE.md):** Full technical specification for the Dual Pixel CAE, Frozen MobileNetV3 Feature AE, Hybrid AE v2, independent training, log-ratio scoring, 3-way validation split, and fusion interface, including a Mermaid architecture diagram.
+- **Updated [`DECISIONS.md`](DECISIONS.md):** Added **DEC-016** recording the finalized removal of `MobileNetV3-Large` from the active RGB CNN experiment matrix (while clarifying its separate use as a frozen feature-extraction backbone in `src/ae/feature_extractor.py` and noting the pending registry cleanup in `src/experiments/registry.py`).
+- **Updated [`README.md`](README.md) & [`PROJECT.md`](PROJECT.md):** Updated to reflect the four-block architecture, three independent Block 2 pathways (Forensics, RGB on-the-fly, AE data interface), Block 3/4 implementation status, 44/44 completed Forensics validation runs, the interrupted first full-scale RGB run (`rgb_mobilenet_v3_small_mode_A_r256_f100`), and pending test/AE/fusion runs.
+- **Updated Architecture & Pipeline Docs:** Synchronized [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (with updated Mermaid diagram), [`docs/BLOCK_2_DUAL_PIPELINE.md`](docs/BLOCK_2_DUAL_PIPELINE.md), [`docs/RGB_PIPELINE.md`](docs/RGB_PIPELINE.md), [`docs/FORENSIC_PIPELINE.md`](docs/FORENSIC_PIPELINE.md), [`docs/BLOCK_3_MODELS.md`](docs/BLOCK_3_MODELS.md), [`docs/BLOCK_4_EVALUATION.md`](docs/BLOCK_4_EVALUATION.md), [`docs/EXPERIMENTAL_PROTOCOL.md`](docs/EXPERIMENTAL_PROTOCOL.md), [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md), [`docs/MODULE_MAP.md`](docs/MODULE_MAP.md), [`docs/TRAINING_GUIDE.md`](docs/TRAINING_GUIDE.md), and [`docs/README.md`](docs/README.md).

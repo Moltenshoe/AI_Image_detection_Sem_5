@@ -1,0 +1,11 @@
+{
+  "pipeline": "rgb",
+  "counts": {
+    "completed": 0,
+    "skipped": 0,
+    "failed": 0,
+    "interrupted": 1
+  },
+  "total_requested": 13,
+  "results": []
+}

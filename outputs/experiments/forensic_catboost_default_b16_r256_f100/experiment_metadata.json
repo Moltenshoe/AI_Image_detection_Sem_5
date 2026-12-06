@@ -1,0 +1,49 @@
+{
+  "experiment_id": "forensic_catboost_default_b16_r256_f100",
+  "status": "completed",
+  "completed_at": "2026-12-05T21:32:01+0530",
+  "duration_sec": 3.827,
+  "environment": {
+    "device": "cpu",
+    "cpu_threads": 4,
+    "versions": {
+      "python": "3.14.7",
+      "platform": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "torch": "2.14.0+cu132",
+      "lightgbm": "4.7.0",
+      "xgboost": "3.4.1",
+      "catboost": "1.2.10",
+      "sklearn": "1.9.1"
+    }
+  },
+  "ram_start_mb": 1545.51,
+  "ram_end_mb": 1547.44,
+  "train_samples": 42000,
+  "train_real_count": 7000,
+  "train_ai_count": 35000,
+  "train_identity_hash": "1c88eebe884096e2",
+  "val_samples": 9000,
+  "val_real_count": 1500,
+  "val_ai_count": 7500,
+  "val_identity_hash": "7cbdb7d8749806e2",
+  "feature_count": 16,
+  "representation": "Full_111",
+  "frozen_threshold": 0.820414294656205,
+  "val_roc_auc": 0.5262795061728394,
+  "val_pr_auc": 0.8343019670816904,
+  "val_f1_score": 0.9091288907457697,
+  "train_summary": {
+    "experiment_id": "forensic_catboost_default_b16_r256_f100",
+    "best_val_loss": 0.44594438180699614,
+    "best_epoch": 0,
+    "epochs_run": 1,
+    "optimizer_steps": 28,
+    "samples_seen": 42000,
+    "best_checkpoint": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/experiments/forensic_catboost_default_b16_r256_f100/checkpoints/best_checkpoint.pt",
+    "last_checkpoint": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/experiments/forensic_catboost_default_b16_r256_f100/checkpoints/last_checkpoint.pt",
+    "history_path": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/experiments/forensic_catboost_default_b16_r256_f100/training_history.json"
+  },
+  "validation_predictions_path": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/experiments/forensic_catboost_default_b16_r256_f100/validation_predictions.parquet"
+}

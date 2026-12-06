@@ -1,0 +1,3 @@
+2026-12-05 23:11:09,776 [INFO] Starting Forensics experiment 'forensic_lgb_small_b111_r256_f25' | arch=lightgbm | rep=Full_111 | budget=111 | frac=0.25 | seed=42 | RAM=1654.2 MB
+2026-12-05 23:11:10,002 [INFO] Data verified: train=10500 (real=1750, ai=8750) | val=9000 (real=1500, ai=7500) | features=111 | RAM=1712.3 MB
+2026-12-05 23:11:10,792 [INFO] Completed 'forensic_lgb_small_b111_r256_f25' in 1.01s | val_roc_auc=0.5992 | thr=0.8341 | RAM=1712.9 MB

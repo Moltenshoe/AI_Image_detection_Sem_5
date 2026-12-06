@@ -1,0 +1,17 @@
+{
+  "feature_cache_key": "ff5e42b3f6c76a2e",
+  "split": "validation",
+  "resolution": 256,
+  "preprocessing_version": "v2",
+  "feature_names": [
+    "synth_r_p8_y_mean",
+    "lbp_bin_8",
+    "synth_b_p8_x_mean",
+    "lbp_std_code",
+    "synth_b_p8_y_mean",
+    "grid_h_ratio",
+    "synth_r_p8_x_mean",
+    "synth_g_p8_y_mean"
+  ],
+  "num_samples": 9000
+}

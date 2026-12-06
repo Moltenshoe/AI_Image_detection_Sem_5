@@ -10,8 +10,10 @@ Key Architectural Guarantees:
   from raw Defactify Parquet for validation/test per DEC-008 and DEC-009).
 - No redundant persistent image datasets or derived image copies are created.
   Temporary in-memory arrays and tensors required for loading are permitted.
-- Preserves original Block 1 sample_idx and image_id (e.g. "train_000000",
-  "validation_000000", "test_000000") even when filtering by class.
+- Preserves original Block 1 sample_idx and generates deterministic split-scoped
+  image_id (e.g. "train_000000", "validation_000000", "test_000000") even when
+  filtering by class. Note: these are generated split-scoped identifiers, NOT
+  original Defactify IDs (Block 1 discards Image["path"] for leakage control).
 - Supports shared evaluation across both classes via class_filter=None on validation
   and test splits so both models can be evaluated on identical samples.
 - Safe across PyTorch multiprocessing worker processes (num_workers > 0).
@@ -21,7 +23,7 @@ from __future__ import annotations
 
 import glob
 import os
-from typing import Any, Callable, Dict, List, Optional, Tuple, Union
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple, Union
 
 import numpy as np
 import pyarrow.parquet as pq
@@ -102,6 +104,9 @@ class AEDataset(Dataset):
         transform: Optional callable applied symmetrically before tensor conversion.
         return_metadata: If True (default), __getitem__ returns (tensor, label_a, metadata).
                          If False, returns (tensor, label_a).
+        return_dict:     If True, __getitem__ returns a dict with keys:
+                         {"image", "label_a", "sample_idx", "image_id", "split"}.
+                         Overrides return_metadata when True.
     """
 
     SUPPORTED_SPLITS = ("train", "validation", "test")
@@ -114,6 +119,8 @@ class AEDataset(Dataset):
         data_dir: Optional[str] = None,
         transform: Optional[Callable] = None,
         return_metadata: bool = True,
+        return_dict: bool = False,
+        allowed_sample_idxs: Optional[Sequence[int]] = None,
     ) -> None:
         if split not in self.SUPPORTED_SPLITS:
             raise ValueError(
@@ -129,6 +136,12 @@ class AEDataset(Dataset):
         self.class_filter = self._normalize_class_filter(class_filter)
         self.transform = transform
         self.return_metadata = return_metadata
+        self.return_dict = return_dict
+        self._allowed_sample_idxs = (
+            set(int(i) for i in allowed_sample_idxs)
+            if allowed_sample_idxs is not None
+            else None
+        )
 
         # Resolve directory and loading strategy
         self._is_materialized, self._data_dir = self._resolve_data_source(split, data_dir)
@@ -250,9 +263,17 @@ class AEDataset(Dataset):
                     )
                     self._all_entries.append(entry)
 
-                    # Apply class filter if specified
-                    if self.class_filter is None or la_int == self.class_filter:
-                        self._filtered_entries.append(entry)
+                    # Apply class filter and optional allowed_sample_idxs partition
+                    if self.class_filter is not None and la_int != self.class_filter:
+                        global_sample_idx += 1
+                        continue
+                    if (
+                        self._allowed_sample_idxs is not None
+                        and global_sample_idx not in self._allowed_sample_idxs
+                    ):
+                        global_sample_idx += 1
+                        continue
+                    self._filtered_entries.append(entry)
 
                     global_sample_idx += 1
 
@@ -292,9 +313,22 @@ class AEDataset(Dataset):
 
     def __getitem__(
         self, idx: int
-    ) -> Union[Tuple[torch.Tensor, int, Dict[str, Any]], Tuple[torch.Tensor, int]]:
+    ) -> Union[
+        Dict[str, Any],
+        Tuple[torch.Tensor, int, Dict[str, Any]],
+        Tuple[torch.Tensor, int],
+    ]:
         entry = self._filtered_entries[idx]
         tensor = self._load_tensor(entry)
+
+        if self.return_dict:
+            return {
+                "image": tensor,
+                "label_a": entry.label_a,
+                "sample_idx": entry.sample_idx,
+                "image_id": entry.image_id,
+                "split": self.split,
+            }
 
         if self.return_metadata:
             meta = {
@@ -338,6 +372,8 @@ class RealAEDataset(AEDataset):
         data_dir: Optional[str] = None,
         transform: Optional[Callable] = None,
         return_metadata: bool = True,
+        return_dict: bool = False,
+        allowed_sample_idxs: Optional[Sequence[int]] = None,
     ) -> None:
         super().__init__(
             split=split,
@@ -345,6 +381,7 @@ class RealAEDataset(AEDataset):
             data_dir=data_dir,
             transform=transform,
             return_metadata=return_metadata,
+            return_dict=return_dict,
         )
 
 
@@ -361,6 +398,8 @@ class AIAEDataset(AEDataset):
         data_dir: Optional[str] = None,
         transform: Optional[Callable] = None,
         return_metadata: bool = True,
+        return_dict: bool = False,
+        allowed_sample_idxs: Optional[Sequence[int]] = None,
     ) -> None:
         super().__init__(
             split=split,
@@ -368,4 +407,37 @@ class AIAEDataset(AEDataset):
             data_dir=data_dir,
             transform=transform,
             return_metadata=return_metadata,
+            return_dict=return_dict,
+        )
+
+
+class AEDictAdapter(AEDataset):
+    """Thin AE-specific adapter returning the canonical dict sample contract.
+
+    Each sample is returned as:
+        {
+            "image": torch.Tensor,   # [3, 256, 256], float32, [0, 1]
+            "label_a": int,          # 0 real, 1 AI
+            "sample_idx": int,       # Original unfiltered dataset index
+            "image_id": str,         # Generated split-scoped ID (e.g. 'train_000123')
+            "split": str,            # 'train', 'validation', or 'test'
+        }
+    """
+
+    def __init__(
+        self,
+        split: str = "train",
+        class_filter: Optional[Union[str, int]] = None,
+        data_dir: Optional[str] = None,
+        transform: Optional[Callable] = None,
+        allowed_sample_idxs: Optional[Sequence[int]] = None,
+    ) -> None:
+        super().__init__(
+            split=split,
+            class_filter=class_filter,
+            data_dir=data_dir,
+            transform=transform,
+            return_metadata=True,
+            return_dict=True,
+            allowed_sample_idxs=allowed_sample_idxs,
         )

@@ -4,14 +4,15 @@
 
 - `ARCHITECTURE.md` — system-level four-block architecture
 - `BLOCK_1_DATA_PIPELINE.md` — dataset and canonical preprocessing
-- `BLOCK_2_DUAL_PIPELINE.md` — RGB + forensic Block 2
-- `BLOCK_3_MODELS.md` — model stage
-- `BLOCK_4_EVALUATION.md` — evaluation stage
+- `BLOCK_2_DUAL_PIPELINE.md` — Block 2 three-pathway architecture (Forensics, RGB, AE interface)
+- `BLOCK_3_MODELS.md` — Block 3 model pathways and post-hoc late fusion
+- `BLOCK_4_EVALUATION.md` — Block 4 evaluation framework and protocols
 - `EXPERIMENTAL_PROTOCOL.md` — experimental factors and reproducibility
+- `TRAINING_GUIDE.md` — one-click execution and resource-safety guide
 
 ## Forensic pipeline
 
-- `FORENSIC_PIPELINE.md` — forensic architecture and candidate/selection workflow
+- `FORENSIC_PIPELINE.md` — forensic architecture, candidate/selection workflow, and Block 3 models
 - `BRANCH_A_FREQUENCY.md`
 - `BRANCH_B_WAVELET.md`
 - `BRANCH_C_TEXTURE.md`
@@ -20,7 +21,11 @@
 
 ## RGB pipeline
 
-- `RGB_PIPELINE.md`
+- `RGB_PIPELINE.md` — RGB spatial representations (Lab, PiD) and Block 3/4 integration
+
+## Autoencoder (AE) pipeline
+
+- `AE_PIPELINE.md` — Dual Pixel CAE, Feature AE (frozen MobileNetV3), Hybrid AE v2, and fusion interface
 
 ## Feature selection
 

@@ -335,16 +335,28 @@ Based on the completed Stage 1 numerical screening (100-image stratified manifes
 
 ---
 
+## DEC-016 — Removal of MobileNetV3-Large from RGB Experiment Matrix
+
+**Status:** FINAL
+
+`MobileNetV3-Large` is removed from the active Block 3 RGB CNN classification experiment matrix.
+
+**Scope & Clarification:**
+1. **RGB Classification Matrix:** Active RGB CNN baseline and ablation experiments use `MobileNetV3-Small` and `ShuffleNetV2` (`small` = `x0_5`, `large` = `x1_5`) across Modes A–D, resolutions `{128, 192, 224, 256}`, and training fractions `{0.1, 0.25, 0.5, 1.0}`.
+2. **Separate AE Feature-Extraction Pathway:** `src/ae/feature_extractor.py` separately uses a **frozen pretrained** `MobileNetV3-Large` (`MobileNet_V3_Large_Weights.DEFAULT`, 960-dim pooled features) alongside `MobileNetV3-Small` (576-dim) as a fixed feature-extraction backbone for the Feature AE and Hybrid AE v2 experiments. That frozen-backbone usage is architecturally distinct from supervised RGB CNN training and is **not** affected by this decision.
+3. **Implementation Discrepancy Note:** As of 2026-12-06, `src/experiments/registry.py` (`build_default_registry()`) still registers `rgb_mobilenet_v3_large_mode_D_r256_f100`, and `src/training/models.py` retains `variant="large"` in `MobileNetV3Classifier`. Documentation reflects the finalized 12-experiment active RGB matrix; removing the entry from `src/experiments/registry.py` is tracked as a separate code-level update.
+
+---
+
 # Pending / Not Yet Finalized
 
 The following remain open decisions:
 
-- exact RGB baseline architecture (MobileNetV3-Small vs. ShuffleNetV2)
-- final evaluation split construction for validation (9,000) and test (45,000) forensic/RGB datasets
-- exact generator-disjoint split protocol (leave-one-generator-out rotation)
-- exact data-efficiency sampling protocol (1k, 5k, 10k, 20k)
-- optional fusion architecture (feature-level vs. decision-level)
-- final compression robustness evaluation grid implementation details
+- exact RGB baseline architecture selection (MobileNetV3-Small vs. ShuffleNetV2) after full-scale training
+- final evaluation of validation (9,000) and test (45,000) splits across all three pipelines
+- exact generator-disjoint split execution (leave-one-generator-out rotation)
+- final late-fusion combiner selection (`equal_weight` vs. `learned_weighted` vs. `logistic_stacking`)
+- final compression robustness evaluation sweep across trained models
 
 
 

@@ -1,0 +1,11 @@
+[
+  {
+    "epoch": 0,
+    "train_loss": NaN,
+    "val_loss": 0.41073432464566495,
+    "lr": 0.05,
+    "epoch_duration_sec": 0.1633,
+    "optimizer_steps": 144,
+    "samples_seen": 42000
+  }
+]

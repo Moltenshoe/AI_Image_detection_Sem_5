@@ -1,0 +1,7 @@
+generator,n,median_width,median_height,min_width,max_width,pct_square,median_bytes,formats,q0_sum_unique,n_qtables_unique
+DALL-E3,7500,270.0,270.0,270,351,1.0,17799.5,JPEG,1,2
+Midjourney,7500,436.0,436.0,436,436,1.0,26071.0,JPEG,1,2
+Real,7500,640.0,480.0,176,640,0.02266666666666667,49693.0,JPEG,1,2
+SD2.1,7500,768.0,768.0,768,768,1.0,96552.5,JPEG,1,2
+SD3,7500,1024.0,1024.0,1024,1024,1.0,154614.0,JPEG,1,2
+SDXL,7500,1024.0,1024.0,1024,1024,1.0,123259.0,JPEG,1,2

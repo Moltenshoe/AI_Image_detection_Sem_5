@@ -5,8 +5,10 @@
 **Evaluation framework implemented (`src/evaluation/`, `src/fusion/`, `src/ae/evaluation.py`, and standalone `test_run.py` runners) and verified by unit/integration tests (`tests/test_block4_verification.py`, `tests/test_late_fusion_and_alignment.py`, `tests/test_test_runners.py`).**
 
 **Full-scale test execution status:**
-- **Forensics validation:** 44/44 registered experiments completed (`validation_results.json`, `validation_predictions.parquet`).
-- **Full 45,000-image test evaluations (`src/forensics/test_run.py`, `src/rgb/test_run.py`, `src/ae/test_run.py`, `src/fusion/test_run.py`):** **Not yet completed.** Validation metrics must not be reported as final test results.
+- **Forensics validation:** 75/75 registered experiments completed (`validation_results.json`, `validation_predictions.parquet`).
+- **Forensic test evaluation:** **75/75 experiments evaluated on the complete 45,000-image test split** with frozen `threshold_sel_2700` thresholds (`outputs/phase7_test_evaluation_v1/`). No test labels, generator labels or metadata entered inference.
+- **RGB, AE and fusion test evaluations (`src/rgb/test_run.py`, `src/ae/test_run.py`, `src/fusion/test_run.py`):** **Not yet completed at full scale.** Validation metrics must not be presented as final test results for those pipelines.
+- **Phase 8/9/10 audits:** Phase 8 reproduced the leading checkpoints on all 42,000 training rows with zero metric discrepancies. Phase 9 completed the training-dynamics, score-shift, threshold-portability and error-complementarity audit ([`PHASE9_REPORT.md`](../outputs/phase9_training_dynamics_audit_v1/PHASE9_REPORT.md)). Phase 10 provides a read-only inventory of saved histories, configurations, split/per-generator metrics, and prediction references across 123 root-qualified run directories ([analysis](../outputs/phase10_training_history_audit_v1/training_dynamics_analysis.md); [coverage gaps](../outputs/phase10_training_history_audit_v1/missing_data_report.md)). Mean test ROC-AUC over all 75 forensic experiments is 0.8488 (median 0.8824); the best audited candidate is MLP-small at 0.9616 ROC-AUC and 0.8977 balanced accuracy. These are comparative results on a now-opened test split, not an unbiased winner claim.
 
 ---
 

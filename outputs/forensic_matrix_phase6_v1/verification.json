@@ -1,0 +1,34 @@
+{
+  "pipeline": "forensic",
+  "matrix": "phase6_v1",
+  "total": 75,
+  "completed": 75,
+  "failed": 0,
+  "skipped": 0,
+  "interrupted": 0,
+  "issues": [],
+  "wall_time_sec": 306,
+  "sum_experiment_duration_sec": 287.91,
+  "mean_duration_sec": 3.84,
+  "roc_auc_mean": 0.8707,
+  "roc_auc_min": 0.6132,
+  "roc_auc_max": 0.994,
+  "pr_auc_mean": 0.9648,
+  "peak_process_rss_gb": 1.731,
+  "min_available_ram_gb": 8.43,
+  "min_free_disk_gb": 24.25,
+  "historical_files_modified": 0,
+  "new_cache_artifacts": 68,
+  "best": {
+    "roc_auc": {
+      "experiment_id": "forensic_mlp_large_b111_r256_f100",
+      "architecture": "tiny_mlp",
+      "roc_auc_threshold_sel": 0.9939624691358026
+    },
+    "pr_auc": {
+      "experiment_id": "forensic_mlp_large_b111_r256_f100",
+      "architecture": "tiny_mlp",
+      "pr_auc_threshold_sel": 0.9987819700053159
+    }
+  }
+}

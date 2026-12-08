@@ -1,0 +1,4 @@
+model,best_checkpoint_epoch,best_checkpoint_sha256,last_checkpoint_epoch,best_equals_last_state,compatibility_key
+MLP-small,37,004816cc1ea64e3f56797ab929c8a7e3692f6de03de82665a70806e524f03883,39,False,
+MLP-large,28,d86519e50f9cc467af3de25f93e7b7f8742708375c8cfdf2343c709e6b0d60d5,36,False,
+XGB-PCA83,0,cbde684ca2d5e5ca29b5077b728ec64651d0dffdbe9e2a5827e5378ca194c78b,-1,False,

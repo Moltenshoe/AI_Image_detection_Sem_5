@@ -1,0 +1,5 @@
+experiment_id,pipeline,roc_auc_A,roc_auc_B,bal_acc_A,bal_acc_B,acc_A,acc_B,flips,mean_abs_delta
+forensic_mlp_small_b111_r256_f100,forensic,0.9904,0.9732,0.96,0.8999999999999999,0.96,0.9,8,0.16062026324594625
+forensic_xgb_default_b111_pca83_r256_f100,forensic,0.9784,0.9448,0.9299999999999999,0.87,0.93,0.87,8,0.1247530272975564
+forensic_logreg_default_b111_pca83_r256_f100,forensic,0.906,0.7963999999999999,0.86,0.73,0.86,0.73,13,0.13258957045167374
+rgb_mobilenet_v3_small_mode_A_r256_f100,rgb,0.9152,0.7244,0.8200000000000001,0.62,0.82,0.62,20,0.16667068116366862

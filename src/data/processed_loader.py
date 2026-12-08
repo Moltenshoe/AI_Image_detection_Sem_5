@@ -37,6 +37,8 @@ import numpy as np
 import pyarrow.parquet as pq
 import torch
 from torch.utils.data import Dataset
+
+from .parquet_rows import read_row_value
 from torchvision.transforms.functional import to_tensor
 
 from .materializer import PREPROCESSING_VERSION, get_processed_train_dir
@@ -123,10 +125,9 @@ class ProcessedTrainDataset(Dataset):
     def __getitem__(self, idx: int):
         file_idx, rg_idx, row_in_rg, label_a = self._index[idx]
 
-        # Read one row group from the processed Parquet.
+        # Read one row from the processed Parquet (cached row group).
         pf = self._parquet_files[file_idx]
-        batch = pf.read_row_group(rg_idx, columns=["image_rgb"])
-        rgb_bytes = batch.column("image_rgb").to_pylist()[row_in_rg]
+        rgb_bytes = read_row_value(pf, rg_idx, "image_rgb", row_in_rg)
 
         # Decode: flat uint8 bytes → numpy → PIL-equivalent shape [H, W, C]
         arr = np.frombuffer(rgb_bytes, dtype=np.uint8).reshape(

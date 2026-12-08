@@ -1,0 +1,24 @@
+/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/rgb_v2_final_evaluation_v1/audit/phase2/phase2_pid_diagnostics.py:86: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  noise = noise * noise_std[:, None, None] + noise_mean[:, None, None]
+  rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100: 1600/6000
+  rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100: 3200/6000
+  rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100: 4800/6000
+  rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100: 1600/6000
+  rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100: 3200/6000
+  rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100: 4800/6000
+  full-test zero-PiD: 8000/44988
+  full-test zero-PiD: 16000/44988
+  full-test zero-PiD: 24000/44988
+  full-test zero-PiD: 32000/44988
+  full-test zero-PiD: 40000/44988
+mns_pid_subset   normal       ROC-AUC=0.9980 bal=0.9802 f1=0.9802
+mns_pid_subset   zero_pid     ROC-AUC=0.5782 bal=0.5053 f1=0.0420
+mns_pid_subset   zero_ch0     ROC-AUC=0.9859 bal=0.9197 f1=0.9153
+mns_pid_subset   zero_ch1     ROC-AUC=0.9971 bal=0.9718 f1=0.9715
+mns_pid_subset   zero_ch2     ROC-AUC=0.9952 bal=0.9562 f1=0.9550
+mns_pid_subset   permuted_pid ROC-AUC=0.5004 bal=0.4970 f1=0.4946
+mns_pid_subset   noise_pid    ROC-AUC=0.5637 bal=0.5438 f1=0.3755
+mnl_pid_subset   normal       ROC-AUC=0.9996 bal=0.9907 f1=0.9906
+mnl_pid_subset   zero_pid     ROC-AUC=0.4953 bal=0.5008 f1=0.0066
+harness max score diff: {'max_abs_score_diff_vs_phase1_stored': 6.306171417236328e-05, 'exact_within_1e-5': False}
+full-test zero-PiD: {'num_samples': 44988, 'accuracy': 0.1822, 'balanced_accuracy': 0.5053, 'precision': 0.9122, 'recall': 0.0205, 'specificity': 0.9901, 'f1_score': 0.0401, 'roc_auc': 0.5747, 'average_precision': 0.8666, 'tn': 7426, 'fp': 74, 'fn': 36719, 'tp': 769, 'mean_score_real': 0.4291, 'mean_score_ai': 0.5017, 'delta_vs_normal_roc_auc': -0.4228, 'delta_vs_normal_f1': -0.9493}

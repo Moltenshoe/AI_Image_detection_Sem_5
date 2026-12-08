@@ -14,7 +14,7 @@ import json
 import os
 import random
 import time
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import numpy as np
 import torch
@@ -74,12 +74,14 @@ class PyTorchTrainer:
         device: str = "auto",
         extra_metadata: Optional[Dict[str, Any]] = None,
         memory_guard: Optional[MemoryGuard] = None,
+        progress_callback: Optional[Callable[[Dict[str, Any]], None]] = None,
     ) -> None:
         self.config = config
         self.device = resolve_device(device)
         self.model = model.to(self.device)
         self.extra_metadata = dict(extra_metadata or {})
         self.memory_guard = memory_guard
+        self.progress_callback = progress_callback
         self.criterion = nn.BCEWithLogitsLoss()
 
         opt_cfg = config.optimizer
@@ -196,10 +198,17 @@ class PyTorchTrainer:
                     random.setstate(rng["python"])
                 if "numpy" in rng:
                     np.random.set_state(rng["numpy"])
+                # RNG states must be CPU ByteTensors; map_location=self.device may
+                # have moved them to CUDA during torch.load.
                 if "torch" in rng:
-                    torch.set_rng_state(rng["torch"])
+                    torch_state = rng["torch"]
+                    torch.set_rng_state(
+                        torch_state.cpu() if torch.is_tensor(torch_state) else torch_state
+                    )
                 if "cuda" in rng and torch.cuda.is_available():
-                    torch.cuda.set_rng_state_all(rng["cuda"])
+                    torch.cuda.set_rng_state_all(
+                        [s.cpu() if torch.is_tensor(s) else s for s in rng["cuda"]]
+                    )
             self.best_val_loss = float(ckpt.get("best_val_loss", float("inf")))
             self.best_epoch = int(ckpt.get("best_epoch", -1))
             self.optimizer_steps = int(ckpt.get("optimizer_steps", 0))
@@ -294,10 +303,12 @@ class PyTorchTrainer:
                 "epoch_duration_sec": round(duration, 4),
                 "optimizer_steps": int(self.optimizer_steps),
                 "samples_seen": int(self.samples_seen),
+                "resources": self.memory_guard.snapshot(device=self.device) if self.memory_guard else {},
             }
             self.history.append(record)
 
-            if val_loss < self.best_val_loss - min_delta:
+            best_updated = val_loss < self.best_val_loss - min_delta
+            if best_updated:
                 self.best_val_loss = float(val_loss)
                 self.best_epoch = epoch
                 self._no_improve_count = 0
@@ -307,6 +318,24 @@ class PyTorchTrainer:
 
             atomic_torch_save(self._checkpoint_payload(epoch), self.last_ckpt_path)
             atomic_write_json(self.history, self.history_path)
+
+            if self.progress_callback is not None:
+                durations = [float(item.get("epoch_duration_sec", 0.0)) for item in self.history]
+                avg_epoch_sec = sum(durations) / max(len(durations), 1)
+                event = {
+                    **record,
+                    "epoch_number": epoch + 1,
+                    "total_epochs": self.config.max_epochs,
+                    "best_epoch": self.best_epoch,
+                    "epochs_without_improvement": self._no_improve_count,
+                    "early_stopping_patience": patience,
+                    "epochs_remaining": max(0, self.config.max_epochs - epoch - 1),
+                    "estimated_remaining_sec": avg_epoch_sec * max(0, self.config.max_epochs - epoch - 1),
+                    "train_samples_per_epoch": len(train_loader.dataset),
+                    "checkpoint_status": "best_and_last_saved" if best_updated else "last_saved",
+                    "resources": record["resources"],
+                }
+                self.progress_callback(event)
 
             if self._no_improve_count >= patience:
                 break

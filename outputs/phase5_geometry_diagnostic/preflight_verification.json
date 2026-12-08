@@ -1,0 +1,28 @@
+{
+  "checkpoints_exist": {
+    "forensic_mlp_small_b111_r256_f100": true,
+    "forensic_xgb_default_b111_pca83_r256_f100": true,
+    "forensic_logreg_default_b111_pca83_r256_f100": true,
+    "rgb_mobilenet_v3_small_mode_A_r256_f100": true
+  },
+  "pca_fit_artifacts": [
+    "outputs/feature_cache/fit_e00ca9d8f13c70b0.pkl"
+  ],
+  "ae_hybrid_checkpoints_present": false,
+  "sample_count": 100,
+  "identical_ids_both_conditions": true,
+  "label_counts": {
+    "0": 50,
+    "1": 50
+  },
+  "family_counts": {
+    "Real": 50,
+    "SD3": 10,
+    "SDXL": 10,
+    "SD2.1": 10,
+    "Midjourney": 10,
+    "DALL-E3": 10
+  },
+  "no_test_samples": true,
+  "index_cross_verified_with_SplitImageDataset": true
+}

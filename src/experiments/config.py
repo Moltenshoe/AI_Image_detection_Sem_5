@@ -32,7 +32,7 @@ class ExperimentConfig:
     resolution: int = 256
     train_fraction: float = 1.0
     feature_representation: Dict[str, Any] = field(default_factory=dict)
-    model_architecture: str = "lightgbm"
+    model_architecture: str = "xgboost"
     model_variant: str = "small"
     model_params: Dict[str, Any] = field(default_factory=dict)
     optimizer: Dict[str, Any] = field(

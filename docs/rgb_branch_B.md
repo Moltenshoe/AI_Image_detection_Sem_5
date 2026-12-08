@@ -1,5 +1,11 @@
 # RGB Branch B --- Research, Verification, and Replacement Specification
 
+> **Historical document (preserved unchanged).** This research specification
+> predates the active RGB redesign (DEC-017). The active RGB pipeline consists of
+> RGB-only and RGB+PiD inputs; Branch B's approved PiD implementation
+> (`src/rgb/branch_b_nqp/pid.py`, $s=0.2$) is unchanged and active. References
+> here to Lab/Branch A describe the historical, now-inactive Lab representation.
+
 **Status:** Research specification; no production change authorized\
 **Intended location:** `docs/rgb_branch_B.md`\
 **Scope:** RGB pipeline Branch B only\

@@ -165,6 +165,23 @@ class MemoryGuard:
                         snap["nvml_gpu_util_pct"] = float(first[2].strip())
             except Exception:
                 pass
+        try:
+            swap = psutil.swap_memory()
+            snap["sys_swap_used_mb"] = round(swap.used / (1024.0 ** 2), 2)
+            snap["sys_swap_percent_used"] = float(swap.percent)
+        except Exception:
+            pass
+        try:
+            snap["system_cpu_percent"] = float(psutil.cpu_percent(interval=None))
+            snap["process_cpu_percent"] = float(self._proc.cpu_percent(interval=None))
+        except Exception:
+            pass
+        try:
+            disk = shutil.disk_usage(REPO_ROOT)
+            snap["disk_free_gb"] = round(disk.free / (1024.0 ** 3), 2)
+            snap["disk_used_percent"] = round(100.0 * disk.used / disk.total, 2)
+        except Exception:
+            pass
         return snap
 
     def check_ram(self, stage: str = "runtime") -> Dict[str, Any]:

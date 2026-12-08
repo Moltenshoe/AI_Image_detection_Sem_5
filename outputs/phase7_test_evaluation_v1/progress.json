@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "completed": 75,
+  "failed": 0,
+  "total": 75,
+  "current": "forensic_xgb_default_branch_E_pca19_f100",
+  "started_at": 1796576259.8356318,
+  "last_metrics": {
+    "experiment_id": "forensic_xgb_default_branch_E_pca19_f100",
+    "roc_auc": 0.8627819253333333,
+    "pr_auc": 0.9648016843024838,
+    "balanced_accuracy": 0.7794666666666668
+  },
+  "peak_process_rss_gb": 2.106767578125,
+  "min_available_ram_gb": 7.742177734375,
+  "min_free_disk_gb": 24.126,
+  "stop_reason": null,
+  "current_index": 75,
+  "last_duration_sec": 0.5125341415405273,
+  "elapsed_sec": 1312.039277791977,
+  "finished_at": 1796577571.8752558
+}

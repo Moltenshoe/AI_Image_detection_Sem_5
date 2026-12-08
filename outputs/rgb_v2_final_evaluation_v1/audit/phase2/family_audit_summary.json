@@ -1,0 +1,188 @@
+{
+  "manifest_join": "manifest rows linked to raw rows by (source_file, source_row); Label_A agrees on all rows: True",
+  "total_rows": 96000,
+  "retained_rows": 95948,
+  "true_family_block_order_by_shard": {
+    "test-00000-of-00008.parquet": false,
+    "test-00001-of-00008.parquet": false,
+    "test-00002-of-00008.parquet": false,
+    "test-00003-of-00008.parquet": false,
+    "test-00004-of-00008.parquet": false,
+    "test-00005-of-00008.parquet": false,
+    "test-00006-of-00008.parquet": false,
+    "test-00007-of-00008.parquet": false,
+    "train-00000-of-00007.parquet": true,
+    "train-00001-of-00007.parquet": true,
+    "train-00002-of-00007.parquet": true,
+    "train-00003-of-00007.parquet": true,
+    "train-00004-of-00007.parquet": true,
+    "train-00005-of-00007.parquet": true,
+    "train-00006-of-00007.parquet": true,
+    "validation-00000-of-00002.parquet": false,
+    "validation-00001-of-00002.parquet": false
+  },
+  "true_families_total": 16004,
+  "caption_families_total": 9884,
+  "caption_collision_note": "caption strings are reused across distinct source families (e.g. generic prompts), so caption families over-merge; counts below are upper bounds",
+  "shard_vs_project_split": {
+    "test-00000-of-00008.parquet": {
+      "test": 5625
+    },
+    "test-00001-of-00008.parquet": {
+      "test": 5625
+    },
+    "test-00002-of-00008.parquet": {
+      "test": 5625
+    },
+    "test-00003-of-00008.parquet": {
+      "test": 5625
+    },
+    "test-00004-of-00008.parquet": {
+      "test": 5625
+    },
+    "test-00005-of-00008.parquet": {
+      "test": 5625
+    },
+    "test-00006-of-00008.parquet": {
+      "test": 5625
+    },
+    "test-00007-of-00008.parquet": {
+      "test": 5625
+    },
+    "train-00000-of-00007.parquet": {
+      "train": 6000
+    },
+    "train-00001-of-00007.parquet": {
+      "train": 6000
+    },
+    "train-00002-of-00007.parquet": {
+      "train": 6000
+    },
+    "train-00003-of-00007.parquet": {
+      "train": 6000
+    },
+    "train-00004-of-00007.parquet": {
+      "train": 6000
+    },
+    "train-00005-of-00007.parquet": {
+      "train": 6000
+    },
+    "train-00006-of-00007.parquet": {
+      "train": 6000
+    },
+    "validation-00000-of-00002.parquet": {
+      "validation": 4500
+    },
+    "validation-00001-of-00002.parquet": {
+      "validation": 4500
+    }
+  },
+  "true_family_spanning": {
+    "families_total": 7000,
+    "families_spanning_train_test": 0,
+    "families_spanning_train_validation": 0,
+    "families_spanning_validation_test": 0,
+    "families_spanning_all_three": 0,
+    "families_generator_variants_split_across_splits": 0,
+    "families_real_vs_generated_split_mismatch": 0,
+    "rows_in_train_test_families": {
+      "train": 0,
+      "validation": 0,
+      "test": 0
+    },
+    "rows_in_train_validation_families": {
+      "train": 0,
+      "validation": 0,
+      "test": 0
+    },
+    "rows_in_validation_test_families": {
+      "train": 0,
+      "validation": 0,
+      "test": 0
+    },
+    "pct_rows_affected": {
+      "train": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    "scope": "rows in family-block-ordered shards only (7 shards: ['train-00000-of-00007.parquet', 'train-00001-of-00007.parquet', 'train-00002-of-00007.parquet', 'train-00003-of-00007.parquet']...)"
+  },
+  "caption_family_spanning": {
+    "families_total": 9884,
+    "families_spanning_train_test": 31,
+    "families_spanning_train_validation": 25,
+    "families_spanning_validation_test": 7,
+    "families_spanning_all_three": 4,
+    "families_generator_variants_split_across_splits": 55,
+    "families_real_vs_generated_split_mismatch": 55,
+    "rows_in_train_test_families": {
+      "train": 240,
+      "validation": 30,
+      "test": 930
+    },
+    "rows_in_train_validation_families": {
+      "train": 174,
+      "validation": 174,
+      "test": 120
+    },
+    "rows_in_validation_test_families": {
+      "train": 36,
+      "validation": 48,
+      "test": 210
+    },
+    "pct_rows_affected": {
+      "train": 0.986,
+      "validation": 2.469,
+      "test": 2.534
+    }
+  },
+  "index_ranges_per_split": {
+    "train": {
+      "sample_idx_min": 0,
+      "sample_idx_max": 41999,
+      "sample_idx_median": 20994.0
+    },
+    "validation": {
+      "sample_idx_min": 0,
+      "sample_idx_max": 8999,
+      "sample_idx_median": 4499.0
+    },
+    "test": {
+      "sample_idx_min": 0,
+      "sample_idx_max": 44999,
+      "sample_idx_median": 22494.5
+    }
+  },
+  "sample_idx_separates_train_vs_test_auc": 0.5333848531306506,
+  "group_disjoint_feasibility": {
+    "unit": "caption_family (upper-bound grouping) / true_family where recoverable (official train shards)",
+    "caption_families_retained": 9884,
+    "true_families_retained": 16004,
+    "rows_per_caption_family_dist": {
+      "5": 40,
+      "6": 8290,
+      "12": 45,
+      "18": 6,
+      "24": 2,
+      "26": 1,
+      "29": 8,
+      "30": 1457,
+      "36": 27,
+      "42": 5
+    },
+    "class_ratio": "each true family = 1 real + 5 AI; keeping families whole preserves the 1:5 class ratio and the generator composition exactly",
+    "generator_rows_retained": {
+      "DALL-E3": 16000,
+      "Midjourney": 15948,
+      "Real": 16000,
+      "SD2.1": 16000,
+      "SD3": 16000,
+      "SDXL": 16000
+    },
+    "expected_70_15_15_rows": {
+      "train": 67164,
+      "validation": 14392,
+      "test": 14392
+    }
+  }
+}

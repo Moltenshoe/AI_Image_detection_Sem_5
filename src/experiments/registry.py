@@ -78,34 +78,12 @@ def build_default_registry() -> ExperimentRegistry:
     reg = ExperimentRegistry()
 
     # ------------------------------------------------------------------
-    # 1. Forensic Pipeline Experiments (LightGBM + TinyMLP, budgets, resolutions, subsets)
+    # 1. Forensic Pipeline Experiments (XGBoost, CatBoost, LogReg, TinyMLP).
+    #    LightGBM is removed from future experiment generation (Phase 2,
+    #    2026-12-06). Historical LightGBM artifacts and their loading code are
+    #    preserved for inspection only.
     # ------------------------------------------------------------------
-    for budget in (111, 64, 32, 16, 8):
-        reg.register(
-            ExperimentConfig(
-                experiment_id=f"forensic_lgb_small_b{budget}_r256_f100",
-                pipeline="forensic",
-                resolution=256,
-                train_fraction=1.0,
-                feature_representation={"budget": budget},
-                model_architecture="lightgbm",
-                model_variant="small",
-                model_params={
-                    "n_estimators": 200,
-                    "learning_rate": 0.05,
-                    "num_leaves": 31,
-                    "max_depth": 8,
-                    "n_jobs": 4,
-                    "early_stopping_rounds": 50,
-                },
-                batch_size=256,
-                max_epochs=1,
-                group="forensic_budgets",
-                notes=f"LightGBM-Small on mRMR {budget}-feature forensic budget at 256x256.",
-            )
-        )
-
-    for arch, tag, params, desc in (
+    forensic_models = (
         (
             "xgboost",
             "xgb",
@@ -140,7 +118,8 @@ def build_default_registry() -> ExperimentRegistry:
             },
             "LogisticRegression-CPU",
         ),
-    ):
+    )
+    for arch, tag, params, desc in forensic_models:
         for budget in (111, 64, 32, 16, 8):
             reg.register(
                 ExperimentConfig(
@@ -158,23 +137,6 @@ def build_default_registry() -> ExperimentRegistry:
                     notes=f"{desc} on mRMR {budget}-feature forensic budget at 256x256.",
                 )
             )
-
-    reg.register(
-        ExperimentConfig(
-            experiment_id="forensic_lgb_large_b111_r256_f100",
-            pipeline="forensic",
-            resolution=256,
-            train_fraction=1.0,
-            feature_representation={"budget": 111},
-            model_architecture="lightgbm",
-            model_variant="large",
-            model_params={"n_estimators": 300, "learning_rate": 0.05, "num_leaves": 63},
-            batch_size=256,
-            max_epochs=1,
-            group="forensic_models",
-            notes="LightGBM-Large on full 111-feature forensic bank at 256x256.",
-        )
-    )
 
     for variant, hidden in (("small", [64, 32]), ("large", [256, 128, 64])):
         reg.register(
@@ -195,7 +157,10 @@ def build_default_registry() -> ExperimentRegistry:
             )
         )
 
-    # Individual forensic branches & meaningful branch combinations (canonical 256x256)
+    # Individual forensic branches & meaningful branch combinations (canonical 256x256).
+    # Non-PCA baselines for the Phase 2 PCA study, paired with the two PCA-study
+    # families (XGBoost + LogReg). The full-111 baselines already exist at
+    # forensic_{xgb,logreg}_default_b111_r256_f100 and are not duplicated here.
     branch_specs = [
         ("branch_A", ["A"], "Branch A (Frequency & Synthbuster, 34 features)"),
         ("branch_B", ["B"], "Branch B (3-level Haar Wavelet, 30 features)"),
@@ -206,86 +171,88 @@ def build_default_registry() -> ExperimentRegistry:
         ("branch_ABE", ["A", "B", "E"], "Combined Branches A + B + E (90 features)"),
         ("branch_ABCD", ["A", "B", "C_LBP", "D_MFR"], "Combined Branches A + B + C_LBP + D_MFR (85 features)"),
     ]
+    pca_study_models = (
+        ("xgboost", "xgb", forensic_models[0][2], "XGBoost-CPU"),
+        ("logistic_regression", "logreg", forensic_models[2][2], "LogisticRegression-CPU"),
+    )
     for tag, branch_list, desc in branch_specs:
-        reg.register(
-            ExperimentConfig(
-                experiment_id=f"forensic_lgb_small_{tag}_f100",
-                pipeline="forensic",
-                resolution=256,
-                train_fraction=1.0,
-                feature_representation={"branches": branch_list},
-                model_architecture="lightgbm",
-                model_variant="small",
-                model_params={"n_estimators": 100, "learning_rate": 0.05, "num_leaves": 31},
-                batch_size=256,
-                max_epochs=1,
-                group="forensic_branches",
-                notes=f"LightGBM-Small on {desc}.",
+        for arch, tag_m, params, desc_m in pca_study_models:
+            reg.register(
+                ExperimentConfig(
+                    experiment_id=f"forensic_{tag_m}_default_{tag}_f100",
+                    pipeline="forensic",
+                    resolution=256,
+                    train_fraction=1.0,
+                    feature_representation={"branches": branch_list},
+                    model_architecture=arch,
+                    model_variant="default",
+                    model_params=dict(params),
+                    batch_size=256,
+                    max_epochs=1,
+                    group="forensic_branches",
+                    notes=f"{desc_m} on {desc} (non-PCA baseline for the PCA study).",
+                )
             )
-        )
 
-    for frac, tag in ((0.1, "10"), (0.25, "25"), (0.5, "50"), (0.75, "75")):
-        reg.register(
-            ExperimentConfig(
-                experiment_id=f"forensic_lgb_small_b111_r256_f{tag}",
-                pipeline="forensic",
-                resolution=256,
-                train_fraction=frac,
-                feature_representation={"budget": 111},
-                model_architecture="lightgbm",
-                model_variant="small",
-                model_params={
-                    "n_estimators": 200,
-                    "learning_rate": 0.05,
-                    "num_leaves": 31,
-                    "max_depth": 8,
-                    "n_jobs": 4,
-                    "early_stopping_rounds": 50,
-                },
-                batch_size=256,
-                max_epochs=1,
-                group="forensic_fractions",
-                notes=f"LightGBM-Small on {tag}% stratified training subset.",
-            )
-        )
+    # ------------------------------------------------------------------
+    # 1b. PCA dimensionality-reduction study (Phase 2).
+    # Component rule (documented, non-arbitrary): for source dim d,
+    #   k50 = max(2, d // 2), k75 = max(3, (3 * d) // 4)
+    # i.e. ~50% and ~75% retention. Always valid (k < d), meaningful
+    # reduction, deduplicated, 2 configs per representation.
+    # PCA is fit on TRAIN only (src/training/feature_pca.py).
+    # ------------------------------------------------------------------
+    pca_reps = [
+        ("branch_A", ["A"], 34),
+        ("branch_B", ["B"], 30),
+        ("branch_C_LBP", ["C_LBP"], 16),
+        ("branch_D_MFR", ["D_MFR"], 5),
+        ("branch_E", ["E"], 26),
+        ("branch_AB", ["A", "B"], 64),
+        ("branch_ABE", ["A", "B", "E"], 90),
+        ("branch_ABCD", ["A", "B", "C_LBP", "D_MFR"], 85),
+        ("b111", None, 111),  # full 111-feature bank ({"budget": 111})
+    ]
+    for tag, branch_list, dim in pca_reps:
+        for k in sorted({max(2, dim // 2), max(3, (3 * dim) // 4)}):
+            if branch_list is not None:
+                rep = {
+                    "branches": list(branch_list),
+                    "pca": {"n_components": k, "scaler": "standard"},
+                }
+                id_str = f"forensic_{{}}_default_{tag}_pca{k}_f100"
+            else:
+                rep = {
+                    "budget": 111,
+                    "pca": {"n_components": k, "scaler": "standard"},
+                }
+                id_str = f"forensic_{{}}_default_b111_pca{k}_r256_f100"
+            for arch, tag_m, params, desc_m in pca_study_models:
+                reg.register(
+                    ExperimentConfig(
+                        experiment_id=id_str.format(tag_m),
+                        pipeline="forensic",
+                        resolution=256,
+                        train_fraction=1.0,
+                        feature_representation=rep,
+                        model_architecture=arch,
+                        model_variant="default",
+                        model_params=dict(params),
+                        batch_size=256,
+                        max_epochs=1,
+                        group="forensic_pca",
+                        notes=(
+                            f"{desc_m} on PCA(k={k}) of {tag} ({dim} features, "
+                            f"train-only scaler+PCA, ~{k / dim:.0%} retention)."
+                        ),
+                    )
+                )
 
-    for arch, tag, params, desc in (
-        (
-            "xgboost",
-            "xgb",
-            {
-                "n_estimators": 300,
-                "learning_rate": 0.05,
-                "max_depth": 6,
-                "max_bin": 256,
-                "n_jobs": 4,
-                "early_stopping_rounds": 50,
-            },
-            "XGBoost-CPU",
-        ),
-        (
-            "catboost",
-            "catboost",
-            {
-                "iterations": 500,
-                "learning_rate": 0.05,
-                "depth": 6,
-                "thread_count": 4,
-                "early_stopping_rounds": 50,
-            },
-            "CatBoost-CPU",
-        ),
-        (
-            "logistic_regression",
-            "logreg",
-            {
-                "c_grid": [0.01, 0.1, 1.0, 10.0],
-                "max_iter": 1000,
-            },
-            "LogisticRegression-CPU",
-        ),
-    ):
-        for frac, tag_f in ((0.25, "25"), (0.5, "50"), (0.75, "75")):
+    # Data-fraction study (Phase 2 redesign): 10% and 25% fractions removed;
+    # 100% duplicates avoided (see forensic_budgets at b111). f50/f75 retained
+    # with the retained model families.
+    for arch, tag, params, desc in forensic_models:
+        for frac, tag_f in ((0.5, "50"), (0.75, "75")):
             reg.register(
                 ExperimentConfig(
                     experiment_id=f"forensic_{tag}_default_b111_r256_f{tag_f}",
@@ -304,99 +271,76 @@ def build_default_registry() -> ExperimentRegistry:
             )
 
     # ------------------------------------------------------------------
-    # 2. RGB Pipeline Experiments (Modes A/B/C/D, MobileNetV3 & ShuffleNetV2)
+    # 2. RGB Pipeline Experiments (RGB-only and RGB+PiD; no active Lab inputs)
+    # Distinct v2 IDs prevent collisions with historical mode-based outputs.
     # ------------------------------------------------------------------
-    for mode in ("A", "B", "C", "D"):
-        reg.register(
-            ExperimentConfig(
-                experiment_id=f"rgb_mobilenet_v3_small_mode_{mode}_r256_f100",
-                pipeline="rgb",
-                resolution=256,
-                train_fraction=1.0,
-                feature_representation={"mode": mode},
-                model_architecture="mobilenet_v3",
-                model_variant="small",
-                model_params={"pretrained": False, "dropout": 0.2},
-                optimizer={"name": "adamw", "lr": 3e-4, "weight_decay": 1e-4},
-                batch_size=32,
-                max_epochs=20,
-                group="rgb_modes",
-                notes=f"MobileNetV3-Small on RGB Mode {mode} at 256x256.",
-            )
-        )
+    rgb_pid_rep = {"input": "rgb_pid", "channel_order": ["R", "G", "B", "PiD_R", "PiD_G", "PiD_B"]}
+    rgb_opt = {"name": "adamw", "lr": 3e-4, "weight_decay": 1e-4}
 
     reg.register(
         ExperimentConfig(
-            experiment_id="rgb_mobilenet_v3_large_mode_D_r256_f100",
-            pipeline="rgb",
-            resolution=256,
-            train_fraction=1.0,
-            feature_representation={"mode": "D"},
-            model_architecture="mobilenet_v3",
-            model_variant="large",
-            model_params={"pretrained": False, "dropout": 0.2},
-            optimizer={"name": "adamw", "lr": 3e-4, "weight_decay": 1e-4},
-            batch_size=32,
-            max_epochs=20,
-            group="rgb_models",
-            notes="MobileNetV3-Large on RGB Mode D (9ch) at 256x256.",
+            experiment_id="rgb_v2_mobilenet_v3_small_rgb_r256_f100",
+            pipeline="rgb", resolution=256, train_fraction=1.0,
+            feature_representation={"input": "rgb", "channel_order": ["R", "G", "B"]},
+            model_architecture="mobilenet_v3", model_variant="small",
+            model_params={"pretrained": False, "dropout": 0.2}, optimizer=dict(rgb_opt),
+            batch_size=32, max_epochs=20, group="rgb_baselines",
+            notes="Independent three-channel MobileNetV3-Small RGB baseline at 256x256.",
+        )
+    )
+    reg.register(
+        ExperimentConfig(
+            experiment_id="rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100",
+            pipeline="rgb", resolution=256, train_fraction=1.0,
+            feature_representation=dict(rgb_pid_rep),
+            model_architecture="mobilenet_v3", model_variant="small",
+            model_params={"pretrained": False, "dropout": 0.2}, optimizer=dict(rgb_opt),
+            batch_size=32, max_epochs=20, group="rgb_baselines",
+            notes="MobileNetV3-Small on RGB followed by the three exact PiD residual channels at 256x256.",
         )
     )
 
-    for variant in ("small", "large"):
+    for arch, variant, tag in (
+        ("mobilenet_v3", "large", "mobilenet_v3_large"),
+        ("shufflenet_v2", "small", "shufflenet_v2_small"),
+        ("shufflenet_v2", "large", "shufflenet_v2_large"),
+    ):
         reg.register(
             ExperimentConfig(
-                experiment_id=f"rgb_shufflenet_v2_{variant}_mode_D_r256_f100",
-                pipeline="rgb",
-                resolution=256,
-                train_fraction=1.0,
-                feature_representation={"mode": "D"},
-                model_architecture="shufflenet_v2",
-                model_variant=variant,
-                model_params={"pretrained": False},
-                optimizer={"name": "adamw", "lr": 3e-4, "weight_decay": 1e-4},
-                batch_size=32,
-                max_epochs=20,
-                group="rgb_models",
-                notes=f"ShuffleNetV2-{variant} on RGB Mode D (9ch) at 256x256.",
+                experiment_id=f"rgb_v2_{tag}_rgb_pid_r256_f100",
+                pipeline="rgb", resolution=256, train_fraction=1.0,
+                feature_representation=dict(rgb_pid_rep),
+                model_architecture=arch, model_variant=variant,
+                model_params={"pretrained": False, **({"dropout": 0.2} if arch == "mobilenet_v3" else {})},
+                optimizer=dict(rgb_opt), batch_size=32, max_epochs=20,
+                group="rgb_backbones",
+                notes=f"{tag.replace('_', ' ').title()} on RGB plus exact PiD residual channels at 256x256.",
             )
         )
 
     for res in (128, 192, 224):
         reg.register(
             ExperimentConfig(
-                experiment_id=f"rgb_mobilenet_v3_small_mode_D_r{res}_f100",
-                pipeline="rgb",
-                resolution=res,
-                train_fraction=1.0,
-                feature_representation={"mode": "D"},
-                model_architecture="mobilenet_v3",
-                model_variant="small",
-                model_params={"pretrained": False, "dropout": 0.2},
-                optimizer={"name": "adamw", "lr": 3e-4, "weight_decay": 1e-4},
-                batch_size=32,
-                max_epochs=20,
-                group="rgb_resolutions",
-                notes=f"MobileNetV3-Small on RGB Mode D at {res}x{res}.",
+                experiment_id=f"rgb_v2_mobilenet_v3_small_rgb_pid_r{res}_f100",
+                pipeline="rgb", resolution=res, train_fraction=1.0,
+                feature_representation=dict(rgb_pid_rep),
+                model_architecture="mobilenet_v3", model_variant="small",
+                model_params={"pretrained": False, "dropout": 0.2}, optimizer=dict(rgb_opt),
+                batch_size=32, max_epochs=20, group="rgb_resolutions",
+                notes=f"MobileNetV3-Small RGB+PiD at {res}x{res}; canonical RGB is resized before PiD extraction.",
             )
         )
 
     for frac, tag in ((0.1, "10"), (0.25, "25"), (0.5, "50")):
         reg.register(
             ExperimentConfig(
-                experiment_id=f"rgb_mobilenet_v3_small_mode_D_r256_f{tag}",
-                pipeline="rgb",
-                resolution=256,
-                train_fraction=frac,
-                feature_representation={"mode": "D"},
-                model_architecture="mobilenet_v3",
-                model_variant="small",
-                model_params={"pretrained": False, "dropout": 0.2},
-                optimizer={"name": "adamw", "lr": 3e-4, "weight_decay": 1e-4},
-                batch_size=32,
-                max_epochs=20,
-                group="rgb_fractions",
-                notes=f"MobileNetV3-Small on RGB Mode D with {tag}% stratified training subset.",
+                experiment_id=f"rgb_v2_mobilenet_v3_small_rgb_pid_r256_f{tag}",
+                pipeline="rgb", resolution=256, train_fraction=frac,
+                feature_representation=dict(rgb_pid_rep),
+                model_architecture="mobilenet_v3", model_variant="small",
+                model_params={"pretrained": False, "dropout": 0.2}, optimizer=dict(rgb_opt),
+                batch_size=32, max_epochs=20, group="rgb_fractions",
+                notes=f"MobileNetV3-Small RGB+PiD with a {tag}% stratified training subset at 256x256.",
             )
         )
 

@@ -1,0 +1,13 @@
+{
+  "pixel_exact_dup_sets": 19,
+  "pixel_exact_rows": 71,
+  "pixel_exact_cross_split_sets": 12,
+  "strong_near_dup_pairs_hamming_1_8_of_256": 29342,
+  "strong_near_dup_crossing_splits": 9,
+  "byte_exact_cross_split_images": 12,
+  "byte_exact_cross_split_rows_by_split_gen": {
+    "test|Midjourney": 9,
+    "train|Midjourney": 36,
+    "validation|Midjourney": 9
+  },
+  "validation_rows_identical_to_train_rows": 

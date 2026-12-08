@@ -9,17 +9,17 @@ Supported stratified training fractions (`SUPPORTED_TRAIN_FRACTIONS` in `src/dat
 ```text
 0.1 (10%) / 0.25 (25%) / 0.5 (50%) / 0.75 (75%) / 1.0 (100%)
 ```
-*(Forensic fractions: 10%, 25%, 50%, 75%, 100%; RGB fractions: 10%, 25%, 50%, 100%.)*
+*(The dataset API supports these values. In the active forensic registry, f50/f75 are used in the fraction group and f100 in the other groups; f10/f25 are not currently registered. RGB registry fractions include 10%, 25%, 50%, and 100%.)*
 
 ### Factor 2 — Feature / Input Representation Budget
 - **Forensic budgets:** `111 / 64 / 32 / 16 / 8` (mRMR train-only selection) + branch ablations (`A, B, C_LBP, D_MFR, E, AB, ABE, ABCD`).
-- **RGB input modes:** `A` (3ch RGB), `B` (6ch RGB+Lab), `C` (6ch RGB+PiD), `D` (9ch RGB+Lab+PiD).
-- **RGB resolutions:** `128 / 192 / 224 / 256` (`SUPPORTED_RESOLUTIONS`).
+- **RGB inputs:** `rgb` (3ch RGB) and `rgb_pid` (6ch RGB followed by PiD). Historical Lab modules are inactive and rejected by active dataset/model input contracts.
+- **RGB resolutions:** `128 / 192 / 224 / 256` (`SUPPORTED_RESOLUTIONS`). PiD is computed after the canonical RGB has been resized to the target resolution. Optional PiD cache is train/validation only and guarded by a 5 GiB free-space reserve.
 - **AE modes:** `pixel` (Pixel CAE), `feature` (Feature AE on frozen MobileNetV3-Small/Large), `hybrid` (Hybrid AE v2).
 
 ### Factor 3 — Model Type
-- **Forensics:** LightGBM (`small`, `large`), XGBoost, CatBoost, Logistic Regression, TinyMLP (`small`, `large`).
-- **RGB:** MobileNetV3-Small, ShuffleNetV2 (`small`, `large`). *(MobileNetV3-Large removed from RGB matrix per DEC-016.)*
+- **Forensics:** the active registry uses XGBoost, CatBoost, Logistic Regression, and TinyMLP (`small`, `large`); the LightGBM wrapper remains for historical checkpoint compatibility only.
+- **RGB:** the exact 11-configuration matrix in `src/experiments/registry.py`: RGB-only and RGB+PiD MobileNetV3-Small baselines; three RGB+PiD backbone variants (MobileNetV3-Large and ShuffleNetV2 small/large); three resolution variants; three training-fraction variants. The 100%/256px reference is shared across ablations.
 - **AE:** Dual Pixel CAE, Dual Feature AE, Hybrid AE v2.
 - **Late Fusion:** Equal-weight, Learned non-negative weighted, Logistic stacking.
 
@@ -48,3 +48,9 @@ Supported stratified training fractions (`SUPPORTED_TRAIN_FRACTIONS` in `src/dat
 ## 4. Reproducibility
 
 Every experiment directory (`outputs/experiments/<experiment_id>/`) records `config.json` (with `feature_cache_key` and `checkpoint_compatibility_key`), `experiment_metadata.json`, `training_history.json`, `validation_results.json`, `validation_predictions.parquet`, and `train.log`.
+
+### RGB redesign policy (DEC-017)
+- Original data and official split definitions are unchanged; model development uses the deduplicated train/validation manifests (`defactify_v1_deduplicated_split_v1`) without renumbering sample IDs.
+- Historical checkpoints and results predate the RGB redesign and must not be reported as results of the `rgb_v2_*` matrix; the partial Lab-dependent Mode B run must not be resumed.
+- Redesigned experiments use new `rgb_v2_*` output identifiers, so historical outputs cannot be overwritten.
+- Test data remains untouched until the evaluation stage. Training has not yet started for the redesigned matrix.

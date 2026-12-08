@@ -1,0 +1,17 @@
+{
+  "pipeline": "rgb",
+  "counts": {
+    "completed": 0,
+    "skipped": 0,
+    "failed": 1,
+    "interrupted": 0
+  },
+  "total_requested": 13,
+  "results": [
+    {
+      "experiment_id": "rgb_mobilenet_v3_small_mode_A_r256_f100",
+      "status": "failed",
+      "error": "System available RAM (1.03 GB) fell below safety threshold (3.81 GB) during 'pytorch_epoch_1_start'."
+    }
+  ]
+}

@@ -131,10 +131,14 @@ def run_experiment(
         return pt_trainer.fit(tr_loader, va_loader, resume=resume)
 
     if config.pipeline == "rgb":
-        mode = config.feature_representation.get("mode", "A")
+        from src.rgb.input_contract import resolve_input_kind
+        from src.rgb.pid_cache import configured_pid_cache
+
+        input_kind = resolve_input_kind(config.feature_representation)
         tr_ds = RGBSplitDataset(
             split="train",
-            mode=mode,
+            input_kind=input_kind,
+            pid_cache=configured_pid_cache(config.resolution, "train") if input_kind == "rgb_pid" else None,
             resolution=config.resolution,
             train_fraction=config.train_fraction,
             subset_seed=config.seed,
@@ -142,7 +146,8 @@ def run_experiment(
         )
         va_ds = RGBSplitDataset(
             split="validation",
-            mode=mode,
+            input_kind=input_kind,
+            pid_cache=configured_pid_cache(config.resolution, "validation") if input_kind == "rgb_pid" else None,
             resolution=config.resolution,
             train_fraction=1.0,
             return_metadata=False,
@@ -159,7 +164,7 @@ def run_experiment(
             va_ds, batch_size=config.batch_size, shuffle=False, num_workers=num_workers, seed=config.seed
         )
         model = build_model(config)
-        pt_trainer = PyTorchTrainer(model, config, extra_metadata={"rgb_mode": mode})
+        pt_trainer = PyTorchTrainer(model, config, extra_metadata={"rgb_input": input_kind})
         return pt_trainer.fit(tr_loader, va_loader, resume=resume)
 
     raise ValueError(f"Unsupported pipeline: {config.pipeline!r}")

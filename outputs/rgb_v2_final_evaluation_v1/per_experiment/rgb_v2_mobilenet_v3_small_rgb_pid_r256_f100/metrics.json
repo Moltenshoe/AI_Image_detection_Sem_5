@@ -1,0 +1,1657 @@
+{
+  "experiment_id": "rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100",
+  "pipeline": "rgb",
+  "evaluated_at": "2026-12-07T23:39:20+0530",
+  "checkpoint_identity": {
+    "checkpoint_name": "best_checkpoint.pt",
+    "checkpoint_path": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/experiments/rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100/checkpoints/best_checkpoint.pt",
+    "checkpoint_sha256": "69b0257d4457721901756c2cabc34ec1cfa1a1fbacdbccbd0d723c3c92e38855",
+    "checkpoint_compatibility_key": "deefe032e9eab01c",
+    "checkpoint_compatibility_verified": true,
+    "model_architecture": "mobilenet_v3",
+    "model_variant": "small",
+    "in_channels": 6,
+    "rgb_input": "rgb_pid",
+    "resolution": 256,
+    "preprocessing_version": "v2",
+    "dataset_version": "defactify_v1_deduplicated_split_v1",
+    "pid_scale_s": 0.2,
+    "pid_computed": true,
+    "pid_after_resize": true,
+    "train_fraction_at_training": 1.0,
+    "seed": 42
+  },
+  "threshold": 0.8941272497177124,
+  "threshold_provenance": {
+    "source_file": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/experiments/rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100/validation_results.json",
+    "frozen_threshold": 0.8941272497177124,
+    "partition": "threshold_sel_2698",
+    "criterion": "balanced_accuracy",
+    "num_samples": 2698,
+    "sample_id_hash": "e5c99189d1062745",
+    "selection_split": "validation",
+    "statement": "Threshold frozen during training on the threshold_sel validation partition only; not recomputed from train or test labels."
+  },
+  "evaluation_config": {
+    "device": "cuda",
+    "batch_size": 16,
+    "num_workers": 0,
+    "inference_mode": "torch.inference_mode",
+    "checkpoint": "best_checkpoint.pt",
+    "dedup_manifest_dir": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/data_integrity/deduplicated_split_v1",
+    "dataset_version": "defactify_v1_deduplicated_split_v1"
+  },
+  "validation_reference": {
+    "source_file": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/experiments/rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100/validation_results.json",
+    "partition": "threshold_sel_2698",
+    "full_validation_metrics": {
+      "num_samples": 8991,
+      "threshold": 0.8941272497177124,
+      "accuracy": 0.9868757646535424,
+      "balanced_accuracy": 0.9862589774395942,
+      "precision": 0.9970338411756775,
+      "recall": 0.9871846215458551,
+      "f1_score": 0.9920847866917092,
+      "roc_auc": 0.9980824545009567,
+      "pr_auc": 0.9993539560512834,
+      "tpr_at_1pct_fpr": 0.9817113869977306,
+      "tpr_at_5pct_fpr": 0.9979975971165399,
+      "fpr_real": 0.014666666666666666,
+      "fnr_ai": 0.012815378454144974,
+      "confusion_matrix": {
+        "tn": 1478,
+        "fp": 22,
+        "fn": 96,
+        "tp": 7395,
+        "matrix": [
+          [
+            1478,
+            22
+          ],
+          [
+            96,
+            7395
+          ]
+        ]
+      }
+    }
+  },
+  "splits": {
+    "train": {
+      "num_samples": 41969,
+      "num_real": 7000,
+      "num_ai": 34969,
+      "metrics": {
+        "num_samples": 41969,
+        "threshold": 0.8941272497177124,
+        "accuracy": 0.9928518668541066,
+        "balanced_accuracy": 0.9936537994877095,
+        "precision": 0.9989637603983765,
+        "recall": 0.9924504561182762,
+        "f1_score": 0.9956964567493903,
+        "roc_auc": 0.9997525767720797,
+        "pr_auc": 0.9999478642002866,
+        "tpr_at_1pct_fpr": 0.9960250507592439,
+        "tpr_at_5pct_fpr": 0.9998284194572336,
+        "fpr_real": 0.005142857142857143,
+        "fnr_ai": 0.007549543881723813,
+        "confusion_matrix": {
+          "tn": 6964,
+          "fp": 36,
+          "fn": 264,
+          "tp": 34705,
+          "matrix": [
+            [
+              6964,
+              36
+            ],
+            [
+              264,
+              34705
+            ]
+          ]
+        },
+        "specificity": 0.9948571428571429,
+        "tpr_at_10pct_fpr": 1.0,
+        "average_precision": 0.9999478642002866,
+        "pr_auc_trapezoidal": 0.9999478747765571,
+        "pr_auc_note": "pr_auc is Average Precision (AP), identical to the forensic evaluation definition; pr_auc_trapezoidal is trapezoidal area under the precision-recall curve.",
+        "brier_score": 0.003974930139035619,
+        "calibration": {
+          "bins": [
+            {
+              "bin": 0,
+              "bin_range": [
+                0.0,
+                0.1
+              ],
+              "count": 6764,
+              "mean_predicted": 0.0005122221438015524,
+              "empirical_rate": 0.0035481963335304554
+            },
+            {
+              "bin": 1,
+              "bin_range": [
+                0.1,
+                0.2
+              ],
+              "count": 36,
+              "mean_predicted": 0.14339533386131129,
+              "empirical_rate": 0.2777777777777778
+            },
+            {
+              "bin": 2,
+              "bin_range": [
+                0.2,
+                0.30000000000000004
+              ],
+              "count": 22,
+              "mean_predicted": 0.2478682832284407,
+              "empirical_rate": 0.36363636363636365
+            },
+            {
+              "bin": 3,
+              "bin_range": [
+                0.30000000000000004,
+                0.4
+              ],
+              "count": 26,
+              "mean_predicted": 0.35090507910801816,
+              "empirical_rate": 0.3076923076923077
+            },
+            {
+              "bin": 4,
+              "bin_range": [
+                0.4,
+                0.5
+              ],
+              "count": 25,
+              "mean_predicted": 0.45394824504852294,
+              "empirical_rate": 0.16
+            },
+            {
+              "bin": 5,
+              "bin_range": [
+                0.5,
+                0.6000000000000001
+              ],
+              "count": 34,
+              "mean_predicted": 0.5620418611694785,
+              "empirical_rate": 0.38235294117647056
+            },
+            {
+              "bin": 6,
+              "bin_range": [
+                0.6000000000000001,
+                0.7000000000000001
+              ],
+              "count": 62,
+              "mean_predicted": 0.6590100844060222,
+              "empirical_rate": 0.3548387096774194
+            },
+            {
+              "bin": 7,
+              "bin_range": [
+                0.7000000000000001,
+                0.8
+              ],
+              "count": 119,
+              "mean_predicted": 0.7487909097631439,
+              "empirical_rate": 0.5126050420168067
+            },
+            {
+              "bin": 8,
+              "bin_range": [
+                0.8,
+                0.9
+              ],
+              "count": 148,
+              "mean_predicted": 0.8552672452217823,
+              "empirical_rate": 0.8175675675675675
+            },
+            {
+              "bin": 9,
+              "bin_range": [
+                0.9,
+                1.0
+              ],
+              "count": 34733,
+              "mean_predicted": 0.9991766030303869,
+              "empirical_rate": 0.9989923127861112
+            }
+          ],
+          "ece_10bin": 0.0024171866252309065
+        },
+        "ece_10bin": 0.0024171866252309065,
+        "score_histograms": {
+          "real": {
+            "bin_edges": [
+              0.0,
+              0.1,
+              0.2,
+              0.30000000000000004,
+              0.4,
+              0.5,
+              0.6000000000000001,
+              0.7000000000000001,
+              0.8,
+              0.9,
+              1.0
+            ],
+            "counts": [
+              6740,
+              26,
+              14,
+              18,
+              21,
+              21,
+              40,
+              58,
+              27,
+              35
+            ]
+          },
+          "ai": {
+            "bin_edges": [
+              0.0,
+              0.1,
+              0.2,
+              0.30000000000000004,
+              0.4,
+              0.5,
+              0.6000000000000001,
+              0.7000000000000001,
+              0.8,
+              0.9,
+              1.0
+            ],
+            "counts": [
+              24,
+              10,
+              8,
+              8,
+              4,
+              13,
+              22,
+              61,
+              121,
+              34698
+            ]
+          }
+        },
+        "bootstrap_ci": {
+          "status": "ok",
+          "method": "percentile bootstrap resampling whole source families (caption groups)",
+          "group_count": 6948,
+          "n_boot": 200,
+          "seed": 42,
+          "roc_auc": {
+            "ci_95": [
+              0.9996157278489699,
+              0.999853191425099
+            ],
+            "boot_mean": 0.9997514871075462,
+            "valid_replicates": 200
+          },
+          "balanced_accuracy": {
+            "ci_95": [
+              0.992688371065026,
+              0.9945095803522291
+            ],
+            "boot_mean": 0.9935938427430642,
+            "valid_replicates": 200
+          },
+          "f1_score": {
+            "ci_95": [
+              0.9952111839111947,
+              0.9961437134041434
+            ],
+            "boot_mean": 0.9956745145145887,
+            "valid_replicates": 200
+          }
+        }
+      },
+      "real_vs_ai": {
+        "real": {
+          "count": 7000,
+          "accuracy": 0.9948571428571429,
+          "error_rate": 0.005142857142857143,
+          "score_stats": {
+            "count": 7000,
+            "mean": 0.023316831258901556,
+            "std": 0.12649336995311633,
+            "median": 3.040508955720611e-10,
+            "q25": 6.446087912580223e-12,
+            "q75": 2.6916995299330893e-08
+          }
+        },
+        "ai": {
+          "count": 34969,
+          "accuracy": 0.9924504561182762,
+          "error_rate": 0.007549543881723813,
+          "score_stats": {
+            "count": 34969,
+            "mean": 0.9966367095519865,
+            "std": 0.038046372405245936,
+            "median": 0.9999966621398926,
+            "q25": 0.9999595880508423,
+            "q75": 0.9999998807907104
+          }
+        }
+      },
+      "error_analysis": {
+        "false_positive_count": 36,
+        "false_negative_count": 264,
+        "top_false_positives": [
+          {
+            "sample_idx": 27912,
+            "image_id": "train_027912",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9999698400497437
+          },
+          {
+            "sample_idx": 10686,
+            "image_id": "train_010686",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9999558925628662
+          },
+          {
+            "sample_idx": 19260,
+            "image_id": "train_019260",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9996291399002075
+          },
+          {
+            "sample_idx": 17808,
+            "image_id": "train_017808",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.999387264251709
+          },
+          {
+            "sample_idx": 20808,
+            "image_id": "train_020808",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9959626793861389
+          },
+          {
+            "sample_idx": 5946,
+            "image_id": "train_005946",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9938852190971375
+          },
+          {
+            "sample_idx": 20052,
+            "image_id": "train_020052",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9924267530441284
+          },
+          {
+            "sample_idx": 3210,
+            "image_id": "train_003210",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.98703533411026
+          },
+          {
+            "sample_idx": 34932,
+            "image_id": "train_034932",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9783326983451843
+          },
+          {
+            "sample_idx": 7194,
+            "image_id": "train_007194",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9751924276351929
+          },
+          {
+            "sample_idx": 17274,
+            "image_id": "train_017274",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9748836755752563
+          },
+          {
+            "sample_idx": 14016,
+            "image_id": "train_014016",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9642834067344666
+          },
+          {
+            "sample_idx": 12114,
+            "image_id": "train_012114",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9604854583740234
+          },
+          {
+            "sample_idx": 33450,
+            "image_id": "train_033450",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9601548314094543
+          },
+          {
+            "sample_idx": 13464,
+            "image_id": "train_013464",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9576588869094849
+          },
+          {
+            "sample_idx": 3822,
+            "image_id": "train_003822",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9560998678207397
+          },
+          {
+            "sample_idx": 38910,
+            "image_id": "train_038910",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9553754329681396
+          },
+          {
+            "sample_idx": 23976,
+            "image_id": "train_023976",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9549271464347839
+          },
+          {
+            "sample_idx": 10344,
+            "image_id": "train_010344",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9520066976547241
+          },
+          {
+            "sample_idx": 29562,
+            "image_id": "train_029562",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9489634037017822
+          },
+          {
+            "sample_idx": 32652,
+            "image_id": "train_032652",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9486234784126282
+          },
+          {
+            "sample_idx": 36174,
+            "image_id": "train_036174",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9379537105560303
+          },
+          {
+            "sample_idx": 25338,
+            "image_id": "train_025338",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9349167943000793
+          },
+          {
+            "sample_idx": 29844,
+            "image_id": "train_029844",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9339614510536194
+          },
+          {
+            "sample_idx": 7092,
+            "image_id": "train_007092",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9330772757530212
+          }
+        ],
+        "top_false_negatives": [
+          {
+            "sample_idx": 18406,
+            "image_id": "train_018406",
+            "label_a": 1,
+            "label_b": 4,
+            "generator_name": "DALL-E3",
+            "score": 2.4219498300226405e-05
+          },
+          {
+            "sample_idx": 21311,
+            "image_id": "train_021311",
+            "label_a": 1,
+            "label_b": 5,
+            "generator_name": "Midjourney",
+            "score": 0.0002522374561522156
+          },
+          {
+            "sample_idx": 10282,
+            "image_id": "train_010282",
+            "label_a": 1,
+            "label_b": 4,
+            "generator_name": "DALL-E3",
+            "score": 0.0007516873301938176
+          },
+          {
+            "sample_idx": 18952,
+            "image_id": "train_018952",
+            "label_a": 1,
+            "label_b": 4,
+            "generator_name": "DALL-E3",
+            "score": 0.0009936160640791059
+          },
+          {
+            "sample_idx": 35369,
+            "image_id": "train_035369",
+            "label_a": 1,
+            "label_b": 5,
+            "generator_name": "Midjourney",
+            "score": 0.0016096552135422826
+          },
+          {
+            "sample_idx": 1477,
+            "image_id": "train_001477",
+            "label_a": 1,
+            "label_b": 1,
+            "generator_name": "SD2.1",
+            "score": 0.0018902420997619629
+          },
+          {
+            "sample_idx": 7325,
+            "image_id": "train_007325",
+            "label_a": 1,
+            "label_b": 5,
+            "generator_name": "Midjourney",
+            "score": 0.003483676118776202
+          },
+          {
+            "sample_idx": 14278,
+            "image_id": "train_014278",
+            "label_a": 1,
+            "label_b": 4,
+            "generator_name": "DALL-E3",
+            "score": 0.005343177355825901
+          },
+          {
+            "sample_idx": 34793,
+            "image_id": "train_034793",
+            "label_a": 1,
+            "label_b": 5,
+            "generator_name": "Midjourney",
+            "score": 0.007288349326699972
+          },
+          {
+            "sample_idx": 16600,
+            "image_id": "train_016600",
+            "label_a": 1,
+            "label_b": 4,
+            "generator_name": "DALL-E3",
+            "score": 0.010878895409405231
+          },
+          {
+            "sample_idx": 19841,
+            "image_id": "train_019841",
+            "label_a": 1,
+            "label_b": 5,
+            "generator_name": "Midjourney",
+            "score": 0.012919007800519466
+          },
+          {
+            "sample_idx": 27016,
+            "image_id": "train_027016",
+            "label_a": 1,
+            "label_b": 4,
+            "generator_name": "DALL-E3",
+            "score": 0.017071647569537163
+          },
+          {
+            "sample_idx": 22198,
+            "image_id": "train_022198",
+            "label_a": 1,
+            "label_b": 4,
+            "generator_name": "DALL-E3",
+            "score": 0.02178293466567993
+          },
+          {
+            "sample_idx": 5771,
+            "image_id": "train_005771",
+            "label_a": 1,
+            "label_b": 5,
+            "generator_name": "Midjourney",
+            "score": 0.03889474272727966
+          },
+          {
+            "sample_idx": 3553,
+            "image_id": "train_003553",
+            "label_a": 1,
+            "label_b": 1,
+            "generator_name": "SD2.1",
+            "score": 0.048012133687734604
+          },
+          {
+            "sample_idx": 30593,
+            "image_id": "train_030593",
+            "label_a": 1,
+            "label_b": 5,
+            "generator_name": "Midjourney",
+            "score": 0.0581844337284565
+          },
+          {
+            "sample_idx": 20219,
+            "image_id": "train_020219",
+            "label_a": 1,
+            "label_b": 5,
+            "generator_name": "Midjourney",
+            "score": 0.06430315226316452
+          },
+          {
+            "sample_idx": 32044,
+            "image_id": "train_032044",
+            "label_a": 1,
+            "label_b": 4,
+            "generator_name": "DALL-E3",
+            "score": 0.07275760173797607
+          },
+          {
+            "sample_idx": 22000,
+            "image_id": "train_022000",
+            "label_a": 1,
+            "label_b": 4,
+            "generator_name": "DALL-E3",
+            "score": 0.0779353454709053
+          },
+          {
+            "sample_idx": 35915,
+            "image_id": "train_035915",
+            "label_a": 1,
+            "label_b": 5,
+            "generator_name": "Midjourney",
+            "score": 0.07800128310918808
+          },
+          {
+            "sample_idx": 37577,
+            "image_id": "train_037577",
+            "label_a": 1,
+            "label_b": 5,
+            "generator_name": "Midjourney",
+            "score": 0.08199767768383026
+          },
+          {
+            "sample_idx": 17908,
+            "image_id": "train_017908",
+            "label_a": 1,
+            "label_b": 4,
+            "generator_name": "DALL-E3",
+            "score": 0.08541199564933777
+          },
+          {
+            "sample_idx": 41195,
+            "image_id": "train_041195",
+            "label_a": 1,
+            "label_b": 5,
+            "generator_name": "Midjourney",
+            "score": 0.08741285651922226
+          },
+          {
+            "sample_idx": 895,
+            "image_id": "train_000895",
+            "label_a": 1,
+            "label_b": 1,
+            "generator_name": "SD2.1",
+            "score": 0.0965091809630394
+          },
+          {
+            "sample_idx": 16990,
+            "image_id": "train_016990",
+            "label_a": 1,
+            "label_b": 4,
+            "generator_name": "DALL-E3",
+            "score": 0.10826843231916428
+          }
+        ]
+      },
+      "per_generator": [
+        {
+          "generator_name": "DALL-E3",
+          "label_a": 1,
+          "count": 7000,
+          "accuracy": 0.9905714285714285,
+          "mean_score": 0.9946300937297539,
+          "roc_auc_vs_real": 0.9996351836734694,
+          "pr_auc_vs_real": 0.9996226696854111
+        },
+        {
+          "generator_name": "Midjourney",
+          "label_a": 1,
+          "count": 6969,
+          "accuracy": 0.9865116946477256,
+          "mean_score": 0.9930283644759925,
+          "roc_auc_vs_real": 0.9995457638931595,
+          "pr_auc_vs_real": 0.9995203917612867
+        },
+        {
+          "generator_name": "Real",
+          "label_a": 0,
+          "count": 7000,
+          "accuracy": 0.9948571428571429,
+          "mean_score": 0.023316831258901556,
+          "roc_auc_vs_real": NaN,
+          "pr_auc_vs_real": NaN
+        },
+        {
+          "generator_name": "SD2.1",
+          "label_a": 1,
+          "count": 7000,
+          "accuracy": 0.9937142857142857,
+          "mean_score": 0.9980811584107577,
+          "roc_auc_vs_real": 0.9998665204081634,
+          "pr_auc_vs_real": 0.9998645167707731
+        },
+        {
+          "generator_name": "SD3",
+          "label_a": 1,
+          "count": 7000,
+          "accuracy": 0.9965714285714286,
+          "mean_score": 0.9988091273243939,
+          "roc_auc_vs_real": 0.9998518265306122,
+          "pr_auc_vs_real": 0.9998374461947965
+        },
+        {
+          "generator_name": "SDXL",
+          "label_a": 1,
+          "count": 7000,
+          "accuracy": 0.9948571428571429,
+          "mean_score": 0.9986188240051269,
+          "roc_auc_vs_real": 0.9998626734693878,
+          "pr_auc_vs_real": 0.9998529083354817
+        }
+      ],
+      "predictions_path": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/rgb_v2_final_evaluation_v1/train_predictions/rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100.parquet",
+      "curves": {
+        "roc_csv": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/rgb_v2_final_evaluation_v1/per_experiment/rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100/curves/train_roc_curve.csv",
+        "pr_csv": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/rgb_v2_final_evaluation_v1/per_experiment/rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100/curves/train_pr_curve.csv"
+      },
+      "inference": {
+        "seconds": 120.498,
+        "samples_per_second": 348.29,
+        "resource_before": {
+          "sys_available_ram_mb": 8617.98,
+          "sys_total_ram_mb": 15609.41,
+          "sys_ram_percent_used": 44.8,
+          "process_rss_mb": 2093.43,
+          "cuda_device": "NVIDIA GeForce RTX 3050 A Laptop GPU",
+          "cuda_total_vram_mb": 3787.31,
+          "cuda_free_vram_mb": 3651.62,
+          "cuda_used_vram_mb": 135.69,
+          "cuda_allocated_mb": 32.27,
+          "cuda_reserved_mb": 36.0,
+          "cuda_max_allocated_mb": 83.64,
+          "cuda_max_reserved_mb": 120.0,
+          "nvml_gpu_mem_used_mb": 136.0,
+          "nvml_gpu_mem_total_mb": 4094.0,
+          "nvml_gpu_util_pct": 2.0,
+          "sys_swap_used_mb": 3266.67,
+          "sys_swap_percent_used": 39.9,
+          "system_cpu_percent": 6.8,
+          "process_cpu_percent": 82.3,
+          "disk_free_gb": 22.43,
+          "disk_used_percent": 73.25
+        },
+        "resource_after": {
+          "sys_available_ram_mb": 5213.01,
+          "sys_total_ram_mb": 15609.41,
+          "sys_ram_percent_used": 66.6,
+          "process_rss_mb": 5528.84,
+          "cuda_device": "NVIDIA GeForce RTX 3050 A Laptop GPU",
+          "cuda_total_vram_mb": 3787.31,
+          "cuda_free_vram_mb": 3557.62,
+          "cuda_used_vram_mb": 229.69,
+          "cuda_allocated_mb": 32.27,
+          "cuda_reserved_mb": 130.0,
+          "cuda_max_allocated_mb": 96.27,
+          "cuda_max_reserved_mb": 130.0,
+          "nvml_gpu_mem_used_mb": 230.0,
+          "nvml_gpu_mem_total_mb": 4094.0,
+          "nvml_gpu_util_pct": 76.0,
+          "sys_swap_used_mb": 3266.49,
+          "sys_swap_percent_used": 39.9,
+          "system_cpu_percent": 18.2,
+          "process_cpu_percent": 259.1,
+          "disk_free_gb": 22.43,
+          "disk_used_percent": 73.25
+        }
+      }
+    },
+    "test": {
+      "num_samples": 44988,
+      "num_real": 7500,
+      "num_ai": 37488,
+      "metrics": {
+        "num_samples": 44988,
+        "threshold": 0.8941272497177124,
+        "accuracy": 0.9824842180136926,
+        "balanced_accuracy": 0.9814906103286385,
+        "precision": 0.995945945945946,
+        "recall": 0.982981220657277,
+        "f1_score": 0.9894211148104393,
+        "roc_auc": 0.9975324850618864,
+        "pr_auc": 0.9993343726526053,
+        "tpr_at_1pct_fpr": 0.9643619291506615,
+        "tpr_at_5pct_fpr": 0.9965322236448997,
+        "fpr_real": 0.02,
+        "fnr_ai": 0.017018779342723004,
+        "confusion_matrix": {
+          "tn": 7350,
+          "fp": 150,
+          "fn": 638,
+          "tp": 36850,
+          "matrix": [
+            [
+              7350,
+              150
+            ],
+            [
+              638,
+              36850
+            ]
+          ]
+        },
+        "specificity": 0.98,
+        "tpr_at_10pct_fpr": 0.9993864703371745,
+        "average_precision": 0.9993343726526053,
+        "pr_auc_trapezoidal": 0.999362462299606,
+        "pr_auc_note": "pr_auc is Average Precision (AP), identical to the forensic evaluation definition; pr_auc_trapezoidal is trapezoidal area under the precision-recall curve.",
+        "brier_score": 0.010121086822417637,
+        "calibration": {
+          "bins": [
+            {
+              "bin": 0,
+              "bin_range": [
+                0.0,
+                0.1
+              ],
+              "count": 7309,
+              "mean_predicted": 0.0009952196891894049,
+              "empirical_rate": 0.022027637159666165
+            },
+            {
+              "bin": 1,
+              "bin_range": [
+                0.1,
+                0.2
+              ],
+              "count": 61,
+              "mean_predicted": 0.14965611195466558,
+              "empirical_rate": 0.5737704918032787
+            },
+            {
+              "bin": 2,
+              "bin_range": [
+                0.2,
+                0.30000000000000004
+              ],
+              "count": 50,
+              "mean_predicted": 0.2469732454419136,
+              "empirical_rate": 0.58
+            },
+            {
+              "bin": 3,
+              "bin_range": [
+                0.30000000000000004,
+                0.4
+              ],
+              "count": 42,
+              "mean_predicted": 0.34955777085962747,
+              "empirical_rate": 0.6666666666666666
+            },
+            {
+              "bin": 4,
+              "bin_range": [
+                0.4,
+                0.5
+              ],
+              "count": 39,
+              "mean_predicted": 0.4574706034782605,
+              "empirical_rate": 0.6410256410256411
+            },
+            {
+              "bin": 5,
+              "bin_range": [
+                0.5,
+                0.6000000000000001
+              ],
+              "count": 43,
+              "mean_predicted": 0.5570588860400888,
+              "empirical_rate": 0.6046511627906976
+            },
+            {
+              "bin": 6,
+              "bin_range": [
+                0.6000000000000001,
+                0.7000000000000001
+              ],
+              "count": 78,
+              "mean_predicted": 0.6553926773560352,
+              "empirical_rate": 0.6025641025641025
+            },
+            {
+              "bin": 7,
+              "bin_range": [
+                0.7000000000000001,
+                0.8
+              ],
+              "count": 156,
+              "mean_predicted": 0.7512941589722266,
+              "empirical_rate": 0.7115384615384616
+            },
+            {
+              "bin": 8,
+              "bin_range": [
+                0.8,
+                0.9
+              ],
+              "count": 226,
+              "mean_predicted": 0.8536315950672183,
+              "empirical_rate": 0.8451327433628318
+            },
+            {
+              "bin": 9,
+              "bin_range": [
+                0.9,
+                1.0
+              ],
+              "count": 36984,
+              "mean_predicted": 0.9988619925000182,
+              "empirical_rate": 0.9959712308025092
+            }
+          ],
+          "ece_10bin": 0.0075114948634793025
+        },
+        "ece_10bin": 0.0075114948634793025,
+        "score_histograms": {
+          "real": {
+            "bin_edges": [
+              0.0,
+              0.1,
+              0.2,
+              0.30000000000000004,
+              0.4,
+              0.5,
+              0.6000000000000001,
+              0.7000000000000001,
+              0.8,
+              0.9,
+              1.0
+            ],
+            "counts": [
+              7148,
+              26,
+              21,
+              14,
+              14,
+              17,
+              31,
+              45,
+              35,
+              149
+            ]
+          },
+          "ai": {
+            "bin_edges": [
+              0.0,
+              0.1,
+              0.2,
+              0.30000000000000004,
+              0.4,
+              0.5,
+              0.6000000000000001,
+              0.7000000000000001,
+              0.8,
+              0.9,
+              1.0
+            ],
+            "counts": [
+              161,
+              35,
+              29,
+              28,
+              25,
+              26,
+              47,
+              111,
+              191,
+              36835
+            ]
+          }
+        },
+        "bootstrap_ci": {
+          "status": "ok",
+          "method": "percentile bootstrap resampling whole source families (caption groups)",
+          "group_count": 1500,
+          "n_boot": 200,
+          "seed": 42,
+          "roc_auc": {
+            "ci_95": [
+              0.9961097385984234,
+              0.9983923393050801
+            ],
+            "boot_mean": 0.9974844516816748,
+            "valid_replicates": 200
+          },
+          "balanced_accuracy": {
+            "ci_95": [
+              0.9780333561459693,
+              0.9840115473378171
+            ],
+            "boot_mean": 0.9814585457593307,
+            "valid_replicates": 200
+          },
+          "f1_score": {
+            "ci_95": [
+              0.9882852367265356,
+              0.9905413177320196
+            ],
+            "boot_mean": 0.989428112685091,
+            "valid_replicates": 200
+          }
+        }
+      },
+      "real_vs_ai": {
+        "real": {
+          "count": 7500,
+          "accuracy": 0.98,
+          "error_rate": 0.02,
+          "score_stats": {
+            "count": 7500,
+            "mean": 0.03494614452285264,
+            "std": 0.1664353113366148,
+            "median": 2.7838156779758094e-10,
+            "q25": 4.56771263607908e-12,
+            "q75": 4.192130997893173e-08
+          }
+        },
+        "ai": {
+          "count": 37488,
+          "accuracy": 0.982981220657277,
+          "error_rate": 0.017018779342723004,
+          "score_stats": {
+            "count": 37488,
+            "mean": 0.9903512367327946,
+            "std": 0.07916193996375195,
+            "median": 0.9999971389770508,
+            "q25": 0.9999499320983887,
+            "q75": 0.9999998807907104
+          }
+        }
+      },
+      "error_analysis": {
+        "false_positive_count": 150,
+        "false_negative_count": 638,
+        "top_false_positives": [
+          {
+            "sample_idx": 15066,
+            "image_id": "test_015066",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 1.0
+          },
+          {
+            "sample_idx": 17347,
+            "image_id": "test_017347",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 1.0
+          },
+          {
+            "sample_idx": 25173,
+            "image_id": "test_025173",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9999998807907104
+          },
+          {
+            "sample_idx": 34173,
+            "image_id": "test_034173",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9999996423721313
+          },
+          {
+            "sample_idx": 35347,
+            "image_id": "test_035347",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9999983310699463
+          },
+          {
+            "sample_idx": 17505,
+            "image_id": "test_017505",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.999997615814209
+          },
+          {
+            "sample_idx": 33066,
+            "image_id": "test_033066",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9999973773956299
+          },
+          {
+            "sample_idx": 43173,
+            "image_id": "test_043173",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9999971389770508
+          },
+          {
+            "sample_idx": 43635,
+            "image_id": "test_043635",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9999945163726807
+          },
+          {
+            "sample_idx": 3421,
+            "image_id": "test_003421",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.999991774559021
+          },
+          {
+            "sample_idx": 16635,
+            "image_id": "test_016635",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9999908208847046
+          },
+          {
+            "sample_idx": 8347,
+            "image_id": "test_008347",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9999896287918091
+          },
+          {
+            "sample_idx": 8551,
+            "image_id": "test_008551",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9999839067459106
+          },
+          {
+            "sample_idx": 24066,
+            "image_id": "test_024066",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9999808073043823
+          },
+          {
+            "sample_idx": 9078,
+            "image_id": "test_009078",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.999971866607666
+          },
+          {
+            "sample_idx": 19870,
+            "image_id": "test_019870",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9999707937240601
+          },
+          {
+            "sample_idx": 34635,
+            "image_id": "test_034635",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9999490976333618
+          },
+          {
+            "sample_idx": 5939,
+            "image_id": "test_005939",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9999485015869141
+          },
+          {
+            "sample_idx": 26347,
+            "image_id": "test_026347",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9999464750289917
+          },
+          {
+            "sample_idx": 42066,
+            "image_id": "test_042066",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9999319314956665
+          },
+          {
+            "sample_idx": 6126,
+            "image_id": "test_006126",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.999924898147583
+          },
+          {
+            "sample_idx": 7173,
+            "image_id": "test_007173",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9999191761016846
+          },
+          {
+            "sample_idx": 7090,
+            "image_id": "test_007090",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9999133348464966
+          },
+          {
+            "sample_idx": 22233,
+            "image_id": "test_022233",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9999102354049683
+          },
+          {
+            "sample_idx": 16173,
+            "image_id": "test_016173",
+            "label_a": 0,
+            "label_b": 0,
+            "generator_name": "Real",
+            "score": 0.9998960494995117
+          }
+        ],
+        "top_false_negatives": [
+          {
+            "sample_idx": 10401,
+            "image_id": "test_010401",
+            "label_a": 1,
+            "label_b": 4,
+            "generator_name": "DALL-E3",
+            "score": 2.8014996544811765e-08
+          },
+          {
+            "sample_idx": 16127,
+            "image_id": "test_016127",
+            "label_a": 1,
+            "label_b": 4,
+            "generator_name": "DALL-E3",
+            "score": 1.285255564198451e-07
+          },
+          {
+            "sample_idx": 18447,
+            "image_id": "test_018447",
+            "label_a": 1,
+            "label_b": 4,
+            "generator_name": "DALL-E3",
+            "score": 1.7625843895530124e-07
+          },
+          {
+            "sample_idx": 35817,
+            "image_id": "test_035817",
+            "label_a": 1,
+            "label_b": 5,
+            "generator_name": "Midjourney",
+            "score": 2.2283938960754313e-07
+          },
+          {
+            "sample_idx": 16554,
+            "image_id": "test_016554",
+            "label_a": 1,
+            "label_b": 2,
+            "generator_name": "SDXL",
+            "score": 2.349383123601001e-07
+          },
+          {
+            "sample_idx": 12163,
+            "image_id": "test_012163",
+            "label_a": 1,
+            "label_b": 2,
+            "generator_name": "SDXL",
+            "score": 3.5304483958498167e-07
+          },
+          {
+            "sample_idx": 22707,
+            "image_id": "test_022707",
+            "label_a": 1,
+            "label_b": 4,
+            "generator_name": "DALL-E3",
+            "score": 6.89432738454343e-07
+          },
+          {
+            "sample_idx": 6580,
+            "image_id": "test_006580",
+            "label_a": 1,
+            "label_b": 1,
+            "generator_name": "SD2.1",
+            "score": 1.548653358440788e-06
+          },
+          {
+            "sample_idx": 10360,
+            "image_id": "test_010360",
+            "label_a": 1,
+            "label_b": 2,
+            "generator_name": "SDXL",
+            "score": 2.337792921025539e-06
+          },
+          {
+            "sample_idx": 10085,
+            "image_id": "test_010085",
+            "label_a": 1,
+            "label_b": 5,
+            "generator_name": "Midjourney",
+            "score": 2.3745894850435434e-06
+          },
+          {
+            "sample_idx": 16340,
+            "image_id": "test_016340",
+            "label_a": 1,
+            "label_b": 4,
+            "generator_name": "DALL-E3",
+            "score": 3.1704905723017873e-06
+          },
+          {
+            "sample_idx": 14453,
+            "image_id": "test_014453",
+            "label_a": 1,
+            "label_b": 5,
+            "generator_name": "Midjourney",
+            "score": 4.7707044359412976e-06
+          },
+          {
+            "sample_idx": 17185,
+            "image_id": "test_017185",
+            "label_a": 1,
+            "label_b": 2,
+            "generator_name": "SDXL",
+            "score": 5.255806172499433e-06
+          },
+          {
+            "sample_idx": 14211,
+            "image_id": "test_014211",
+            "label_a": 1,
+            "label_b": 2,
+            "generator_name": "SDXL",
+            "score": 7.932415428513195e-06
+          },
+          {
+            "sample_idx": 29811,
+            "image_id": "test_029811",
+            "label_a": 1,
+            "label_b": 5,
+            "generator_name": "Midjourney",
+            "score": 9.522533218842e-06
+          },
+          {
+            "sample_idx": 9184,
+            "image_id": "test_009184",
+            "label_a": 1,
+            "label_b": 5,
+            "generator_name": "Midjourney",
+            "score": 1.4244487829273567e-05
+          },
+          {
+            "sample_idx": 34340,
+            "image_id": "test_034340",
+            "label_a": 1,
+            "label_b": 4,
+            "generator_name": "DALL-E3",
+            "score": 1.4530488442687783e-05
+          },
+          {
+            "sample_idx": 19411,
+            "image_id": "test_019411",
+            "label_a": 1,
+            "label_b": 4,
+            "generator_name": "DALL-E3",
+            "score": 1.8673155864235014e-05
+          },
+          {
+            "sample_idx": 14917,
+            "image_id": "test_014917",
+            "label_a": 1,
+            "label_b": 5,
+            "generator_name": "Midjourney",
+            "score": 2.1987894797348417e-05
+          },
+          {
+            "sample_idx": 9923,
+            "image_id": "test_009923",
+            "label_a": 1,
+            "label_b": 3,
+            "generator_name": "SD3",
+            "score": 2.384931758570019e-05
+          },
+          {
+            "sample_idx": 16120,
+            "image_id": "test_016120",
+            "label_a": 1,
+            "label_b": 4,
+            "generator_name": "DALL-E3",
+            "score": 2.3861148292780854e-05
+          },
+          {
+            "sample_idx": 16051,
+            "image_id": "test_016051",
+            "label_a": 1,
+            "label_b": 2,
+            "generator_name": "SDXL",
+            "score": 4.109454312128946e-05
+          },
+          {
+            "sample_idx": 14158,
+            "image_id": "test_014158",
+            "label_a": 1,
+            "label_b": 4,
+            "generator_name": "DALL-E3",
+            "score": 4.57897040178068e-05
+          },
+          {
+            "sample_idx": 4438,
+            "image_id": "test_004438",
+            "label_a": 1,
+            "label_b": 2,
+            "generator_name": "SDXL",
+            "score": 8.880273526301607e-05
+          },
+          {
+            "sample_idx": 23285,
+            "image_id": "test_023285",
+            "label_a": 1,
+            "label_b": 4,
+            "generator_name": "DALL-E3",
+            "score": 0.00010813418339239433
+          }
+        ]
+      },
+      "per_generator": [
+        {
+          "generator_name": "DALL-E3",
+          "label_a": 1,
+          "count": 7500,
+          "accuracy": 0.9845333333333334,
+          "mean_score": 0.9895999019296323,
+          "roc_auc_vs_real": 0.9976354044444443,
+          "pr_auc_vs_real": 0.9969760428149974
+        },
+        {
+          "generator_name": "Midjourney",
+          "label_a": 1,
+          "count": 7488,
+          "accuracy": 0.9807692307692307,
+          "mean_score": 0.9898967718857862,
+          "roc_auc_vs_real": 0.997281793091168,
+          "pr_auc_vs_real": 0.9964165332523237
+        },
+        {
+          "generator_name": "Real",
+          "label_a": 0,
+          "count": 7500,
+          "accuracy": 0.98,
+          "mean_score": 0.03494614452285264,
+          "roc_auc_vs_real": NaN,
+          "pr_auc_vs_real": NaN
+        },
+        {
+          "generator_name": "SD2.1",
+          "label_a": 1,
+          "count": 7500,
+          "accuracy": 0.9857333333333334,
+          "mean_score": 0.9950170350087799,
+          "roc_auc_vs_real": 0.9983868,
+          "pr_auc_vs_real": 0.9979278679603518
+        },
+        {
+          "generator_name": "SD3",
+          "label_a": 1,
+          "count": 7500,
+          "accuracy": 0.9765333333333334,
+          "mean_score": 0.9845408835543623,
+          "roc_auc_vs_real": 0.9967466844444445,
+          "pr_auc_vs_real": 0.9953510748883815
+        },
+        {
+          "generator_name": "SDXL",
+          "label_a": 1,
+          "count": 7500,
+          "accuracy": 0.9873333333333333,
+          "mean_score": 0.9927008641416566,
+          "roc_auc_vs_real": 0.9976113422222221,
+          "pr_auc_vs_real": 0.9964888253710786
+        }
+      ],
+      "predictions_path": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/rgb_v2_final_evaluation_v1/test_predictions/rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100.parquet",
+      "curves": {
+        "roc_csv": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/rgb_v2_final_evaluation_v1/per_experiment/rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100/curves/test_roc_curve.csv",
+        "pr_csv": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/rgb_v2_final_evaluation_v1/per_experiment/rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100/curves/test_pr_curve.csv"
+      },
+      "inference": {
+        "seconds": 254.279,
+        "samples_per_second": 176.92,
+        "resource_before": {
+          "sys_available_ram_mb": 8576.73,
+          "sys_total_ram_mb": 15609.41,
+          "sys_ram_percent_used": 45.1,
+          "process_rss_mb": 2196.91,
+          "cuda_device": "NVIDIA GeForce RTX 3050 A Laptop GPU",
+          "cuda_total_vram_mb": 3787.31,
+          "cuda_free_vram_mb": 3557.62,
+          "cuda_used_vram_mb": 229.69,
+          "cuda_allocated_mb": 32.27,
+          "cuda_reserved_mb": 130.0,
+          "cuda_max_allocated_mb": 96.27,
+          "cuda_max_reserved_mb": 130.0,
+          "nvml_gpu_mem_used_mb": 230.0,
+          "nvml_gpu_mem_total_mb": 4094.0,
+          "nvml_gpu_util_pct": 0.0,
+          "sys_swap_used_mb": 3266.49,
+          "sys_swap_percent_used": 39.9,
+          "system_cpu_percent": 7.7,
+          "process_cpu_percent": 99.2,
+          "disk_free_gb": 22.43,
+          "disk_used_percent": 73.25
+        },
+        "resource_after": {
+          "sys_available_ram_mb": 8128.17,
+          "sys_total_ram_mb": 15609.41,
+          "sys_ram_percent_used": 47.9,
+          "process_rss_mb": 2610.91,
+          "cuda_device": "NVIDIA GeForce RTX 3050 A Laptop GPU",
+          "cuda_total_vram_mb": 3787.31,
+          "cuda_free_vram_mb": 3557.62,
+          "cuda_used_vram_mb": 229.69,
+          "cuda_allocated_mb": 32.27,
+          "cuda_reserved_mb": 130.0,
+          "cuda_max_allocated_mb": 96.27,
+          "cuda_max_reserved_mb": 130.0,
+          "nvml_gpu_mem_used_mb": 230.0,
+          "nvml_gpu_mem_total_mb": 4094.0,
+          "nvml_gpu_util_pct": 31.0,
+          "sys_swap_used_mb": 3265.73,
+          "sys_swap_percent_used": 39.9,
+          "system_cpu_percent": 22.8,
+          "process_cpu_percent": 332.5,
+          "disk_free_gb": 22.43,
+          "disk_used_percent": 73.25
+        }
+      }
+    }
+  },
+  "efficiency": {
+    "params_total": 1519313,
+    "params_trainable": 1519313,
+    "checkpoint_size_mb": 17.6587,
+    "macs": 79229952,
+    "flops": 158459904,
+    "inference_ms_per_img": 0.3157,
+    "throughput_img_per_sec": 3167.23,
+    "device": "cuda"
+  },
+  "report_path": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/rgb_v2_final_evaluation_v1/per_experiment/rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100/report.md",
+  "total_seconds": 383.138
+}

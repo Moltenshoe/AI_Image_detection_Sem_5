@@ -1,0 +1,694 @@
+experiment_id,split,metric,stored_value,recomputed_value,abs_diff,source
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,train,accuracy,0.891324549071934,0.891324549071934,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,train,balanced_accuracy,0.8845676558421132,0.8845676558421132,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,train,precision,0.9726730087670211,0.9726730087670211,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,train,recall,0.894706740255655,0.894706740255655,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,train,f1_score,0.9320622626051985,0.9320622626051986,1.1102230246251565e-16,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,train,roc_auc,0.9522724106657733,0.9522724106657733,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,train,average_precision,0.9887332321299632,0.9887332321299632,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,train,pr_auc_trapezoidal,0.9887336088365162,0.9887336088365162,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,train,tpr_at_1pct_fpr,0.43644370728359405,0.43644370728359405,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,train,tpr_at_5pct_fpr,0.748119763218851,0.748119763218851,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,train,tpr_at_10pct_fpr,0.8632789041722668,0.8632789041722668,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,train,fpr_at_threshold,0.12557142857142858,0.12557142857142858,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,train,fnr,0.10529325974434499,0.10529325974434499,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,train,brier_score,0.05952693121713728,0.05952693121713728,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,train,ece_10bin,0.034657628178691564,0.034657628178691564,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,train,num_samples,,41969.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,train,num_real,,7000.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,train,num_ai,,34969.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,train,frozen_threshold,0.9326570230820824,0.9326570230820824,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,validation,accuracy,0.8659770881993104,0.8659770881993104,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,validation,balanced_accuracy,0.8459922573755172,0.8459922573755172,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,validation,precision,0.9596373208540508,0.9596373208540508,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,validation,recall,0.8759845147510346,0.8759845147510346,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,validation,f1_score,0.9159048084304557,0.9159048084304557,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,validation,roc_auc,0.9219601744315401,0.9219601744315401,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,validation,average_precision,,0.9812060643301871,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,validation,pr_auc_trapezoidal,,0.9812043432560227,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,validation,tpr_at_1pct_fpr,0.36790815645441194,0.36790815645441194,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,validation,tpr_at_5pct_fpr,0.6367641169403284,0.6367641169403284,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,validation,tpr_at_10pct_fpr,,0.762915498598318,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,validation,fpr_at_threshold,0.184,0.184,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,validation,fnr,0.12401548524896543,0.12401548524896543,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,validation,brier_score,,0.07896303625630571,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,validation,ece_10bin,,0.051901367647125995,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,validation,num_samples,,8991.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,validation,num_real,,1500.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,validation,num_ai,,7491.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,validation,frozen_threshold,0.9326570230820824,0.9326570230820824,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,test,accuracy,0.7143460478349782,0.7143460478349782,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,test,balanced_accuracy,0.778149189073837,0.778149189073837,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,test,precision,0.9643409099476045,0.9643409099476045,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,test,recall,0.6824317114810072,0.6824317114810072,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,test,f1_score,0.7992564475061312,0.7992564475061312,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,test,roc_auc,0.8415894704083084,0.8415894704083084,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,test,average_precision,0.9644882234070125,0.9644882234070125,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,test,pr_auc_trapezoidal,0.9644878037479808,0.9644878037479808,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,test,tpr_at_1pct_fpr,0.3201291079812207,0.3201291079812207,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,test,tpr_at_5pct_fpr,0.5476685872812633,0.5476685872812633,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,test,tpr_at_10pct_fpr,0.6537291933418694,0.6537291933418694,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,test,fpr_at_threshold,0.12613333333333332,0.12613333333333332,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,test,fnr,0.31756828851899277,0.31756828851899277,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,test,brier_score,0.16943260337736016,0.16943260337736016,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,test,ece_10bin,0.14698138409164735,0.14698138409164735,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,test,num_samples,,44988.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,test,num_real,,7500.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,test,num_ai,,37488.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,test,frozen_threshold,0.9326570230820824,0.9326570230820824,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,model,params_total,1518881.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,model,macs,72152064.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,model,flops,144304128.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,model,inference_ms_per_img,0.3065,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,model,throughput_img_per_sec,3262.23,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_r256_f100,model,checkpoint_sha256,,,,fd17646203791b4edf12ca265ac94dbd9e7e253dc0419befcd839dd4cd31a389
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,train,accuracy,0.9928518668541066,0.9928518668541066,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,train,balanced_accuracy,0.9936537994877095,0.9936537994877095,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,train,precision,0.9989637603983765,0.9989637603983765,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,train,recall,0.9924504561182762,0.9924504561182762,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,train,f1_score,0.9956964567493903,0.9956964567493902,1.1102230246251565e-16,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,train,roc_auc,0.9997525767720797,0.9997525767720797,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,train,average_precision,0.9999478642002866,0.9999478642002866,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,train,pr_auc_trapezoidal,0.9999478747765571,0.9999478747765571,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,train,tpr_at_1pct_fpr,0.9960250507592439,0.9960250507592439,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,train,tpr_at_5pct_fpr,0.9998284194572336,0.9998284194572336,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,train,tpr_at_10pct_fpr,1.0,1.0,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,train,fpr_at_threshold,0.005142857142857143,0.005142857142857143,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,train,fnr,0.007549543881723813,0.007549543881723813,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,train,brier_score,0.003974930139035619,0.003974930139035619,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,train,ece_10bin,0.0024171866252309065,0.0024171866252309065,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,train,num_samples,,41969.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,train,num_real,,7000.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,train,num_ai,,34969.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,train,frozen_threshold,0.8941272497177124,0.8941272497177124,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,validation,accuracy,0.9868757646535424,0.9868757646535424,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,validation,balanced_accuracy,0.9862589774395942,0.9862589774395942,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,validation,precision,0.9970338411756775,0.9970338411756775,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,validation,recall,0.9871846215458551,0.9871846215458551,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,validation,f1_score,0.9920847866917092,0.9920847866917093,1.1102230246251565e-16,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,validation,roc_auc,0.9980824545009567,0.9980824545009567,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,validation,average_precision,,0.9993539560512834,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,validation,pr_auc_trapezoidal,,0.9994122104800117,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,validation,tpr_at_1pct_fpr,0.9817113869977306,0.9817113869977306,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,validation,tpr_at_5pct_fpr,0.9979975971165399,0.9979975971165399,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,validation,tpr_at_10pct_fpr,,0.999733012948872,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,validation,fpr_at_threshold,0.014666666666666666,0.014666666666666666,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,validation,fnr,0.012815378454144974,0.012815378454144974,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,validation,brier_score,,0.007455662711870893,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,validation,ece_10bin,,0.005417786437781414,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,validation,num_samples,,8991.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,validation,num_real,,1500.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,validation,num_ai,,7491.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,validation,frozen_threshold,0.8941272497177124,0.8941272497177124,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,test,accuracy,0.9824842180136926,0.9824842180136926,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,test,balanced_accuracy,0.9814906103286385,0.9814906103286385,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,test,precision,0.995945945945946,0.995945945945946,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,test,recall,0.982981220657277,0.982981220657277,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,test,f1_score,0.9894211148104393,0.9894211148104394,1.1102230246251565e-16,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,test,roc_auc,0.9975324850618864,0.9975324850618864,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,test,average_precision,0.9993343726526053,0.9993343726526053,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,test,pr_auc_trapezoidal,0.999362462299606,0.999362462299606,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,test,tpr_at_1pct_fpr,0.9643619291506615,0.9643619291506615,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,test,tpr_at_5pct_fpr,0.9965322236448997,0.9965322236448997,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,test,tpr_at_10pct_fpr,0.9993864703371745,0.9993864703371745,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,test,fpr_at_threshold,0.02,0.02,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,test,fnr,0.017018779342723004,0.017018779342723004,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,test,brier_score,0.010121086822417637,0.010121086822417637,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,test,ece_10bin,0.0075114948634793025,0.0075114948634793025,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,test,num_samples,,44988.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,test,num_real,,7500.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,test,num_ai,,37488.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,test,frozen_threshold,0.8941272497177124,0.8941272497177124,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,model,params_total,1519313.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,model,macs,79229952.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,model,flops,158459904.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,model,inference_ms_per_img,0.3157,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,model,throughput_img_per_sec,3167.23,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100,model,checkpoint_sha256,,,,69b0257d4457721901756c2cabc34ec1cfa1a1fbacdbccbd0d723c3c92e38855
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,train,accuracy,0.9952107507922514,0.9952107507922514,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,train,balanced_accuracy,0.9968975051372031,0.9968975051372031,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,train,precision,0.9998849781458478,0.9998849781458478,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,train,recall,0.9943664388458349,0.9943664388458349,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,train,f1_score,0.997118072980142,0.9971180729801419,1.1102230246251565e-16,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,train,roc_auc,0.9999567045097086,0.9999567045097086,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,train,average_precision,0.9999913505287166,0.9999913505287166,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,train,pr_auc_trapezoidal,0.9999913504051852,0.9999913504051852,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,train,tpr_at_1pct_fpr,0.9987417426863794,0.9987417426863794,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,train,tpr_at_5pct_fpr,0.9999428064857445,0.9999428064857445,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,train,tpr_at_10pct_fpr,1.0,1.0,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,train,fpr_at_threshold,0.0005714285714285715,0.0005714285714285715,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,train,fnr,0.005633561154165118,0.005633561154165118,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,train,brier_score,0.0022255105531091084,0.0022255105531091084,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,train,ece_10bin,0.0019312856016524282,0.0019312856016524282,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,train,num_samples,,41969.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,train,num_real,,7000.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,train,num_ai,,34969.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,train,frozen_threshold,0.9382979273796082,0.9382979273796082,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,validation,accuracy,0.9933266599933267,0.9933266599933267,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,validation,balanced_accuracy,0.9946622613803231,0.9946622613803231,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,validation,precision,0.9993280473054696,0.9993280473054696,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,validation,recall,0.9926578560939795,0.9926578560939795,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,validation,f1_score,0.995981784087865,0.995981784087865,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,validation,roc_auc,0.9990684376807725,0.9990684376807725,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,validation,average_precision,,0.9997000318382954,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,validation,pr_auc_trapezoidal,,0.9997663653674631,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,validation,tpr_at_1pct_fpr,0.9969296489120277,0.9969296489120277,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,validation,tpr_at_5pct_fpr,0.999733012948872,0.999733012948872,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,validation,tpr_at_10pct_fpr,,0.999866506474436,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,validation,fpr_at_threshold,0.0033333333333333335,0.0033333333333333335,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,validation,fnr,0.007342143906020558,0.007342143906020558,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,validation,brier_score,,0.0036042283779261874,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,validation,ece_10bin,,0.0033266020358440327,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,validation,num_samples,,8991.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,validation,num_real,,1500.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,validation,num_ai,,7491.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,validation,frozen_threshold,0.9382979273796082,0.9382979273796082,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,test,accuracy,0.9875744643015916,0.9875744643015916,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,test,balanced_accuracy,0.9915843576611183,0.9915843576611183,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,test,precision,0.9995130528878668,0.9995130528878668,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,test,recall,0.9855687153222364,0.9855687153222364,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,test,f1_score,0.9924919076464347,0.9924919076464347,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,test,roc_auc,0.999497649025466,0.999497649025466,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,test,average_precision,0.9998689351905328,0.9998689351905328,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,test,pr_auc_trapezoidal,0.9998832515325194,0.9998832515325194,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,test,tpr_at_1pct_fpr,0.992157490396927,0.992157490396927,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,test,tpr_at_5pct_fpr,0.99965322236449,0.99965322236449,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,test,tpr_at_10pct_fpr,0.9999466495945369,0.9999466495945369,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,test,fpr_at_threshold,0.0024,0.0024,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,test,fnr,0.014431284677763551,0.014431284677763551,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,test,brier_score,0.007613616549311681,0.007613616549311681,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,test,ece_10bin,0.00706759755898112,0.00706759755898112,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,test,num_samples,,44988.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,test,num_real,,7500.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,test,num_ai,,37488.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,test,frozen_threshold,0.9382979273796082,0.9382979273796082,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,model,params_total,4203745.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,model,macs,287462528.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,model,flops,574925056.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,model,inference_ms_per_img,0.9362,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,model,throughput_img_per_sec,1068.11,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100,model,checkpoint_sha256,,,,9aa97b40217d22c68821044caa72d68e9cb9c45cdb94130061d1b5ba5b6291eb
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,train,accuracy,0.9911601420095785,0.9911601420095785,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,train,balanced_accuracy,0.9919530522952983,0.9919530522952983,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,train,precision,0.9986164754712631,0.9986164754712631,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,train,recall,0.9907632474477395,0.9907632474477395,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,train,f1_score,0.994674360851528,0.9946743608515282,1.1102230246251565e-16,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,train,roc_auc,0.9995598754815489,0.9995598754815489,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,train,average_precision,0.9998773260228684,0.9998773260228684,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,train,pr_auc_trapezoidal,0.9999058986909986,0.9999058986909986,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,train,tpr_at_1pct_fpr,0.9940804712745575,0.9940804712745575,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,train,tpr_at_5pct_fpr,0.9992850810718065,0.9992850810718065,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,train,tpr_at_10pct_fpr,0.9997712259429781,0.9997712259429781,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,train,fpr_at_threshold,0.006857142857142857,0.006857142857142857,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,train,fnr,0.009236752552260573,0.009236752552260573,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,train,brier_score,0.004320219183221818,0.004320219183221818,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,train,ece_10bin,0.002186896072235252,0.002186896072235252,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,train,num_samples,,41969.0,,audit-counted from stored predictions
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,train,num_real,,7000.0,,audit-counted from stored predictions
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,train,num_ai,,34969.0,,audit-counted from stored predictions
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,train,frozen_threshold,0.8461545407772064,0.8461545407772064,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,validation,accuracy,0.9840952063174285,0.9840952063174285,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,validation,balanced_accuracy,0.9781922306768123,0.9781922306768123,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,validation,precision,0.9938172043010752,0.9938172043010752,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,validation,recall,0.987051128020291,0.987051128020291,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,validation,f1_score,0.9904226106757752,0.9904226106757752,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,validation,roc_auc,0.9980999866506475,0.9980999866506475,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,validation,average_precision,,0.9995307122416007,,audit-computed from stored validation predictions
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,validation,pr_auc_trapezoidal,,0.9995983511113686,,audit-computed from stored validation predictions
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,validation,tpr_at_1pct_fpr,0.9591509811774129,0.9591509811774129,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,validation,tpr_at_5pct_fpr,0.9966626618608998,0.9966626618608998,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,validation,tpr_at_10pct_fpr,,0.9994660258977439,,audit-computed from stored validation predictions
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,validation,fpr_at_threshold,0.030666666666666665,0.030666666666666665,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,validation,fnr,0.012948871979708985,0.012948871979708985,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,validation,brier_score,,0.009564759799142107,,audit-computed from stored validation predictions
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,validation,ece_10bin,,0.007561787708120624,,audit-computed from stored validation predictions
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,validation,num_samples,,8991.0,,audit-counted from stored predictions
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,validation,num_real,,1500.0,,audit-counted from stored predictions
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,validation,num_ai,,7491.0,,audit-counted from stored predictions
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,validation,frozen_threshold,0.8461545407772064,0.8461545407772064,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,test,accuracy,0.9713923712990131,0.9713923712990131,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,test,balanced_accuracy,0.9670491037131883,0.9670491037131883,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,test,precision,0.9919549914385889,0.9919549914385889,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,test,recall,0.9735648740930432,0.9735648740930432,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,test,f1_score,0.9826739004590676,0.9826739004590677,1.1102230246251565e-16,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,test,roc_auc,0.99464371887893,0.99464371887893,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,test,average_precision,0.998737236249364,0.998737236249364,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,test,pr_auc_trapezoidal,0.9988728935012737,0.9988728935012737,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,test,tpr_at_1pct_fpr,0.904796201451131,0.904796201451131,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,test,tpr_at_5pct_fpr,0.981354033290653,0.981354033290653,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,test,tpr_at_10pct_fpr,0.9923175416133163,0.9923175416133163,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,test,fpr_at_threshold,0.039466666666666664,0.039466666666666664,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,test,fnr,0.026435125906956892,0.026435125906956892,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,test,brier_score,0.019726191837393218,0.019726191837393218,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,test,ece_10bin,0.016945911847705334,0.016945911847705334,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,test,num_samples,,44988.0,,audit-counted from stored predictions
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,test,num_real,,7500.0,,audit-counted from stored predictions
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,test,num_ai,,37488.0,,audit-counted from stored predictions
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,test,frozen_threshold,0.8461545407772064,0.8461545407772064,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,model,params_total,343465.0,,,evaluation efficiency measurement
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,model,macs,62147584.0,,,evaluation efficiency measurement
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,model,flops,124295168.0,,,evaluation efficiency measurement
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,model,inference_ms_per_img,0.2776,,,evaluation efficiency measurement
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,model,throughput_img_per_sec,3602.14,,,evaluation efficiency measurement
+rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100,model,checkpoint_sha256,,,,ced37cdc43f22133e2dca8b2e91a0aa98874dc42720b4756aa19f1c9fc9690f3
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,train,accuracy,0.9907550811313112,0.9907550811313112,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,train,balanced_accuracy,0.9915957194739831,0.9915957194739831,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,train,precision,0.9985582883999885,0.9985582883999885,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,train,recall,0.9903342960908234,0.9903342960908234,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,train,f1_score,0.9944292893036611,0.9944292893036613,1.1102230246251565e-16,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,train,roc_auc,0.9996417234856994,0.9996417234856994,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,train,average_precision,0.9999088894565163,0.9999088894565163,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,train,pr_auc_trapezoidal,0.9999231595070698,0.9999231595070698,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,train,tpr_at_1pct_fpr,0.9924218593611485,0.9924218593611485,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,train,tpr_at_5pct_fpr,0.9997998227001058,0.9997998227001058,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,train,tpr_at_10pct_fpr,0.9999714032428723,0.9999714032428723,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,train,fpr_at_threshold,0.007142857142857143,0.007142857142857143,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,train,fnr,0.009665703909176699,0.009665703909176699,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,train,brier_score,0.004223141770257665,0.004223141770257665,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,train,ece_10bin,0.0019282658833932932,0.0019282658833932932,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,train,num_samples,,41969.0,,audit-counted from stored predictions
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,train,num_real,,7000.0,,audit-counted from stored predictions
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,train,num_ai,,34969.0,,audit-counted from stored predictions
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,train,frozen_threshold,0.9363305568695068,0.9363305568695068,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,validation,accuracy,0.9862084306528751,0.9862084306528751,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,validation,balanced_accuracy,0.9823928714457348,0.9823928714457348,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,validation,precision,0.9952938012639505,0.9952938012639505,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,validation,recall,0.9881190762248031,0.9881190762248031,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,validation,f1_score,0.9916934619506966,0.9916934619506967,1.1102230246251565e-16,stored=training-time validation_results.json (full_validation)
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,validation,roc_auc,0.9988890668802564,0.9988890668802564,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,validation,average_precision,,0.999766025220012,,audit-computed from stored validation predictions
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,validation,pr_auc_trapezoidal,,0.999769640817474,,audit-computed from stored validation predictions
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,validation,tpr_at_1pct_fpr,0.97436924309171,0.97436924309171,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,validation,tpr_at_5pct_fpr,0.9977306100654119,0.9977306100654119,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,validation,tpr_at_10pct_fpr,,0.999733012948872,,audit-computed from stored validation predictions
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,validation,fpr_at_threshold,0.023333333333333334,0.023333333333333334,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,validation,fnr,0.011880923775196903,0.011880923775196903,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,validation,brier_score,,0.00804064247605885,,audit-computed from stored validation predictions
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,validation,ece_10bin,,0.005962305453178814,,audit-computed from stored validation predictions
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,validation,num_samples,,8991.0,,audit-counted from stored predictions
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,validation,num_real,,1500.0,,audit-counted from stored predictions
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,validation,num_ai,,7491.0,,audit-counted from stored predictions
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,validation,frozen_threshold,0.9363305568695068,0.9363305568695068,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,test,accuracy,0.9767271272339291,0.9767271272339291,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,test,balanced_accuracy,0.9759563380281691,0.9759563380281691,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,test,precision,0.9948667807382058,0.9948667807382058,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,test,recall,0.977112676056338,0.977112676056338,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,test,f1_score,0.9859098066131051,0.9859098066131051,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,test,roc_auc,0.9971848058045242,0.9971848058045242,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,test,average_precision,0.9992963741972735,0.9992963741972735,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,test,pr_auc_trapezoidal,0.9993780107179022,0.9993780107179022,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,test,tpr_at_1pct_fpr,0.9358461374306445,0.9358461374306445,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,test,tpr_at_5pct_fpr,0.9931177976952625,0.9931177976952625,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,test,tpr_at_10pct_fpr,0.9991463935125907,0.9991463935125907,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,test,fpr_at_threshold,0.0252,0.0252,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,test,fnr,0.022887323943661973,0.022887323943661973,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,test,brier_score,0.011616509269197635,0.011616509269197635,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,test,ece_10bin,0.008766465085366087,0.008766465085366087,0.0,stored=evaluation artifact
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,test,num_samples,,44988.0,,audit-counted from stored predictions
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,test,num_real,,7500.0,,audit-counted from stored predictions
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,test,num_ai,,37488.0,,audit-counted from stored predictions
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,test,frozen_threshold,0.9363305568695068,0.9363305568695068,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,model,params_total,2480297.0,,,evaluation efficiency measurement
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,model,macs,395578368.0,,,evaluation efficiency measurement
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,model,flops,791156736.0,,,evaluation efficiency measurement
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,model,inference_ms_per_img,0.6263,,,evaluation efficiency measurement
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,model,throughput_img_per_sec,1596.55,,,evaluation efficiency measurement
+rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100,model,checkpoint_sha256,,,,ae02dc61c81e9eab0553f970b685ec1f62f9392f7262aa59222484e39b2e231c
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,train,accuracy,0.9752436322047225,0.9752436322047225,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,train,balanced_accuracy,0.9784026219141035,0.9784026219141035,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,train,precision,0.9965462740736405,0.9965462740736405,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,train,recall,0.9736623866853499,0.9736623866853499,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,train,f1_score,0.9849714327041296,0.9849714327041296,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,train,roc_auc,0.9985830286416948,0.9985830286416948,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,train,average_precision,0.9997090612524782,0.9997090612524782,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,train,pr_auc_trapezoidal,0.999709057340078,0.999709057340078,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,train,tpr_at_1pct_fpr,0.9609654265206325,0.9609654265206325,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,train,tpr_at_5pct_fpr,0.9947381966884955,0.9947381966884955,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,train,tpr_at_10pct_fpr,0.999342274586062,0.999342274586062,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,train,fpr_at_threshold,0.01685714285714286,0.01685714285714286,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,train,fnr,0.026337613314650118,0.026337613314650118,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,train,brier_score,0.010714874742763303,0.010714874742763303,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,train,ece_10bin,0.00637402513758776,0.00637402513758776,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,train,num_samples,,41969.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,train,num_real,,7000.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,train,num_ai,,34969.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,train,frozen_threshold,0.9521331741787183,0.9521331741787183,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,validation,accuracy,0.9610721832944055,0.9610721832944055,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,validation,balanced_accuracy,0.9542453610999866,0.9542453610999866,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,validation,precision,0.9885073197427828,0.9885073197427828,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,validation,recall,0.9644907221999733,0.9644907221999733,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,validation,f1_score,0.9763513513513513,0.9763513513513513,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,validation,roc_auc,0.9921161838650824,0.9921161838650824,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,validation,average_precision,,0.9982099934031097,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,validation,pr_auc_trapezoidal,,0.9982099473469747,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,validation,tpr_at_1pct_fpr,0.8590308370044053,0.8590308370044053,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,validation,tpr_at_5pct_fpr,0.9571485782939527,0.9571485782939527,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,validation,tpr_at_10pct_fpr,,0.9862501668669069,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,validation,fpr_at_threshold,0.056,0.056,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,validation,fnr,0.035509277800026696,0.035509277800026696,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,validation,brier_score,,0.023116026308397264,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,validation,ece_10bin,,0.01775007032655108,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,validation,num_samples,,8991.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,validation,num_real,,1500.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,validation,num_ai,,7491.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,validation,frozen_threshold,0.9521331741787183,0.9521331741787183,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,test,accuracy,0.9253134169111763,0.9253134169111763,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,test,balanced_accuracy,0.9227082586427657,0.9227082586427657,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,test,precision,0.982770327618401,0.982770327618401,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,test,recall,0.9266165172855314,0.9266165172855314,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,test,f1_score,0.9538676991514952,0.9538676991514952,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,test,roc_auc,0.9826757878076541,0.9826757878076541,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,test,average_precision,0.9962352632121483,0.9962352632121483,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,test,pr_auc_trapezoidal,0.9962352428941879,0.9962352428941879,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,test,tpr_at_1pct_fpr,0.7616570635936833,0.7616570635936833,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,test,tpr_at_5pct_fpr,0.8928990610328639,0.8928990610328639,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,test,tpr_at_10pct_fpr,0.9451557831839522,0.9451557831839522,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,test,fpr_at_threshold,0.0812,0.0812,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,test,fnr,0.07338348271446862,0.07338348271446862,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,test,brier_score,0.0420198187994078,0.0420198187994078,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,test,ece_10bin,0.03473929880365248,0.03473929880365248,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,test,num_samples,,44988.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,test,num_real,,7500.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,test,num_ai,,37488.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,test,frozen_threshold,0.9521331741787183,0.9521331741787183,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,model,params_total,1519313.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,model,macs,20594688.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,model,flops,41189376.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,model,inference_ms_per_img,0.2028,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,model,throughput_img_per_sec,4930.07,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100,model,checkpoint_sha256,,,,7e97007726ae7fdd1601a92bd93331e00f0f4ac4d401deb31c67e20747220090
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,train,accuracy,0.9767209130548739,0.9767209130548739,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,train,balanced_accuracy,0.9819171102568398,0.9819171102568398,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,train,precision,0.9978907897820483,0.9978907897820483,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,train,recall,0.9741199347993937,0.9741199347993937,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,train,f1_score,0.9858620939150567,0.9858620939150569,1.1102230246251565e-16,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,train,roc_auc,0.9987641850128481,0.9987641850128481,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,train,average_precision,0.9997419045502144,0.9997419045502144,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,train,pr_auc_trapezoidal,0.9997419229783543,0.9997419229783543,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,train,tpr_at_1pct_fpr,0.9734050158712002,0.9734050158712002,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,train,tpr_at_5pct_fpr,0.9961966313020103,0.9961966313020103,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,train,tpr_at_10pct_fpr,0.99911350052904,0.99911350052904,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,train,fpr_at_threshold,0.010285714285714285,0.010285714285714285,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,train,fnr,0.02588006520060625,0.02588006520060625,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,train,brier_score,0.009315691190649768,0.009315691190649768,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,train,ece_10bin,0.006800038102434858,0.006800038102434858,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,train,num_samples,,41969.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,train,num_real,,7000.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,train,num_ai,,34969.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,train,frozen_threshold,0.9798183739185333,0.9798183739185333,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,validation,accuracy,0.9660771882994105,0.9660771882994105,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,validation,balanced_accuracy,0.9692453610999867,0.9692453610999867,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,validation,precision,0.9946310572687225,0.9946310572687225,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,validation,recall,0.9644907221999733,0.9644907221999733,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,validation,f1_score,0.9793290410030498,0.9793290410030497,1.1102230246251565e-16,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,validation,roc_auc,0.9957441819071776,0.9957441819071776,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,validation,average_precision,,0.9990738700664294,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,validation,pr_auc_trapezoidal,,0.9990738616603843,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,validation,tpr_at_1pct_fpr,0.9225737551728741,0.9225737551728741,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,validation,tpr_at_5pct_fpr,0.9826458416766787,0.9826458416766787,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,validation,tpr_at_10pct_fpr,,0.9951942330796957,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,validation,fpr_at_threshold,0.026,0.026,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,validation,fnr,0.035509277800026696,0.035509277800026696,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,validation,brier_score,,0.01658770900178991,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,validation,ece_10bin,,0.013605384466010523,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,validation,num_samples,,8991.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,validation,num_real,,1500.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,validation,num_ai,,7491.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,validation,frozen_threshold,0.9798183739185333,0.9798183739185333,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,test,accuracy,0.9496754690139593,0.9496754690139593,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,test,balanced_accuracy,0.9554581519419547,0.9554581519419547,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,test,precision,0.9924780493261003,0.9924780493261003,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,test,recall,0.9467829705505761,0.9467829705505761,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,test,f1_score,0.9690921501706484,0.9690921501706484,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,test,roc_auc,0.9922068857589985,0.9922068857589985,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,test,average_precision,0.998238819840062,0.998238819840062,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,test,pr_auc_trapezoidal,0.9982414269149528,0.9982414269149528,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,test,tpr_at_1pct_fpr,0.8651034997865984,0.8651034997865984,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,test,tpr_at_5pct_fpr,0.9637217242851046,0.9637217242851046,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,test,tpr_at_10pct_fpr,0.9858087921468203,0.9858087921468203,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,test,fpr_at_threshold,0.035866666666666665,0.035866666666666665,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,test,fnr,0.05321702944942382,0.05321702944942382,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,test,brier_score,0.025431418930450332,0.025431418930450332,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,test,ece_10bin,0.021723079073217418,0.021723079073217418,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,test,num_samples,,44988.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,test,num_real,,7500.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,test,num_ai,,37488.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,test,frozen_threshold,0.9798183739185333,0.9798183739185333,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,model,params_total,1519313.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,model,macs,45026048.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,model,flops,90052096.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,model,inference_ms_per_img,0.2304,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,model,throughput_img_per_sec,4341.01,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100,model,checkpoint_sha256,,,,51613247fa6b9a1a4b56a1b6a1d08e30d11939d6d95587e06167b3c6944d31f1
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,train,accuracy,0.9762920250661202,0.9762920250661202,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,train,balanced_accuracy,0.9854303321717603,0.9854303321717603,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,train,precision,0.9998234567174719,0.9998234567174719,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,train,recall,0.9717178072006635,0.9717178072006635,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,train,f1_score,0.9855702994706693,0.9855702994706692,1.1102230246251565e-16,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,train,roc_auc,0.9996749120649718,0.9996749120649718,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,train,average_precision,0.9999341314715177,0.9999341314715177,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,train,pr_auc_trapezoidal,0.9999341375853878,0.9999341375853878,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,train,tpr_at_1pct_fpr,0.9939660842460465,0.9939660842460465,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,train,tpr_at_5pct_fpr,0.9989133232291458,0.9989133232291458,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,train,tpr_at_10pct_fpr,0.9996282421573394,0.9996282421573394,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,train,fpr_at_threshold,0.0008571428571428571,0.0008571428571428571,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,train,fnr,0.028282192799336556,0.028282192799336556,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,train,brier_score,0.005617042904487409,0.005617042904487409,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,train,ece_10bin,0.004687161094820225,0.004687161094820225,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,train,num_samples,,41969.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,train,num_real,,7000.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,train,num_ai,,34969.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,train,frozen_threshold,0.9939637184143066,0.9939637184143066,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,validation,accuracy,0.9676343009676343,0.9676343009676343,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,validation,balanced_accuracy,0.9747117874783073,0.9747117874783073,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,validation,precision,0.9969630038652678,0.9969630038652678,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,validation,recall,0.9640902416232813,0.9640902416232813,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,validation,f1_score,0.9802511028164235,0.9802511028164234,1.1102230246251565e-16,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,validation,roc_auc,0.9977024429315179,0.9977024429315179,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,validation,average_precision,,0.9995343573534733,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,validation,pr_auc_trapezoidal,,0.9995343564160567,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,validation,tpr_at_1pct_fpr,0.9531437725270324,0.9531437725270324,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,validation,tpr_at_5pct_fpr,0.9903884661593912,0.9903884661593912,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,validation,tpr_at_10pct_fpr,,0.9961286877586437,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,validation,fpr_at_threshold,0.014666666666666666,0.014666666666666666,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,validation,fnr,0.03590975837671873,0.03590975837671873,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,validation,brier_score,,0.014920369085548859,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,validation,ece_10bin,,0.013674656708470746,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,validation,num_samples,,8991.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,validation,num_real,,1500.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,validation,num_ai,,7491.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,validation,frozen_threshold,0.9939637184143066,0.9939637184143066,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,test,accuracy,0.9401618209300258,0.9401618209300258,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,test,balanced_accuracy,0.9575890311566368,0.9575890311566368,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,test,precision,0.9965182648401827,0.9965182648401827,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,test,recall,0.9314447289799402,0.9314447289799402,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,test,f1_score,0.9628833002426649,0.9628833002426648,1.1102230246251565e-16,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,test,roc_auc,0.9953894241712904,0.9953894241712904,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,test,average_precision,0.9990370872558506,0.9990370872558506,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,test,pr_auc_trapezoidal,0.9990373141637217,0.9990373141637217,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,test,tpr_at_1pct_fpr,0.9067434912505336,0.9067434912505336,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,test,tpr_at_5pct_fpr,0.9782063593683312,0.9782063593683312,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,test,tpr_at_10pct_fpr,0.9925309432351686,0.9925309432351686,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,test,fpr_at_threshold,0.016266666666666665,0.016266666666666665,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,test,fnr,0.06855527102005975,0.06855527102005975,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,test,brier_score,0.018940344223775375,0.018940344223775375,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,test,ece_10bin,0.015585569090290996,0.015585569090290996,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,test,num_samples,,44988.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,test,num_real,,7500.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,test,num_ai,,37488.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,test,frozen_threshold,0.9939637184143066,0.9939637184143066,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,model,params_total,1519313.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,model,macs,60906432.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,model,flops,121812864.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,model,inference_ms_per_img,0.272,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,model,throughput_img_per_sec,3676.39,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100,model,checkpoint_sha256,,,,61af5483c42454de744896fd0aacd665982e35426488c34798efa1674f69befb
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,train,accuracy,0.7057113583835688,0.7057113583835688,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,train,balanced_accuracy,0.5320938729405229,0.5320938729405229,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,train,precision,0.8446184787908337,0.8446184787908337,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,train,recall,0.7926163173096171,0.7926163173096171,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,train,f1_score,0.8177915468023899,0.81779154680239,1.1102230246251565e-16,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,train,roc_auc,0.5454832484281997,0.5454832484281997,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,train,average_precision,0.8460882740591267,0.8460882740591267,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,train,pr_auc_trapezoidal,0.8460554858087665,0.8460554858087665,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,train,tpr_at_1pct_fpr,0.009322542823643799,0.009322542823643799,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,train,tpr_at_5pct_fpr,0.04955818010237639,0.04955818010237639,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,train,tpr_at_10pct_fpr,0.11169893334095914,0.11169893334095914,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,train,fpr_at_threshold,0.7284285714285714,0.7284285714285714,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,train,fnr,0.2073836826903829,0.2073836826903829,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,train,brier_score,0.14670346417591484,0.14670346417591484,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,train,ece_10bin,0.08794163944365097,0.08794163944365097,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,train,num_samples,,41969.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,train,num_real,,7000.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,train,num_ai,,34969.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,train,frozen_threshold,0.7452467978000641,0.7452467978000641,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,validation,accuracy,0.7131576020464909,0.7131576020464909,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,validation,balanced_accuracy,0.5290165531971699,0.5290165531971699,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,validation,precision,0.8433044450656975,0.8433044450656975,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,validation,recall,0.8053664397276732,0.8053664397276732,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,validation,f1_score,0.8238989416182998,0.8238989416182997,1.1102230246251565e-16,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,validation,roc_auc,0.5405564010145508,0.5405564010145508,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,validation,average_precision,,0.8449307589870322,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,validation,pr_auc_trapezoidal,,0.8448339668772407,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,validation,tpr_at_1pct_fpr,0.006674676278200507,0.006674676278200507,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,validation,tpr_at_5pct_fpr,0.051928981444399946,0.051928981444399946,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,validation,tpr_at_10pct_fpr,,0.11613936724068882,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,validation,fpr_at_threshold,0.7473333333333333,0.7473333333333333,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,validation,fnr,0.19463356027232678,0.19463356027232678,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,validation,brier_score,,0.14672508306575494,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,validation,ece_10bin,,0.08789761727252132,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,validation,num_samples,,8991.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,validation,num_real,,1500.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,validation,num_ai,,7491.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,validation,frozen_threshold,0.7452467978000641,0.7452467978000641,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,test,accuracy,0.6010936249666577,0.6010936249666577,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,test,balanced_accuracy,0.5238090268886043,0.5238090268886043,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,test,precision,0.8437587953841824,0.8437587953841824,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,test,recall,0.639751387110542,0.639751387110542,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,test,f1_score,0.7277278795970384,0.7277278795970383,1.1102230246251565e-16,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,test,roc_auc,0.5322311317399345,0.5322311317399345,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,test,average_precision,0.8431763402060881,0.8431763402060881,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,test,pr_auc_trapezoidal,0.8431487054186682,0.8431487054186682,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,test,tpr_at_1pct_fpr,0.005708493384549722,0.005708493384549722,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,test,tpr_at_5pct_fpr,0.052443448570209134,0.052443448570209134,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,test,tpr_at_10pct_fpr,0.10963508322663253,0.10963508322663253,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,test,fpr_at_threshold,0.5921333333333333,0.5921333333333333,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,test,fnr,0.360248612889458,0.360248612889458,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,test,brier_score,0.14666716977260566,0.14666716977260566,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,test,ece_10bin,0.088032028839791,0.088032028839791,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,test,num_samples,,44988.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,test,num_real,,7500.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,test,num_ai,,37488.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,test,frozen_threshold,0.7452467978000641,0.7452467978000641,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,model,params_total,1519313.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,model,macs,79229952.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,model,flops,158459904.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,model,inference_ms_per_img,0.315,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,model,throughput_img_per_sec,3174.41,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10,model,checkpoint_sha256,,,,5f8ecd1b612eedfc32c86d1a571424a1c985291d1ee0e2136e28fe19112044b1
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,train,accuracy,0.96356834806643,0.96356834806643,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,train,balanced_accuracy,0.9554570926085553,0.9554570926085553,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,train,precision,0.9884033417070749,0.9884033417070749,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,train,recall,0.9676284709313964,0.9676284709313964,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,train,f1_score,0.9779055821279424,0.9779055821279424,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,train,roc_auc,0.9913034973833966,0.9913034973833966,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,train,average_precision,0.9980124351493682,0.9980124351493682,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,train,pr_auc_trapezoidal,0.9980296733414699,0.9980296733414699,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,train,tpr_at_1pct_fpr,0.8209557036232091,0.8209557036232091,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,train,tpr_at_5pct_fpr,0.9613085876061654,0.9613085876061654,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,train,tpr_at_10pct_fpr,0.9867311046927278,0.9867311046927278,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,train,fpr_at_threshold,0.05671428571428572,0.05671428571428572,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,train,fnr,0.03237152906860362,0.03237152906860362,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,train,brier_score,0.024642256583732293,0.024642256583732293,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,train,ece_10bin,0.021333174074296888,0.021333174074296888,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,train,num_samples,,41969.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,train,num_real,,7000.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,train,num_ai,,34969.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,train,frozen_threshold,0.9660286903381348,0.9660286903381348,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,validation,accuracy,0.9543988432877322,0.9543988432877322,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,validation,balanced_accuracy,0.9473081030570017,0.9473081030570017,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,validation,precision,0.9869343969192683,0.9869343969192683,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,validation,recall,0.9579495394473369,0.9579495394473369,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,validation,f1_score,0.9722259856388024,0.9722259856388024,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,validation,roc_auc,0.9880686601699817,0.9880686601699817,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,validation,average_precision,,0.997403003074633,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,validation,pr_auc_trapezoidal,,0.9974051095029451,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,validation,tpr_at_1pct_fpr,0.7820050727539715,0.7820050727539715,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,validation,tpr_at_5pct_fpr,0.9416633293285276,0.9416633293285276,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,validation,tpr_at_10pct_fpr,,0.9758376718729141,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,validation,fpr_at_threshold,0.06333333333333334,0.06333333333333334,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,validation,fnr,0.0420504605526632,0.0420504605526632,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,validation,brier_score,,0.030849066769857266,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,validation,ece_10bin,,0.0273863405397438,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,validation,num_samples,,8991.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,validation,num_real,,1500.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,validation,num_ai,,7491.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,validation,frozen_threshold,0.9660286903381348,0.9660286903381348,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,test,accuracy,0.9295367653596515,0.9295367653596515,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,test,balanced_accuracy,0.9266289586000853,0.9266289586000853,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,test,precision,0.9835700597452373,0.9835700597452373,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,test,recall,0.9309912505335041,0.9309912505335041,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,test,f1_score,0.9565586800416598,0.9565586800416599,1.1102230246251565e-16,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,test,roc_auc,0.9792377347417841,0.9792377347417841,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,test,average_precision,0.9953134909682403,0.9953134909682403,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,test,pr_auc_trapezoidal,0.9953191188633432,0.9953191188633432,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,test,tpr_at_1pct_fpr,0.6669600938967136,0.6669600938967136,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,test,tpr_at_5pct_fpr,0.8948196756295348,0.8948196756295348,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,test,tpr_at_10pct_fpr,0.9473431498079385,0.9473431498079385,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,test,fpr_at_threshold,0.07773333333333333,0.07773333333333333,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,test,fnr,0.06900874946649595,0.06900874946649595,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,test,brier_score,0.04698009374246825,0.04698009374246825,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,test,ece_10bin,0.04392871105361875,0.04392871105361875,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,test,num_samples,,44988.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,test,num_real,,7500.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,test,num_ai,,37488.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,test,frozen_threshold,0.9660286903381348,0.9660286903381348,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,model,params_total,1519313.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,model,macs,79229952.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,model,flops,158459904.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,model,inference_ms_per_img,0.3161,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,model,throughput_img_per_sec,3164.03,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25,model,checkpoint_sha256,,,,e92d6cdbf6872673de42ceab51cd56a33f35fb3a62dbc7b1f8c66d1a5db74197
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,train,accuracy,0.9867282994591245,0.9867282994591245,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,train,balanced_accuracy,0.9808382853384425,0.9808382853384425,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,train,precision,0.9943684633950121,0.9943684633950121,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,train,recall,0.9896765706768852,0.9896765706768852,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,train,f1_score,0.9920169693147779,0.9920169693147778,1.1102230246251565e-16,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,train,roc_auc,0.9980290849446243,0.9980290849446243,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,train,average_precision,0.9995162240309716,0.9995162240309716,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,train,pr_auc_trapezoidal,0.9995439080229493,0.9995439080229493,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,train,tpr_at_1pct_fpr,0.9547599302239126,0.9547599302239126,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,train,tpr_at_5pct_fpr,0.9971975178014814,0.9971975178014814,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,train,tpr_at_10pct_fpr,0.9993136778289342,0.9993136778289342,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,train,fpr_at_threshold,0.028,0.028,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,train,fnr,0.01032342932311476,0.01032342932311476,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,train,brier_score,0.008760405837358407,0.008760405837358407,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,train,ece_10bin,0.006512734462937295,0.006512734462937295,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,train,num_samples,,41969.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,train,num_real,,7000.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,train,num_ai,,34969.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,train,frozen_threshold,0.9006426632404327,0.9006426632404327,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,validation,accuracy,0.9824268713157602,0.9824268713157602,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,validation,balanced_accuracy,0.9697266052596449,0.9697266052596449,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,validation,precision,0.9901082742948804,0.9901082742948804,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,validation,recall,0.9887865438526231,0.9887865438526231,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,validation,f1_score,0.9894469676729896,0.9894469676729896,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,validation,roc_auc,0.9967885907533484,0.9967885907533484,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,validation,average_precision,,0.9993356211527199,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,validation,pr_auc_trapezoidal,,0.9993356574738855,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,validation,tpr_at_1pct_fpr,0.9219062875450541,0.9219062875450541,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,validation,tpr_at_5pct_fpr,0.9891870244293152,0.9891870244293152,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,validation,tpr_at_10pct_fpr,,0.9978641035909759,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,validation,fpr_at_threshold,0.04933333333333333,0.04933333333333333,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,validation,fnr,0.011213456147376852,0.011213456147376852,0.0,stored=training-time validation_results.json (full_validation)
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,validation,brier_score,,0.013448186133611043,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,validation,ece_10bin,,0.011317393262340157,,audit-computed from stored validation predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,validation,num_samples,,8991.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,validation,num_real,,1500.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,validation,num_ai,,7491.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,validation,frozen_threshold,0.9006426632404327,0.9006426632404327,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,test,accuracy,0.9719703031919623,0.9719703031919623,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,test,balanced_accuracy,0.9585432565087495,0.9585432565087495,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,test,precision,0.9875642647573417,0.9875642647573417,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,test,recall,0.978686513017499,0.978686513017499,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,test,f1_score,0.9831053470705663,0.9831053470705665,2.220446049250313e-16,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,test,roc_auc,0.9938653311281832,0.9938653311281832,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,test,average_precision,0.9985883389424747,0.9985883389424747,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,test,pr_auc_trapezoidal,0.9986308980463969,0.9986308980463969,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,test,tpr_at_1pct_fpr,0.8733194622279129,0.8733194622279129,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,test,tpr_at_5pct_fpr,0.968576611182245,0.968576611182245,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,test,tpr_at_10pct_fpr,0.993437900128041,0.993437900128041,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,test,fpr_at_threshold,0.0616,0.0616,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,test,fnr,0.021313486982501066,0.021313486982501066,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,test,brier_score,0.019579561657985578,0.019579561657985578,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,test,ece_10bin,0.016582363252410415,0.016582363252410415,0.0,stored=evaluation artifact
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,test,num_samples,,44988.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,test,num_real,,7500.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,test,num_ai,,37488.0,,audit-counted from stored predictions
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,test,frozen_threshold,0.9006426632404327,0.9006426632404327,0.0,threshold_provenance partition=threshold_sel_2698
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,model,params_total,1519313.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,model,macs,79229952.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,model,flops,158459904.0,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,model,inference_ms_per_img,0.3146,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,model,throughput_img_per_sec,3179.1,,,evaluation efficiency measurement
+rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50,model,checkpoint_sha256,,,,50738d65420ee29221fde2e38281bce8918423c0128e5ef02172fc2e56d5a890

@@ -1,0 +1,24 @@
+{
+  "before": {
+    "forensic_mlp_small_b111_r256_f100": "112965920a6c0643c844ab96e75f0a01603a7dcfdc8065b9f64cd16610fe36e4",
+    "forensic_xgb_default_b111_pca83_r256_f100": "341c55693762ffa251b3e8726e7ce0a0058759aefe597d40c4f501421d7d07aa",
+    "forensic_logreg_default_b111_pca83_r256_f100": "355cdb8929e178a3175f5a51040bf334b21f4b079b94c260bd9837a28ea1d21c",
+    "rgb_mobilenet_v3_small_mode_A_r256_f100": "d10cff5ca0a7c52722b804c5a9cfc36b3e2ef7adb54ce89dfeb3d3d0634e5a4c",
+    "pca::fit_e00ca9d8f13c70b0.pkl": "057d78cf2d1d15918c15fff7b3cd830e081a541a0240cce60797a3747b46c78f"
+  },
+  "after": {
+    "forensic_mlp_small_b111_r256_f100": "112965920a6c0643c844ab96e75f0a01603a7dcfdc8065b9f64cd16610fe36e4",
+    "forensic_xgb_default_b111_pca83_r256_f100": "341c55693762ffa251b3e8726e7ce0a0058759aefe597d40c4f501421d7d07aa",
+    "forensic_logreg_default_b111_pca83_r256_f100": "355cdb8929e178a3175f5a51040bf334b21f4b079b94c260bd9837a28ea1d21c",
+    "rgb_mobilenet_v3_small_mode_A_r256_f100": "d10cff5ca0a7c52722b804c5a9cfc36b3e2ef7adb54ce89dfeb3d3d0634e5a4c",
+    "pca::fit_e00ca9d8f13c70b0.pkl": "057d78cf2d1d15918c15fff7b3cd830e081a541a0240cce60797a3747b46c78f"
+  },
+  "unchanged": {
+    "forensic_mlp_small_b111_r256_f100": true,
+    "forensic_xgb_default_b111_pca83_r256_f100": true,
+    "forensic_logreg_default_b111_pca83_r256_f100": true,
+    "rgb_mobilenet_v3_small_mode_A_r256_f100": true,
+    "pca::fit_e00ca9d8f13c70b0.pkl": true
+  },
+  "note": "SHA-256 of all used checkpoints and persisted PCA fit artifacts before/after the run (no model was retrained, refit, or modified)"
+}

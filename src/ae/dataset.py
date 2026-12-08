@@ -32,6 +32,8 @@ from torch.utils.data import Dataset
 from torchvision.transforms.functional import to_tensor
 
 from src.data.materializer import CANONICAL_SIZE, get_processed_train_dir
+from src.data.parquet_rows import read_row_value
+from src.data.deduplicated_manifest import retained_sample_idxs, validate_dataset_entries
 from src.data.preprocessing import preprocess
 
 # ---------------------------------------------------------------------------
@@ -142,6 +144,11 @@ class AEDataset(Dataset):
             if allowed_sample_idxs is not None
             else None
         )
+        retained_ids = retained_sample_idxs(split)
+        if retained_ids is not None:
+            if self._allowed_sample_idxs is not None:
+                retained_ids.intersection_update(self._allowed_sample_idxs)
+            self._allowed_sample_idxs = retained_ids
 
         # Resolve directory and loading strategy
         self._is_materialized, self._data_dir = self._resolve_data_source(split, data_dir)
@@ -173,6 +180,14 @@ class AEDataset(Dataset):
         self._all_entries: List[_SampleIndexEntry] = []
         self._filtered_entries: List[_SampleIndexEntry] = []
         self._build_index()
+        validate_dataset_entries(
+            split,
+            self._filtered_entries,
+            class_filter=self.class_filter,
+            allowed_sample_idxs=self._allowed_sample_idxs,
+            parquet_paths=self._parquet_paths,
+            materialized=self._is_materialized,
+        )
 
     @staticmethod
     def _normalize_class_filter(class_filter: Optional[Union[str, int]]) -> Optional[int]:
@@ -286,8 +301,7 @@ class AEDataset(Dataset):
 
         if self._is_materialized:
             # Materialized path: read flat uint8 RGB bytes (DEC-009, DEC-010)
-            batch = pf.read_row_group(entry.rg_idx, columns=["image_rgb"])
-            rgb_bytes = batch.column("image_rgb").to_pylist()[entry.row_in_rg]
+            rgb_bytes = read_row_value(pf, entry.rg_idx, "image_rgb", entry.row_in_rg)
             arr = np.frombuffer(rgb_bytes, dtype=np.uint8).reshape(
                 CANONICAL_SIZE, CANONICAL_SIZE, 3
             ).copy()
@@ -295,9 +309,7 @@ class AEDataset(Dataset):
             tensor = torch.from_numpy(arr).permute(2, 0, 1).float() / 255.0
         else:
             # Raw Defactify path: read raw JPEG bytes and execute canonical preprocess (DEC-008)
-            batch = pf.read_row_group(entry.rg_idx, columns=["Image"])
-            image_structs = batch.column("Image").to_pylist()
-            image_struct = image_structs[entry.row_in_rg]
+            image_struct = read_row_value(pf, entry.rg_idx, "Image", entry.row_in_rg)
             raw_bytes: bytes = image_struct["bytes"]
 
             # Canonical spatial preprocessing (DEC-008)
@@ -382,6 +394,7 @@ class RealAEDataset(AEDataset):
             transform=transform,
             return_metadata=return_metadata,
             return_dict=return_dict,
+            allowed_sample_idxs=allowed_sample_idxs,
         )
 
 
@@ -408,6 +421,7 @@ class AIAEDataset(AEDataset):
             transform=transform,
             return_metadata=return_metadata,
             return_dict=return_dict,
+            allowed_sample_idxs=allowed_sample_idxs,
         )
 
 

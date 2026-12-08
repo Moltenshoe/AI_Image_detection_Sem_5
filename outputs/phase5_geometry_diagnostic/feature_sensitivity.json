@@ -1,0 +1,137 @@
+{
+  "forensic_111": {
+    "per_image_l2_delta": {
+      "mean": 17.920235704083417,
+      "median": 0.0,
+      "max": 269.07871414598463,
+      "mean_real": 35.84047140816685,
+      "mean_ai": 0.0
+    },
+    "cosine_similarity": {
+      "mean": 0.9920184394642617,
+      "mean_real": 0.9840368789285234,
+      "mean_ai": 1.0
+    },
+    "top10_features_by_mean_abs_delta": [
+      {
+        "feature": "dct_ac_kurtosis",
+        "branch": "E",
+        "mean_abs_delta": 12.93961778640747,
+        "mean_abs_delta_train_sigma": 0.15207758275638278
+      },
+      {
+        "feature": "mfr_kurtosis",
+        "branch": "D_MFR",
+        "mean_abs_delta": 8.66263774871826,
+        "mean_abs_delta_train_sigma": 0.10865689534379397
+      },
+      {
+        "feature": "LL3_energy",
+        "branch": "B",
+        "mean_abs_delta": 0.8988229656219482,
+        "mean_abs_delta_train_sigma": 0.13537576391102366
+      },
+      {
+        "feature": "LL3_entropy",
+        "branch": "B",
+        "mean_abs_delta": 0.5784010410308837,
+        "mean_abs_delta_train_sigma": 1.4671890977326034
+      },
+      {
+        "feature": "HH3_entropy",
+        "branch": "B",
+        "mean_abs_delta": 0.4374191689491272,
+        "mean_abs_delta_train_sigma": 0.5461016984883968
+      },
+      {
+        "feature": "LH3_entropy",
+        "branch": "B",
+        "mean_abs_delta": 0.4271338725090027,
+        "mean_abs_delta_train_sigma": 0.5567933163053123
+      },
+      {
+        "feature": "HH2_entropy",
+        "branch": "B",
+        "mean_abs_delta": 0.4063665652275085,
+        "mean_abs_delta_train_sigma": 0.4735202927329078
+      },
+      {
+        "feature": "HL2_entropy",
+        "branch": "B",
+        "mean_abs_delta": 0.4059719467163086,
+        "mean_abs_delta_train_sigma": 0.5160501491543227
+      },
+      {
+        "feature": "LH2_entropy",
+        "branch": "B",
+        "mean_abs_delta": 0.40333794593811034,
+        "mean_abs_delta_train_sigma": 0.4801175220886183
+      },
+      {
+        "feature": "LH1_entropy",
+        "branch": "B",
+        "mean_abs_delta": 0.40324766635894777,
+        "mean_abs_delta_train_sigma": 0.4390088117342728
+      }
+    ],
+    "branch_summary": {
+      "A": {
+        "n_features": 34,
+        "mean_abs_delta": 0.01453778591746574,
+        "mean_abs_delta_train_sigma": 0.42260305697605244
+      },
+      "B": {
+        "n_features": 30,
+        "mean_abs_delta": 0.17438461653207135,
+        "mean_abs_delta_train_sigma": 0.34348017202939046
+      },
+      "C_LBP": {
+        "n_features": 16,
+        "mean_abs_delta": 0.056006554127670825,
+        "mean_abs_delta_train_sigma": 0.6449394415729102
+      },
+      "D_MFR": {
+        "n_features": 5,
+        "mean_abs_delta": 1.81095838744902,
+        "mean_abs_delta_train_sigma": 0.2435339457336231
+      },
+      "E": {
+        "n_features": 26,
+        "mean_abs_delta": 0.5196301468384877,
+        "mean_abs_delta_train_sigma": 0.34467790077855137
+      }
+    },
+    "sigma_units_note": "mean_abs_delta_train_sigma = |delta| divided by train-split sigma from the persisted PCA scaler fit (read-only)"
+  },
+  "forensic_pca_space": {
+    "forensic_xgb_default_b111_pca83_r256_f100": {
+      "n_components": 83,
+      "mean_l2_delta": 6.478995323181152,
+      "max_l2_delta": 35.22107696533203,
+      "mean_component_abs_delta": 0.3676097095012665
+    },
+    "forensic_logreg_default_b111_pca83_r256_f100": {
+      "n_components": 83,
+      "mean_l2_delta": 6.478995323181152,
+      "max_l2_delta": 35.22107696533203,
+      "mean_component_abs_delta": 0.3676097095012665
+    }
+  },
+  "rgb": {
+    "input_space": {
+      "mean_abs_pixel_diff": 23.23140004475912,
+      "mean_frac_pixels_changed": 0.45810394287109374
+    },
+    "embedding_space_mobilenet_v3_small_576d": {
+      "mean_l2_delta": 1.0467449426651,
+      "max_l2_delta": 6.922186851501465,
+      "mean_cosine_similarity": 0.6899672150611877,
+      "mean_cosine_similarity_real": 0.3799344003200531,
+      "mean_cosine_similarity_ai": 1.0
+    }
+  },
+  "ae_hybrid": {
+    "status": "not_runnable",
+    "reason": "no trained AE / MobileNetV3-hybrid checkpoints exist in the repository"
+  }
+}

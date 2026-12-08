@@ -1,0 +1,37 @@
+2026-12-07 23:34:47,943 [INFO] RGB v2 final evaluation start | device=cuda | experiments=11
+2026-12-07 23:34:48,005 [INFO] Manifests loaded from /home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/data_integrity/deduplicated_split_v1 | train=41969 test=44988 (checksums verified)
+2026-12-07 23:34:48,577 [INFO] Integrity pre-checks: image_id overlap=0 | label mismatches=0 | shared caption families=31 (train rows 240 / test rows 930)
+2026-12-07 23:34:48,577 [INFO] [1/11] evaluating rgb_v2_mobilenet_v3_small_rgb_r256_f100 ...
+2026-12-07 23:36:01,791 [INFO] [rgb_v2_mobilenet_v3_small_rgb_r256_f100] train predictions: n=41969 in 68.8s (610 img/s) | ROC-AUC=0.9523 BalAcc=0.8846 F1=0.9321
+2026-12-07 23:39:20,572 [INFO] [rgb_v2_mobilenet_v3_small_rgb_r256_f100] test predictions: n=44988 in 194.3s (232 img/s) | ROC-AUC=0.8416 BalAcc=0.7781 F1=0.7993
+2026-12-07 23:39:20,812 [INFO] [2/11] evaluating rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100 ...
+2026-12-07 23:41:25,406 [INFO] [rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100] train predictions: n=41969 in 120.5s (348 img/s) | ROC-AUC=0.9998 BalAcc=0.9937 F1=0.9957
+2026-12-07 23:45:44,006 [INFO] [rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100] test predictions: n=44988 in 254.3s (177 img/s) | ROC-AUC=0.9975 BalAcc=0.9815 F1=0.9894
+2026-12-07 23:45:44,240 [INFO] [3/11] evaluating rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100 ...
+2026-12-07 23:48:15,552 [INFO] [rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100] train predictions: n=41969 in 147.1s (285 img/s) | ROC-AUC=1.0000 BalAcc=0.9969 F1=0.9971
+2026-12-07 23:53:04,501 [INFO] [rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100] test predictions: n=44988 in 284.7s (158 img/s) | ROC-AUC=0.9995 BalAcc=0.9916 F1=0.9925
+2026-12-07 23:53:04,854 [INFO] [4/11] evaluating rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100 ...
+2026-12-07 23:55:05,319 [INFO] [rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100] train predictions: n=41969 in 116.4s (360 img/s) | ROC-AUC=0.9996 BalAcc=0.9920 F1=0.9947
+2026-12-07 23:59:16,387 [INFO] [rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100] test predictions: n=44988 in 247.0s (182 img/s) | ROC-AUC=0.9946 BalAcc=0.9670 F1=0.9827
+2026-12-07 23:59:16,623 [INFO] [5/11] evaluating rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100 ...
+2026-12-08 00:01:33,738 [INFO] [rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100] train predictions: n=41969 in 133.0s (315 img/s) | ROC-AUC=0.9996 BalAcc=0.9916 F1=0.9944
+2026-12-08 00:06:08,081 [INFO] [rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100] test predictions: n=44988 in 270.2s (166 img/s) | ROC-AUC=0.9972 BalAcc=0.9760 F1=0.9859
+2026-12-08 00:06:08,381 [INFO] [6/11] evaluating rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100 ...
+2026-12-08 00:06:57,265 [INFO] [rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100] train predictions: n=41969 in 44.6s (940 img/s) | ROC-AUC=0.9986 BalAcc=0.9784 F1=0.9850
+2026-12-08 00:09:52,714 [INFO] [rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100] test predictions: n=44988 in 171.0s (263 img/s) | ROC-AUC=0.9827 BalAcc=0.9227 F1=0.9539
+2026-12-08 00:09:52,928 [INFO] [7/11] evaluating rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100 ...
+2026-12-08 00:11:22,121 [INFO] [rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100] train predictions: n=41969 in 85.0s (494 img/s) | ROC-AUC=0.9988 BalAcc=0.9819 F1=0.9859
+2026-12-08 00:15:05,986 [INFO] [rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100] test predictions: n=44988 in 219.6s (205 img/s) | ROC-AUC=0.9922 BalAcc=0.9555 F1=0.9691
+2026-12-08 00:15:06,205 [INFO] [8/11] evaluating rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100 ...
+2026-12-08 00:17:00,734 [INFO] [rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100] train predictions: n=41969 in 110.5s (380 img/s) | ROC-AUC=0.9997 BalAcc=0.9854 F1=0.9856
+2026-12-08 00:21:09,057 [INFO] [rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100] test predictions: n=44988 in 244.1s (184 img/s) | ROC-AUC=0.9954 BalAcc=0.9576 F1=0.9629
+2026-12-08 00:21:09,289 [INFO] [9/11] evaluating rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10 ...
+2026-12-08 00:23:14,128 [INFO] [rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10] train predictions: n=41969 in 120.6s (348 img/s) | ROC-AUC=0.5455 BalAcc=0.5321 F1=0.8178
+2026-12-08 00:27:36,068 [INFO] [rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10] test predictions: n=44988 in 257.7s (175 img/s) | ROC-AUC=0.5322 BalAcc=0.5238 F1=0.7277
+2026-12-08 00:27:36,301 [INFO] [10/11] evaluating rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25 ...
+2026-12-08 00:29:40,165 [INFO] [rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25] train predictions: n=41969 in 119.7s (351 img/s) | ROC-AUC=0.9913 BalAcc=0.9555 F1=0.9779
+2026-12-08 00:33:59,909 [INFO] [rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25] test predictions: n=44988 in 255.4s (176 img/s) | ROC-AUC=0.9792 BalAcc=0.9266 F1=0.9566
+2026-12-08 00:34:00,143 [INFO] [11/11] evaluating rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50 ...
+2026-12-08 00:36:04,424 [INFO] [rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50] train predictions: n=41969 in 120.1s (350 img/s) | ROC-AUC=0.9980 BalAcc=0.9808 F1=0.9920
+2026-12-08 00:40:24,590 [INFO] [rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50] test predictions: n=44988 in 255.9s (176 img/s) | ROC-AUC=0.9939 BalAcc=0.9585 F1=0.9831
+2026-12-08 00:40:24,913 [INFO] EVALUATION FINISHED: {"requested": 11, "completed": 11, "failed": 0}

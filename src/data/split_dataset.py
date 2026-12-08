@@ -26,6 +26,8 @@ from sklearn.model_selection import StratifiedShuffleSplit
 from torch.utils.data import DataLoader, Dataset
 
 from .materializer import CANONICAL_SIZE, PREPROCESSING_VERSION, get_processed_train_dir
+from .parquet_rows import group_shuffled_sampler, read_row_value
+from .deduplicated_manifest import retained_sample_idxs, validate_dataset_entries
 from .preprocessing import preprocess
 
 SUPPORTED_SPLITS: Tuple[str, ...] = ("train", "validation", "test")
@@ -229,22 +231,38 @@ class SplitImageDataset(Dataset):
         self._all_entries: List[_SplitIndexEntry] = []
         self._build_index()
 
-        # Apply stratified subset for train if fraction < 1.0
+        # Apply the active deduplicated manifest before any train-fraction sampling.
+        retained_ids = retained_sample_idxs(split)
+        if retained_ids is not None:
+            if allowed_sample_idxs is not None:
+                retained_ids.intersection_update(int(x) for x in allowed_sample_idxs)
+            allowed_sample_idxs = retained_ids
+        if allowed_sample_idxs is not None:
+            allowed_set = {int(i) for i in allowed_sample_idxs}
+            candidate_entries = [e for e in self._all_entries if e.sample_idx in allowed_set]
+        else:
+            candidate_entries = list(self._all_entries)
+
+        validate_dataset_entries(
+            split,
+            candidate_entries,
+            allowed_sample_idxs=allowed_sample_idxs,
+            parquet_paths=self._parquet_paths,
+            materialized=self._is_materialized,
+        )
+
+        # Stratified subsets are selected only from deduplicated train samples.
         if self.split == "train" and self.train_fraction < 1.0:
-            all_labels = [e.label_a for e in self._all_entries]
+            all_labels = [e.label_a for e in candidate_entries]
             chosen = build_stratified_subset_indices(
                 labels=all_labels,
                 fraction=self.train_fraction,
                 seed=self.subset_seed,
                 split="train",
             )
-            self._entries = [self._all_entries[i] for i in chosen]
+            self._entries = [candidate_entries[i] for i in chosen]
         else:
-            self._entries = list(self._all_entries)
-
-        if allowed_sample_idxs is not None:
-            allowed_set = {int(i) for i in allowed_sample_idxs}
-            self._entries = [e for e in self._entries if e.sample_idx in allowed_set]
+            self._entries = candidate_entries
 
     def _get_parquet_file(self, file_idx: int) -> pq.ParquetFile:
         if not hasattr(self, "_parquet_handles") or self._parquet_handles is None:
@@ -371,14 +389,12 @@ class SplitImageDataset(Dataset):
     def _load_canonical_rgb_uint8(self, entry: _SplitIndexEntry) -> np.ndarray:
         pf = self._get_parquet_file(entry.file_idx)
         if self._is_materialized:
-            batch = pf.read_row_group(entry.rg_idx, columns=["image_rgb"])
-            rgb_bytes = batch.column("image_rgb").to_pylist()[entry.row_in_rg]
+            rgb_bytes = read_row_value(pf, entry.rg_idx, "image_rgb", entry.row_in_rg)
             arr = np.frombuffer(rgb_bytes, dtype=np.uint8).reshape(
                 CANONICAL_SIZE, CANONICAL_SIZE, 3
             ).copy()
         else:
-            batch = pf.read_row_group(entry.rg_idx, columns=["Image"])
-            img_struct = batch.column("Image").to_pylist()[entry.row_in_rg]
+            img_struct = read_row_value(pf, entry.rg_idx, "Image", entry.row_in_rg)
             raw_bytes = img_struct["bytes"]
             pil_img = preprocess(raw_bytes)
             arr = np.array(pil_img, dtype=np.uint8, copy=True)
@@ -422,17 +438,20 @@ def create_dataloader(
     if pin_memory is None:
         pin_memory = torch.cuda.is_available()
 
+    sampler = group_shuffled_sampler(dataset) if shuffle else None
     generator = None
-    if shuffle:
+    if shuffle and sampler is None:
         generator = torch.Generator()
         generator.manual_seed(int(seed))
 
     return DataLoader(
         dataset,
         batch_size=int(batch_size),
-        shuffle=shuffle,
+        shuffle=bool(shuffle and sampler is None),
+        sampler=sampler,
         num_workers=int(num_workers),
         pin_memory=bool(pin_memory),
         drop_last=bool(drop_last),
         generator=generator,
+        **({"persistent_workers": True, "prefetch_factor": 2} if num_workers > 0 else {}),
     )

@@ -12,8 +12,11 @@ import torch
 import torch.nn as nn
 
 from src.data.split_dataset import create_dataloader
+from src.data.deduplicated_manifest import retained_sample_idxs, expected_retained_count
 from src.experiments.config import ExperimentConfig, validate_checkpoint_compatibility
 from src.rgb.split_dataset import RGBSplitDataset
+from src.rgb.input_contract import resolve_input_kind
+from src.rgb.pid_cache import configured_pid_cache
 from src.training.forensic_features import load_or_extract_forensic_split
 from src.training.models import LightGBMClassifierWrapper, build_model
 from src.training.trainer import resolve_device
@@ -24,7 +27,8 @@ from .analysis import (
     analyze_real_vs_ai,
     measure_model_efficiency,
 )
-from .metrics import compute_binary_metrics, select_threshold_on_validation
+from .metrics import compute_binary_metrics
+from .validation_results import build_validation_results
 from .robustness import evaluate_compression_robustness
 from .visualizations import (
     plot_confusion_matrix,
@@ -92,18 +96,56 @@ class ModelEvaluator:
         feature_cache_dir: Optional[str] = "outputs/feature_cache",
     ) -> Tuple[pd.DataFrame, Optional[int]]:
         if self.config.pipeline == "forensic":
-            eval_cfg = self.config
-            if self.extra_metadata.get("feature_names"):
+            pca_meta = self.extra_metadata.get("pca_transform")
+            if pca_meta is not None:
+                from src.training.feature_pca import (
+                    PCAFitSpec,
+                    PCATransformer,
+                    load_transformed_split,
+                    save_transformed_split,
+                )
+
+                source_names = list(
+                    self.extra_metadata.get("source_feature_names")
+                    or pca_meta["spec"]["feature_names"]
+                )
                 eval_cfg = ExperimentConfig.from_dict(self.config.to_dict())
-                eval_cfg.feature_representation = {
-                    "feature_names": list(self.extra_metadata["feature_names"])
-                }
-            X, y, meta_df, feat_names = load_or_extract_forensic_split(
-                split=split,
-                config=eval_cfg,
-                cache_dir=feature_cache_dir,
-                max_samples=max_samples,
-            )
+                eval_cfg.feature_representation = {"feature_names": source_names}
+                X_raw, y, meta_df, _ = load_or_extract_forensic_split(
+                    split=split,
+                    config=eval_cfg,
+                    cache_dir=feature_cache_dir,
+                    max_samples=max_samples,
+                )
+                spec = PCAFitSpec(**pca_meta["spec"])
+                transformer = PCATransformer.load(feature_cache_dir, spec)
+                sidx = meta_df["sample_idx"].to_numpy(dtype=np.int64)
+                use_cache = feature_cache_dir is not None and max_samples is None
+                cached = (
+                    load_transformed_split(feature_cache_dir, spec, split, sidx)
+                    if use_cache
+                    else None
+                )
+                if cached is not None and np.array_equal(cached[1], np.asarray(y, dtype=np.int64)):
+                    X = cached[0]
+                else:
+                    X = transformer.transform(X_raw)
+                    if use_cache:
+                        save_transformed_split(feature_cache_dir, spec, split, X, y, sidx)
+                feat_names = transformer.component_names
+            else:
+                eval_cfg = self.config
+                if self.extra_metadata.get("feature_names"):
+                    eval_cfg = ExperimentConfig.from_dict(self.config.to_dict())
+                    eval_cfg.feature_representation = {
+                        "feature_names": list(self.extra_metadata["feature_names"])
+                    }
+                X, y, meta_df, feat_names = load_or_extract_forensic_split(
+                    split=split,
+                    config=eval_cfg,
+                    cache_dir=feature_cache_dir,
+                    max_samples=max_samples,
+                )
             if not isinstance(self.model, nn.Module) and hasattr(self.model, "predict_proba"):
                 scores = self.model.predict_proba(X)
             else:
@@ -125,10 +167,18 @@ class ModelEvaluator:
             return df, len(feat_names)
 
         if self.config.pipeline == "rgb":
-            mode = self.config.feature_representation.get("mode", "A")
+            input_kind = resolve_input_kind(self.config.feature_representation)
+            # Persistent caches intentionally exclude test; test predictions use the
+            # same approved on-the-fly PiD extractor without cache lookup.
+            cache = (
+                configured_pid_cache(self.config.resolution, split)
+                if input_kind == "rgb_pid" and split in ("train", "validation")
+                else None
+            )
             ds = RGBSplitDataset(
                 split=split,
-                mode=mode,
+                input_kind=input_kind,
+                pid_cache=cache,
                 resolution=self.config.resolution,
                 train_fraction=1.0,
                 return_metadata=True,
@@ -147,7 +197,7 @@ class ModelEvaluator:
             assert isinstance(self.model, nn.Module)
             self.model.eval()
             rows: List[Dict[str, Any]] = []
-            with torch.no_grad():
+            with torch.inference_mode():
                 for x_batch, y_batch, meta_batch in loader:
                     x_batch = x_batch.to(self.device, non_blocking=True)
                     probs = torch.sigmoid(self.model(x_batch)).squeeze(-1).cpu().numpy()
@@ -224,22 +274,44 @@ class ModelEvaluator:
         run_robustness: bool = False,
         robustness_max_samples: int = 200,
         feature_cache_dir: Optional[str] = "outputs/feature_cache",
+        pred_df: Optional[pd.DataFrame] = None,
+        threshold_sel_ids: Optional[Any] = None,
     ) -> Dict[str, Any]:
-        """Evaluate on validation split, select & freeze threshold, save validation_results.json."""
-        df, input_dim = self._predict_split(
-            "validation", max_samples=max_samples, num_workers=num_workers, feature_cache_dir=feature_cache_dir
-        )
-        y_true = df["label_a"].to_numpy(dtype=np.int64)
-        y_score = df["score"].to_numpy(dtype=np.float64)
+        """Evaluate on validation, freeze threshold on threshold_sel ONLY, write one
+        self-consistent validation_results.json (schema v2).
 
-        thr_info = select_threshold_on_validation(
-            y_true, y_score, split="validation", criterion=threshold_criterion
+        When `pred_df` (canonical prediction table) is supplied, no additional
+        inference is performed — every metric derives from that table.
+        """
+        if pred_df is not None:
+            df = pred_df.copy()
+            if "score" not in df.columns and "raw_score" in df.columns:
+                df["score"] = df["raw_score"]
+            input_dim = (
+                len(self.extra_metadata["feature_names"])
+                if self.extra_metadata.get("feature_names")
+                else None
+            )
+        else:
+            df, input_dim = self._predict_split(
+                "validation", max_samples=max_samples, num_workers=num_workers, feature_cache_dir=feature_cache_dir
+            )
+
+        if threshold_sel_ids is None and max_samples is None and len(df) == 9000:
+            from src.fusion.late_fusion import get_fusion_validation_partitions
+
+            threshold_sel_ids = get_fusion_validation_partitions(seed=int(self.config.seed))["threshold_sel"]
+
+        results = build_validation_results(
+            df,
+            experiment_id=self.config.experiment_id,
+            pipeline=self.config.pipeline,
+            seed=int(self.config.seed),
+            threshold_criterion=threshold_criterion,
+            threshold_sel_ids=threshold_sel_ids,
         )
-        frozen_threshold = float(thr_info["threshold"])
-        metrics = compute_binary_metrics(y_true, y_score, threshold=frozen_threshold)
-        real_vs_ai = analyze_real_vs_ai(df, frozen_threshold)
-        gen_records = analyze_by_generator(df, frozen_threshold)
-        errors = analyze_errors(df, frozen_threshold)
+        metrics = results["metrics"]
+        gen_records = results["per_generator"]
         efficiency = measure_model_efficiency(
             self.model, self.config, self.checkpoint_path, input_dim=input_dim, device=self.device
         )
@@ -250,29 +322,24 @@ class ModelEvaluator:
             robustness_res = evaluate_compression_robustness(
                 self.model,
                 self.config,
-                frozen_threshold=frozen_threshold,
+                frozen_threshold=float(results["frozen_threshold"]),
                 split="validation",
                 max_samples=robustness_max_samples,
                 device=self.device,
             )
 
-        results: Dict[str, Any] = {
-            "experiment_id": self.config.experiment_id,
-            "pipeline": self.config.pipeline,
-            "feature_count": int(len(self.extra_metadata["feature_names"])) if "feature_names" in self.extra_metadata else None,
-            "feature_names": self.extra_metadata.get("feature_names"),
-            "split": "validation",
-            "validation_protocol": self.config.validation_protocol,
-            "frozen_threshold": frozen_threshold,
-            "threshold_selection": thr_info,
-            "metrics": metrics,
-            "real_vs_ai": real_vs_ai,
-            "per_generator": gen_records,
-            "error_analysis": errors,
-            "efficiency": efficiency,
-            "robustness": robustness_res,
-            "plots": plots,
-        }
+        results.update(
+            {
+                "feature_count": int(len(self.extra_metadata["feature_names"]))
+                if "feature_names" in self.extra_metadata
+                else None,
+                "feature_names": self.extra_metadata.get("feature_names"),
+                "validation_protocol": self.config.validation_protocol,
+                "efficiency": efficiency,
+                "robustness": robustness_res,
+                "plots": plots,
+            }
+        )
 
         out_path = os.path.join(self.experiment_dir, "validation_results.json")
         with open(out_path, "w", encoding="utf-8") as f:

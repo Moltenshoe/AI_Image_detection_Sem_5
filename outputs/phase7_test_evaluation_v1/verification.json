@@ -1,0 +1,40 @@
+{
+  "phase": 7,
+  "status": "PASS",
+  "experiments_expected": 75,
+  "experiments_completed": 75,
+  "prediction_files": 75,
+  "prediction_rows": 3375000,
+  "prediction_rows_expected": 3375000,
+  "rows_per_experiment": 45000,
+  "class_counts": {
+    "real": 7500,
+    "ai": 37500
+  },
+  "generator_counts": {
+    "Real": 7500,
+    "SD2.1": 7500,
+    "SDXL": 7500,
+    "SD3": 7500,
+    "DALL-E3": 7500,
+    "Midjourney": 7500
+  },
+  "test_feature_cache": {
+    "samples": 45000,
+    "features": 111,
+    "schema_fingerprint": "38bd7a0a10a8ddc9",
+    "fingerprint_match": true
+  },
+  "confusion_matrices": 75,
+  "per_experiment_metrics": 75,
+  "generator_metric_rows": 525,
+  "validation_comparison_rows": 75,
+  "threshold_partitions": {
+    "threshold_sel_2700": 75
+  },
+  "metrics_recomputed_identical": true,
+  "phase6_artifacts_modified": 0,
+  "phase6_feature_cache_modified": 0,
+  "test_split_only": true,
+  "issues": []
+}

@@ -1,0 +1,151 @@
+2026-12-06 22:27:39,850 [INFO] [1/75] START forensic_catboost_default_b111_r256_f100
+2026-12-06 22:48:40,226 [INFO] [1/75] DONE forensic_catboost_default_b111_r256_f100 | AUC=0.94090 PR=0.98673 BA=0.86915 | 1260.37s
+2026-12-06 22:48:40,356 [INFO] [2/75] START forensic_catboost_default_b111_r256_f50
+2026-12-06 22:48:40,852 [INFO] [2/75] DONE forensic_catboost_default_b111_r256_f50 | AUC=0.93981 PR=0.98624 BA=0.86543 | 0.49s
+2026-12-06 22:48:40,980 [INFO] [3/75] START forensic_catboost_default_b111_r256_f75
+2026-12-06 22:48:41,483 [INFO] [3/75] DONE forensic_catboost_default_b111_r256_f75 | AUC=0.93969 PR=0.98638 BA=0.86803 | 0.50s
+2026-12-06 22:48:41,618 [INFO] [4/75] START forensic_catboost_default_b16_r256_f100
+2026-12-06 22:48:42,106 [INFO] [4/75] DONE forensic_catboost_default_b16_r256_f100 | AUC=0.86064 PR=0.96445 BA=0.76365 | 0.48s
+2026-12-06 22:48:42,239 [INFO] [5/75] START forensic_catboost_default_b32_r256_f100
+2026-12-06 22:48:42,724 [INFO] [5/75] DONE forensic_catboost_default_b32_r256_f100 | AUC=0.91177 PR=0.97955 BA=0.83311 | 0.48s
+2026-12-06 22:48:42,853 [INFO] [6/75] START forensic_catboost_default_b64_r256_f100
+2026-12-06 22:48:43,341 [INFO] [6/75] DONE forensic_catboost_default_b64_r256_f100 | AUC=0.93718 PR=0.98565 BA=0.86309 | 0.48s
+2026-12-06 22:48:43,472 [INFO] [7/75] START forensic_catboost_default_b8_r256_f100
+2026-12-06 22:48:43,963 [INFO] [7/75] DONE forensic_catboost_default_b8_r256_f100 | AUC=0.74040 PR=0.92546 BA=0.66368 | 0.49s
+2026-12-06 22:48:44,100 [INFO] [8/75] START forensic_logreg_default_b111_pca55_r256_f100
+2026-12-06 22:48:44,935 [INFO] [8/75] DONE forensic_logreg_default_b111_pca55_r256_f100 | AUC=0.88238 PR=0.96990 BA=0.79704 | 0.83s
+2026-12-06 22:48:45,069 [INFO] [9/75] START forensic_logreg_default_b111_pca83_r256_f100
+2026-12-06 22:48:46,047 [INFO] [9/75] DONE forensic_logreg_default_b111_pca83_r256_f100 | AUC=0.89833 PR=0.97392 BA=0.82067 | 0.97s
+2026-12-06 22:48:46,180 [INFO] [10/75] START forensic_logreg_default_b111_r256_f100
+2026-12-06 22:48:46,687 [INFO] [10/75] DONE forensic_logreg_default_b111_r256_f100 | AUC=0.92667 PR=0.98242 BA=0.85172 | 0.50s
+2026-12-06 22:48:46,832 [INFO] [11/75] START forensic_logreg_default_b111_r256_f50
+2026-12-06 22:48:47,339 [INFO] [11/75] DONE forensic_logreg_default_b111_r256_f50 | AUC=0.92833 PR=0.98283 BA=0.85168 | 0.50s
+2026-12-06 22:48:47,471 [INFO] [12/75] START forensic_logreg_default_b111_r256_f75
+2026-12-06 22:48:47,982 [INFO] [12/75] DONE forensic_logreg_default_b111_r256_f75 | AUC=0.92760 PR=0.98261 BA=0.85221 | 0.51s
+2026-12-06 22:48:48,117 [INFO] [13/75] START forensic_logreg_default_b16_r256_f100
+2026-12-06 22:48:48,601 [INFO] [13/75] DONE forensic_logreg_default_b16_r256_f100 | AUC=0.81095 PR=0.94738 BA=0.69547 | 0.48s
+2026-12-06 22:48:48,738 [INFO] [14/75] START forensic_logreg_default_b32_r256_f100
+2026-12-06 22:48:49,228 [INFO] [14/75] DONE forensic_logreg_default_b32_r256_f100 | AUC=0.85706 PR=0.96141 BA=0.77053 | 0.48s
+2026-12-06 22:48:49,356 [INFO] [15/75] START forensic_logreg_default_b64_r256_f100
+2026-12-06 22:48:49,851 [INFO] [15/75] DONE forensic_logreg_default_b64_r256_f100 | AUC=0.90540 PR=0.97746 BA=0.81453 | 0.49s
+2026-12-06 22:48:49,982 [INFO] [16/75] START forensic_logreg_default_b8_r256_f100
+2026-12-06 22:48:50,460 [INFO] [16/75] DONE forensic_logreg_default_b8_r256_f100 | AUC=0.70713 PR=0.91145 BA=0.64317 | 0.47s
+2026-12-06 22:48:50,592 [INFO] [17/75] START forensic_logreg_default_branch_ABCD_f100
+2026-12-06 22:48:51,098 [INFO] [17/75] DONE forensic_logreg_default_branch_ABCD_f100 | AUC=0.88502 PR=0.97215 BA=0.79729 | 0.50s
+2026-12-06 22:48:51,229 [INFO] [18/75] START forensic_logreg_default_branch_ABCD_pca42_f100
+2026-12-06 22:48:51,981 [INFO] [18/75] DONE forensic_logreg_default_branch_ABCD_pca42_f100 | AUC=0.87663 PR=0.96953 BA=0.78381 | 0.75s
+2026-12-06 22:48:52,110 [INFO] [19/75] START forensic_logreg_default_branch_ABCD_pca63_f100
+2026-12-06 22:48:52,971 [INFO] [19/75] DONE forensic_logreg_default_branch_ABCD_pca63_f100 | AUC=0.88637 PR=0.97270 BA=0.79119 | 0.85s
+2026-12-06 22:48:53,103 [INFO] [20/75] START forensic_logreg_default_branch_ABE_f100
+2026-12-06 22:48:53,608 [INFO] [20/75] DONE forensic_logreg_default_branch_ABE_f100 | AUC=0.90094 PR=0.97239 BA=0.83136 | 0.50s
+2026-12-06 22:48:53,743 [INFO] [21/75] START forensic_logreg_default_branch_ABE_pca45_f100
+2026-12-06 22:48:54,515 [INFO] [21/75] DONE forensic_logreg_default_branch_ABE_pca45_f100 | AUC=0.87403 PR=0.96420 BA=0.78716 | 0.77s
+2026-12-06 22:48:54,654 [INFO] [22/75] START forensic_logreg_default_branch_ABE_pca67_f100
+2026-12-06 22:48:55,540 [INFO] [22/75] DONE forensic_logreg_default_branch_ABE_pca67_f100 | AUC=0.88864 PR=0.96796 BA=0.81553 | 0.88s
+2026-12-06 22:48:55,674 [INFO] [23/75] START forensic_logreg_default_branch_AB_f100
+2026-12-06 22:48:56,185 [INFO] [23/75] DONE forensic_logreg_default_branch_AB_f100 | AUC=0.89228 PR=0.97348 BA=0.81007 | 0.50s
+2026-12-06 22:48:56,301 [INFO] [24/75] START forensic_logreg_default_branch_AB_pca32_f100
+2026-12-06 22:48:57,001 [INFO] [24/75] DONE forensic_logreg_default_branch_AB_pca32_f100 | AUC=0.88071 PR=0.97000 BA=0.78929 | 0.69s
+2026-12-06 22:48:57,134 [INFO] [25/75] START forensic_logreg_default_branch_AB_pca48_f100
+2026-12-06 22:48:57,919 [INFO] [25/75] DONE forensic_logreg_default_branch_AB_pca48_f100 | AUC=0.88606 PR=0.97150 BA=0.80116 | 0.78s
+2026-12-06 22:48:58,051 [INFO] [26/75] START forensic_logreg_default_branch_A_f100
+2026-12-06 22:48:58,540 [INFO] [26/75] DONE forensic_logreg_default_branch_A_f100 | AUC=0.86509 PR=0.96635 BA=0.77531 | 0.48s
+2026-12-06 22:48:58,675 [INFO] [27/75] START forensic_logreg_default_branch_A_pca17_f100
+2026-12-06 22:48:59,281 [INFO] [27/75] DONE forensic_logreg_default_branch_A_pca17_f100 | AUC=0.86195 PR=0.96439 BA=0.77364 | 0.60s
+2026-12-06 22:48:59,418 [INFO] [28/75] START forensic_logreg_default_branch_A_pca25_f100
+2026-12-06 22:49:00,060 [INFO] [28/75] DONE forensic_logreg_default_branch_A_pca25_f100 | AUC=0.86243 PR=0.96556 BA=0.77036 | 0.63s
+2026-12-06 22:49:00,195 [INFO] [29/75] START forensic_logreg_default_branch_B_f100
+2026-12-06 22:49:00,690 [INFO] [29/75] DONE forensic_logreg_default_branch_B_f100 | AUC=0.73140 PR=0.92935 BA=0.65755 | 0.49s
+2026-12-06 22:49:00,820 [INFO] [30/75] START forensic_logreg_default_branch_B_pca15_f100
+2026-12-06 22:49:01,416 [INFO] [30/75] DONE forensic_logreg_default_branch_B_pca15_f100 | AUC=0.72695 PR=0.92741 BA=0.65561 | 0.59s
+2026-12-06 22:49:01,547 [INFO] [31/75] START forensic_logreg_default_branch_B_pca22_f100
+2026-12-06 22:49:02,179 [INFO] [31/75] DONE forensic_logreg_default_branch_B_pca22_f100 | AUC=0.72633 PR=0.92739 BA=0.65277 | 0.62s
+2026-12-06 22:49:02,311 [INFO] [32/75] START forensic_logreg_default_branch_C_LBP_f100
+2026-12-06 22:49:02,801 [INFO] [32/75] DONE forensic_logreg_default_branch_C_LBP_f100 | AUC=0.76743 PR=0.93620 BA=0.70379 | 0.48s
+2026-12-06 22:49:02,932 [INFO] [33/75] START forensic_logreg_default_branch_C_LBP_pca12_f100
+2026-12-06 22:49:03,521 [INFO] [33/75] DONE forensic_logreg_default_branch_C_LBP_pca12_f100 | AUC=0.76801 PR=0.93499 BA=0.70451 | 0.58s
+2026-12-06 22:49:03,659 [INFO] [34/75] START forensic_logreg_default_branch_C_LBP_pca8_f100
+2026-12-06 22:49:04,213 [INFO] [34/75] DONE forensic_logreg_default_branch_C_LBP_pca8_f100 | AUC=0.71791 PR=0.92098 BA=0.65208 | 0.55s
+2026-12-06 22:49:04,350 [INFO] [35/75] START forensic_logreg_default_branch_D_MFR_f100
+2026-12-06 22:49:04,831 [INFO] [35/75] DONE forensic_logreg_default_branch_D_MFR_f100 | AUC=0.59226 PR=0.86139 BA=0.56709 | 0.47s
+2026-12-06 22:49:04,964 [INFO] [36/75] START forensic_logreg_default_branch_D_MFR_pca2_f100
+2026-12-06 22:49:05,473 [INFO] [36/75] DONE forensic_logreg_default_branch_D_MFR_pca2_f100 | AUC=0.59098 PR=0.86243 BA=0.56980 | 0.50s
+2026-12-06 22:49:05,611 [INFO] [37/75] START forensic_logreg_default_branch_D_MFR_pca3_f100
+2026-12-06 22:49:06,132 [INFO] [37/75] DONE forensic_logreg_default_branch_D_MFR_pca3_f100 | AUC=0.58483 PR=0.85485 BA=0.56820 | 0.51s
+2026-12-06 22:49:06,264 [INFO] [38/75] START forensic_logreg_default_branch_E_f100
+2026-12-06 22:49:06,751 [INFO] [38/75] DONE forensic_logreg_default_branch_E_f100 | AUC=0.77121 PR=0.92050 BA=0.72344 | 0.48s
+2026-12-06 22:49:06,894 [INFO] [39/75] START forensic_logreg_default_branch_E_pca13_f100
+2026-12-06 22:49:07,476 [INFO] [39/75] DONE forensic_logreg_default_branch_E_pca13_f100 | AUC=0.73729 PR=0.91238 BA=0.68551 | 0.57s
+2026-12-06 22:49:07,614 [INFO] [40/75] START forensic_logreg_default_branch_E_pca19_f100
+2026-12-06 22:49:08,234 [INFO] [40/75] DONE forensic_logreg_default_branch_E_pca19_f100 | AUC=0.75305 PR=0.91454 BA=0.70444 | 0.61s
+2026-12-06 22:49:08,372 [INFO] [41/75] START forensic_mlp_large_b111_r256_f100
+2026-12-06 22:49:08,922 [INFO] [41/75] DONE forensic_mlp_large_b111_r256_f100 | AUC=0.96090 PR=0.99190 BA=0.89023 | 0.54s
+2026-12-06 22:49:09,057 [INFO] [42/75] START forensic_mlp_small_b111_r256_f100
+2026-12-06 22:49:09,565 [INFO] [42/75] DONE forensic_mlp_small_b111_r256_f100 | AUC=0.96159 PR=0.99169 BA=0.89773 | 0.50s
+2026-12-06 22:49:09,705 [INFO] [43/75] START forensic_xgb_default_b111_pca55_r256_f100
+2026-12-06 22:49:10,604 [INFO] [43/75] DONE forensic_xgb_default_b111_pca55_r256_f100 | AUC=0.94294 PR=0.98701 BA=0.86641 | 0.89s
+2026-12-06 22:49:10,743 [INFO] [44/75] START forensic_xgb_default_b111_pca83_r256_f100
+2026-12-06 22:49:11,322 [INFO] [44/75] DONE forensic_xgb_default_b111_pca83_r256_f100 | AUC=0.94957 PR=0.98856 BA=0.87373 | 0.57s
+2026-12-06 22:49:11,452 [INFO] [45/75] START forensic_xgb_default_b111_r256_f100
+2026-12-06 22:49:11,985 [INFO] [45/75] DONE forensic_xgb_default_b111_r256_f100 | AUC=0.94221 PR=0.98733 BA=0.86888 | 0.52s
+2026-12-06 22:49:12,117 [INFO] [46/75] START forensic_xgb_default_b111_r256_f50
+2026-12-06 22:49:12,645 [INFO] [46/75] DONE forensic_xgb_default_b111_r256_f50 | AUC=0.94582 PR=0.98782 BA=0.87204 | 0.52s
+2026-12-06 22:49:12,787 [INFO] [47/75] START forensic_xgb_default_b111_r256_f75
+2026-12-06 22:49:13,290 [INFO] [47/75] DONE forensic_xgb_default_b111_r256_f75 | AUC=0.94486 PR=0.98781 BA=0.85736 | 0.49s
+2026-12-06 22:49:13,427 [INFO] [48/75] START forensic_xgb_default_b16_r256_f100
+2026-12-06 22:49:13,935 [INFO] [48/75] DONE forensic_xgb_default_b16_r256_f100 | AUC=0.86038 PR=0.96478 BA=0.75403 | 0.50s
+2026-12-06 22:49:14,061 [INFO] [49/75] START forensic_xgb_default_b32_r256_f100
+2026-12-06 22:49:14,570 [INFO] [49/75] DONE forensic_xgb_default_b32_r256_f100 | AUC=0.91634 PR=0.98103 BA=0.83537 | 0.50s
+2026-12-06 22:49:14,708 [INFO] [50/75] START forensic_xgb_default_b64_r256_f100
+2026-12-06 22:49:15,232 [INFO] [50/75] DONE forensic_xgb_default_b64_r256_f100 | AUC=0.93928 PR=0.98647 BA=0.85381 | 0.51s
+2026-12-06 22:49:15,363 [INFO] [51/75] START forensic_xgb_default_b8_r256_f100
+2026-12-06 22:49:15,869 [INFO] [51/75] DONE forensic_xgb_default_b8_r256_f100 | AUC=0.72881 PR=0.92177 BA=0.65104 | 0.49s
+2026-12-06 22:49:15,997 [INFO] [52/75] START forensic_xgb_default_branch_ABCD_f100
+2026-12-06 22:49:16,511 [INFO] [52/75] DONE forensic_xgb_default_branch_ABCD_f100 | AUC=0.93629 PR=0.98553 BA=0.84767 | 0.50s
+2026-12-06 22:49:16,651 [INFO] [53/75] START forensic_xgb_default_branch_ABCD_pca42_f100
+2026-12-06 22:49:17,200 [INFO] [53/75] DONE forensic_xgb_default_branch_ABCD_pca42_f100 | AUC=0.93586 PR=0.98552 BA=0.85775 | 0.54s
+2026-12-06 22:49:17,333 [INFO] [54/75] START forensic_xgb_default_branch_ABCD_pca63_f100
+2026-12-06 22:49:17,893 [INFO] [54/75] DONE forensic_xgb_default_branch_ABCD_pca63_f100 | AUC=0.94271 PR=0.98719 BA=0.86499 | 0.55s
+2026-12-06 22:49:18,020 [INFO] [55/75] START forensic_xgb_default_branch_ABE_f100
+2026-12-06 22:49:18,534 [INFO] [55/75] DONE forensic_xgb_default_branch_ABE_f100 | AUC=0.93985 PR=0.98646 BA=0.85471 | 0.50s
+2026-12-06 22:49:18,681 [INFO] [56/75] START forensic_xgb_default_branch_ABE_pca45_f100
+2026-12-06 22:49:19,219 [INFO] [56/75] DONE forensic_xgb_default_branch_ABE_pca45_f100 | AUC=0.93571 PR=0.98449 BA=0.85908 | 0.53s
+2026-12-06 22:49:19,355 [INFO] [57/75] START forensic_xgb_default_branch_ABE_pca67_f100
+2026-12-06 22:49:19,915 [INFO] [57/75] DONE forensic_xgb_default_branch_ABE_pca67_f100 | AUC=0.94472 PR=0.98704 BA=0.86648 | 0.55s
+2026-12-06 22:49:20,047 [INFO] [58/75] START forensic_xgb_default_branch_AB_f100
+2026-12-06 22:49:20,565 [INFO] [58/75] DONE forensic_xgb_default_branch_AB_f100 | AUC=0.93342 PR=0.98476 BA=0.85365 | 0.50s
+2026-12-06 22:49:20,703 [INFO] [59/75] START forensic_xgb_default_branch_AB_pca32_f100
+2026-12-06 22:49:21,249 [INFO] [59/75] DONE forensic_xgb_default_branch_AB_pca32_f100 | AUC=0.93557 PR=0.98539 BA=0.85224 | 0.53s
+2026-12-06 22:49:21,382 [INFO] [60/75] START forensic_xgb_default_branch_AB_pca48_f100
+2026-12-06 22:49:21,931 [INFO] [60/75] DONE forensic_xgb_default_branch_AB_pca48_f100 | AUC=0.93707 PR=0.98571 BA=0.85587 | 0.54s
+2026-12-06 22:49:22,067 [INFO] [61/75] START forensic_xgb_default_branch_A_f100
+2026-12-06 22:49:22,582 [INFO] [61/75] DONE forensic_xgb_default_branch_A_f100 | AUC=0.90658 PR=0.97780 BA=0.82091 | 0.50s
+2026-12-06 22:49:22,717 [INFO] [62/75] START forensic_xgb_default_branch_A_pca17_f100
+2026-12-06 22:49:23,248 [INFO] [62/75] DONE forensic_xgb_default_branch_A_pca17_f100 | AUC=0.91228 PR=0.97933 BA=0.82435 | 0.52s
+2026-12-06 22:49:23,379 [INFO] [63/75] START forensic_xgb_default_branch_A_pca25_f100
+2026-12-06 22:49:23,918 [INFO] [63/75] DONE forensic_xgb_default_branch_A_pca25_f100 | AUC=0.91554 PR=0.98026 BA=0.82553 | 0.53s
+2026-12-06 22:49:24,058 [INFO] [64/75] START forensic_xgb_default_branch_B_f100
+2026-12-06 22:49:24,567 [INFO] [64/75] DONE forensic_xgb_default_branch_B_f100 | AUC=0.81079 PR=0.95351 BA=0.73036 | 0.50s
+2026-12-06 22:49:24,702 [INFO] [65/75] START forensic_xgb_default_branch_B_pca15_f100
+2026-12-06 22:49:25,235 [INFO] [65/75] DONE forensic_xgb_default_branch_B_pca15_f100 | AUC=0.79380 PR=0.94966 BA=0.71899 | 0.52s
+2026-12-06 22:49:25,369 [INFO] [66/75] START forensic_xgb_default_branch_B_pca22_f100
+2026-12-06 22:49:25,900 [INFO] [66/75] DONE forensic_xgb_default_branch_B_pca22_f100 | AUC=0.80474 PR=0.95212 BA=0.73352 | 0.52s
+2026-12-06 22:49:26,034 [INFO] [67/75] START forensic_xgb_default_branch_C_LBP_f100
+2026-12-06 22:49:26,567 [INFO] [67/75] DONE forensic_xgb_default_branch_C_LBP_f100 | AUC=0.83174 PR=0.95722 BA=0.74403 | 0.52s
+2026-12-06 22:49:26,702 [INFO] [68/75] START forensic_xgb_default_branch_C_LBP_pca12_f100
+2026-12-06 22:49:27,225 [INFO] [68/75] DONE forensic_xgb_default_branch_C_LBP_pca12_f100 | AUC=0.84199 PR=0.96094 BA=0.75956 | 0.51s
+2026-12-06 22:49:27,355 [INFO] [69/75] START forensic_xgb_default_branch_C_LBP_pca8_f100
+2026-12-06 22:49:27,886 [INFO] [69/75] DONE forensic_xgb_default_branch_C_LBP_pca8_f100 | AUC=0.80618 PR=0.95082 BA=0.71039 | 0.52s
+2026-12-06 22:49:28,024 [INFO] [70/75] START forensic_xgb_default_branch_D_MFR_f100
+2026-12-06 22:49:28,527 [INFO] [70/75] DONE forensic_xgb_default_branch_D_MFR_f100 | AUC=0.61164 PR=0.87554 BA=0.58289 | 0.49s
+2026-12-06 22:49:28,656 [INFO] [71/75] START forensic_xgb_default_branch_D_MFR_pca2_f100
+2026-12-06 22:49:29,146 [INFO] [71/75] DONE forensic_xgb_default_branch_D_MFR_pca2_f100 | AUC=0.59957 PR=0.87147 BA=0.57227 | 0.48s
+2026-12-06 22:49:29,279 [INFO] [72/75] START forensic_xgb_default_branch_D_MFR_pca3_f100
+2026-12-06 22:49:29,777 [INFO] [72/75] DONE forensic_xgb_default_branch_D_MFR_pca3_f100 | AUC=0.59881 PR=0.86844 BA=0.57421 | 0.48s
+2026-12-06 22:49:29,920 [INFO] [73/75] START forensic_xgb_default_branch_E_f100
+2026-12-06 22:49:30,426 [INFO] [73/75] DONE forensic_xgb_default_branch_E_f100 | AUC=0.85485 PR=0.96272 BA=0.77525 | 0.49s
+2026-12-06 22:49:30,561 [INFO] [74/75] START forensic_xgb_default_branch_E_pca13_f100
+2026-12-06 22:49:31,089 [INFO] [74/75] DONE forensic_xgb_default_branch_E_pca13_f100 | AUC=0.83054 PR=0.95421 BA=0.74933 | 0.51s
+2026-12-06 22:49:31,217 [INFO] [75/75] START forensic_xgb_default_branch_E_pca19_f100
+2026-12-06 22:49:31,743 [INFO] [75/75] DONE forensic_xgb_default_branch_E_pca19_f100 | AUC=0.86278 PR=0.96480 BA=0.77947 | 0.51s
+2026-12-06 22:49:31,886 [INFO] EVALUATION FINISHED: {"total_requested": 75, "completed": 75, "failed": 0, "not_started": 0, "elapsed_sec": 1312.039277791977, "status": "completed"}

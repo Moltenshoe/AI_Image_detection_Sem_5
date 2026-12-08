@@ -1,0 +1,52 @@
+{
+  "experiment_id": "forensic_xgb_default_branch_E_f100",
+  "pipeline": "forensic",
+  "resolution": 256,
+  "train_fraction": 1.0,
+  "feature_representation": {
+    "branches": [
+      "E"
+    ]
+  },
+  "model_architecture": "xgboost",
+  "model_variant": "default",
+  "model_params": {
+    "n_estimators": 300,
+    "learning_rate": 0.05,
+    "max_depth": 6,
+    "max_bin": 256,
+    "n_jobs": 4,
+    "early_stopping_rounds": 50,
+    "device": "cpu",
+    "tree_method": "hist"
+  },
+  "optimizer": {
+    "name": "adamw",
+    "lr": 0.001,
+    "weight_decay": 0.0001
+  },
+  "scheduler": {
+    "name": "reduce_on_plateau",
+    "factor": 0.5,
+    "patience": 4,
+    "min_lr": 1e-06
+  },
+  "batch_size": 256,
+  "max_epochs": 1,
+  "early_stopping": {
+    "patience": 8,
+    "min_delta": 1e-05,
+    "monitor": "val_loss"
+  },
+  "seed": 42,
+  "dataset_version": "defactify_v1",
+  "preprocessing_version": "v2",
+  "validation_protocol": "standard_val",
+  "output_dir": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_E_f100",
+  "checkpoint_dir": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_E_f100/checkpoints",
+  "use_amp": true,
+  "notes": "XGBoost-CPU on Branch E (JPEG/DCT/Phase/Grid, 26 features) (non-PCA baseline for the PCA study).",
+  "group": "forensic_branches",
+  "feature_cache_key": "e871705edc87f619",
+  "checkpoint_compatibility_key": "3fb5ea3a1998e476"
+}

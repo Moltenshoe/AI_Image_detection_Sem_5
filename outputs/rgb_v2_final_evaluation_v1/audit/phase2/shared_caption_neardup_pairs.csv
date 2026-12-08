@@ -1,0 +1,64 @@
+caption,split_pair,n_pairs,min_hamming,median_hamming,frac_hamming_le_6
+A airplane that is flying in the sky.,train|validation,36,20,32.5,0.0
+A bathroom sink sitting under a large mirror.,train|test,180,17,31.0,0.0
+A bathroom with a white toilet next to a walk in shower.,train|test,180,19,29.0,0.0
+A bird perched on top of a tree branch.,train|test,180,18,31.0,0.0
+A bird perched on top of a tree branch.,train|validation,36,22,31.0,0.0
+A bird perched on top of a tree branch.,validation|test,180,23,31.0,0.0
+A bus that is sitting in the street.,train|validation,36,22,33.0,0.0
+A cat laying on top of a wooden bench.,train|test,180,20,31.0,0.0
+A city street at night filled with lots of traffic.,train|validation,36,19,29.0,0.0
+A clean bathroom is seen in this image.,train|test,360,16,31.0,0.0
+A clock that is on the side of a tower.,train|validation,36,21,33.0,0.0
+A crowded city street filled with traffic at night.,train|validation,36,13,27.5,0.0
+A flock of birds sitting on top of a large rock.,train|validation,36,21,31.0,0.0
+A giraffe standing next to a tall tree.,train|test,180,14,31.0,0.0
+A giraffe walking across a lush green field.,train|test,180,17,29.0,0.0
+A group of giraffe standing next to each other.,train|test,360,19,32.0,0.0
+A group of giraffe standing next to each other.,train|validation,144,18,32.0,0.0
+A group of giraffe standing next to each other.,validation|test,360,19,31.0,0.0
+A group of people enjoying a day at the beach.,train|test,180,20,31.0,0.0
+A group of people standing around a kitchen preparing food.,train|test,180,21,31.0,0.0
+A group of people standing outside of a bus.,train|validation,36,21,29.0,0.0
+A herd of sheep grazing on a lush green hillside.,train|validation,36,18,28.0,0.0
+A kitchen with a black stove top oven.,validation|test,180,23,31.0,0.0
+A large commercial airplane parked on the runway,train|validation,36,18,32.0,0.0
+A large jet sitting on top of an airport tarmac.,train|test,180,19,28.0,0.0
+A large jetliner sitting on top of an airport runway.,train|test,180,15,31.0,0.0
+A large jetliner sitting on top of an airport tarmac.,train|test,900,15,31.0,0.0
+A large passenger jet flying through a blue sky.,train|test,180,22,31.0,0.0
+A man riding on the back of a blue motorcycle.,train|validation,72,17,31.0,0.0
+A man riding on the back of a motorcycle down a street.,train|test,360,9,32.0,0.0
+A man riding on the back of a motorcycle down a street.,train|validation,72,11,31.0,0.0
+A man riding on the back of a motorcycle down a street.,validation|test,180,12,30.0,0.0
+A man standing next to a parked motorcycle.,train|test,360,19,31.0,0.0
+A man that is sitting on a motorcycle.,train|test,180,22,31.0,0.0
+A man walking down a street holding an umbrella.,train|test,180,12,27.0,0.0
+A motorcycle parked on the side of a road.,train|validation,72,18,30.0,0.0
+A plane that is flying in the air.,train|validation,36,18,32.0,0.0
+A red double decker bus driving down a street.,train|validation,72,16,30.0,0.0
+A red fire hydrant sitting on the side of a road.,train|validation,36,15,31.0,0.0
+A red stop sign sitting on the side of a road.,train|test,180,22,30.0,0.0
+A street sign hanging from the side of a metal pole.,train|validation,36,20,31.0,0.0
+A table and some chairs in a room.,train|test,180,21,32.0,0.0
+A train engine carrying carts down a track.,train|test,180,19,31.0,0.0
+A white refrigerator freezer sitting inside of a kitchen.,train|test,180,15,32.0,0.0
+A white stove top oven sitting inside of a kitchen.,train|test,180,17,31.0,0.0
+A white stove top oven sitting inside of a kitchen.,train|validation,36,22,29.5,0.0
+A white stove top oven sitting inside of a kitchen.,validation|test,180,22,33.0,0.0
+A white toilet sitting in a bathroom next to a sink.,validation|test,180,11,31.0,0.0
+A white toilet sitting in a bathroom next to a wall.,train|test,180,17,32.0,0.0
+A white toilet sitting inside of a bathroom.,train|validation,108,16,30.0,0.0
+A white toilet sitting next to a white bath tub.,train|test,360,15,30.0,0.0
+A white toilet sitting next to a window in a bathroom.,train|test,180,17,29.0,0.0
+A zebra and giraffe that is in the dirt.,train|validation,36,25,31.5,0.0
+I am unable to see the image above.,train|test,180,16,33.0,0.0
+Two giraffe standing next to each other on a lush green field.,train|validation,36,21,32.0,0.0
+Two giraffes that are standing in the grass.,train|test,180,20,30.0,0.0
+a bathroom that has a sink and a toilet in it,train|validation,36,23,31.0,0.0
+a bathroom with a toilet and a bath tub,train|validation,36,21,29.5,0.0
+a close up of a street sign with buildings in the background,validation|test,180,14,29.5,0.0
+a couple of giraffes are standing in a pin,train|test,180,15,32.0,0.0
+a large air plane flying in the air,train|test,180,19,31.0,0.0
+a train on a train track at a train station,train|validation,36,21,31.0,0.0
+cars that are stopped at a traffic light,train|test,180,20,32.0,0.0

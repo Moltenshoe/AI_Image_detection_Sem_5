@@ -14,7 +14,7 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 
 from src.ae.benchmark import measure_macs_and_flops
 from src.experiments.config import ExperimentConfig
-from src.rgb.split_dataset import MODE_CHANNELS
+from src.rgb.input_contract import INPUT_CHANNELS, resolve_input_kind
 from src.training.models import LightGBMClassifierWrapper
 
 
@@ -154,8 +154,8 @@ def measure_model_efficiency(
         sample_inp = torch.zeros((1, d), dtype=torch.float32, device=dev)
         batch_inp = torch.zeros((32, d), dtype=torch.float32, device=dev)
     else:
-        mode = config.feature_representation.get("mode", "A")
-        c = MODE_CHANNELS[mode]
+        input_kind = resolve_input_kind(config.feature_representation)
+        c = INPUT_CHANNELS[input_kind]
         r = config.resolution
         sample_inp = torch.zeros((1, c, r, r), dtype=torch.float32, device=dev)
         batch_inp = torch.zeros((8, c, r, r), dtype=torch.float32, device=dev)

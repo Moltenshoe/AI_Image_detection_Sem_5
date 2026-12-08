@@ -1,0 +1,19 @@
+{
+  "phase": "rgb_v2_final_evaluation",
+  "status": "completed",
+  "counts": {
+    "requested": 11,
+    "completed": 11,
+    "failed": 0
+  },
+  "population": {
+    "train": 41969,
+    "test": 44988,
+    "validation_preserved": 8991
+  },
+  "threshold_policy": "frozen threshold_sel thresholds reused verbatim; never recomputed",
+  "best_by_test_roc_auc": "rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100",
+  "best_by_test_f1": "rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100",
+  "best_by_test_balanced_accuracy": "rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100",
+  "prediction_integrity_status": "ok"
+}

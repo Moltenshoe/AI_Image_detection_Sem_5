@@ -16,7 +16,7 @@ import os
 import random
 import time
 from dataclasses import asdict, dataclass
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
 import numpy as np
 import torch
@@ -94,6 +94,7 @@ class AETrainer:
         train_config: Optional[AETrainConfig] = None,
         checkpoint_dir: Optional[str] = None,
         memory_guard: Optional[MemoryGuard] = None,
+        progress_callback: Optional[Callable[[Dict[str, Any]], None]] = None,
     ) -> None:
         if target_class in ("real", 0):
             self.target_class_name = "real"
@@ -126,6 +127,7 @@ class AETrainer:
 
         self.checkpoint_dir = checkpoint_dir
         self.memory_guard = memory_guard
+        self.progress_callback = progress_callback
         if self.checkpoint_dir is not None:
             os.makedirs(self.checkpoint_dir, exist_ok=True)
 
@@ -373,7 +375,8 @@ class AETrainer:
             }
             self.history.append(record)
 
-            if val_loss < self.best_val_loss:
+            best_updated = val_loss < self.best_val_loss
+            if best_updated:
                 self.best_val_loss = val_loss
                 self.best_epoch = epoch
                 self.epochs_without_improvement = 0
@@ -384,6 +387,22 @@ class AETrainer:
 
             if last_ckpt_path is not None:
                 self.save_checkpoint(last_ckpt_path, epoch)
+
+            if self.progress_callback is not None:
+                epoch_durations = [float(item.get("epoch_seconds", 0.0)) for item in self.history]
+                avg_epoch_seconds = sum(epoch_durations) / max(len(epoch_durations), 1)
+                self.progress_callback({
+                    **record,
+                    "epoch_number": epoch,
+                    "total_epochs": self.config.max_epochs,
+                    "best_epoch": self.best_epoch,
+                    "epochs_without_improvement": self.epochs_without_improvement,
+                    "early_stopping_patience": self.config.early_stopping_patience,
+                    "epochs_remaining": max(0, self.config.max_epochs - epoch),
+                    "estimated_remaining_sec": avg_epoch_seconds * max(0, self.config.max_epochs - epoch),
+                    "best_checkpoint_saved": best_updated,
+                    "resources": self.memory_guard.snapshot(device=self.device) if self.memory_guard else {},
+                })
 
             if self.epochs_without_improvement >= self.config.early_stopping_patience:
                 break

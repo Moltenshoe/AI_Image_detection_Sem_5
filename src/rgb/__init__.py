@@ -1,49 +1,31 @@
-"""Block 2 — RGB Representation Pipeline.
+"""Active Block 2 RGB input pipeline: independent RGB and RGB+PiD inputs.
 
-Modules:
-    - branch_a_lab: Lab Local Correlation Maps (CHROMA-inspired).
-    - branch_b_nqp: Noise Quantization Probe (CoDA-inspired).
-    - branch_c_validation: Final Representation Validation (Quality Control).
-    - pipeline: RGBPipeline orchestrator.
-    - dataset: RGBDataset Block 3 integration reader.
-    - materializer: Materialization engine for derived representations.
+Historical Lab/NQP modules remain importable by their explicit subpackages;
+the active datasets and registry use PiD only.
 """
 
-from .branch_a_lab import extract_branch_a_lab_maps, rgb_to_cielab
 from .branch_b_nqp import (
     compute_branch_b_residual,
     compute_nqp_residual,
     compute_pid_residual,
     run_nqp_pilot,
 )
-from .branch_c_validation import (
-    ValidationResult,
-    generate_validation_report,
-    validate_branch_b_map,
-    validate_dataset_alignment,
-    validate_lab_maps,
-    validate_nqp_map,
-    validate_pid_map,
-)
 from .dataset import RGBDataset
-from .materializer import materialize_rgb_representations
+from .input_contract import CHANNEL_ORDERS, INPUT_CHANNELS, resolve_input_kind
+from .pid_cache import PiDCacheError, PiDZarrCache, build_pid_cache_from_dataset, check_cache_storage
 from .pipeline import RGBPipeline
 
 __all__ = [
     "RGBPipeline",
     "RGBDataset",
-    "extract_branch_a_lab_maps",
     "compute_branch_b_residual",
     "compute_pid_residual",
-    "compute_nqp_residual",
-    "run_nqp_pilot",
-    "materialize_rgb_representations",
-    "validate_lab_maps",
-    "validate_branch_b_map",
-    "validate_pid_map",
-    "validate_nqp_map",
-    "validate_dataset_alignment",
-    "generate_validation_report",
-    "ValidationResult",
+    "INPUT_CHANNELS",
+    "CHANNEL_ORDERS",
+    "resolve_input_kind",
+    "PiDCacheError",
+    "PiDZarrCache",
+    "build_pid_cache_from_dataset",
+    "check_cache_storage",
 ]
 

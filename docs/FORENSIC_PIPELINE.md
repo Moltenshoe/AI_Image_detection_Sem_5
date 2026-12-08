@@ -52,19 +52,20 @@ Implemented in `src/forensics/branch_f/`:
 
 ## 4. Block 3 Forensic Models & Registered Experiments
 
-Implemented in `src/training/models.py` and registered in `src/experiments/registry.py` (**44 registered forensic experiments**):
+Implemented in `src/training/models.py` and registered in `src/experiments/registry.py` (**75 registered forensic experiments**):
 
 - **Model Architectures:**
-  - `lightgbm` (`LightGBMClassifierWrapper`, `small` and `large`)
+  - `lightgbm` (`LightGBMClassifierWrapper`, `small` and `large`; historical checkpoint compatibility only, not in the active registry)
   - `xgboost` (`XGBoostClassifierWrapper`, `default`)
   - `catboost` (`CatBoostClassifierWrapper`, `default`)
   - `logistic_regression` (`LogisticRegressionWrapper`, `default`)
   - `tiny_mlp` (`TinyMLP`, `small` `[64, 32]` and `large` `[256, 128, 64]`, with train-only standardization buffers)
-- **Experiment Groups:**
-  - `forensic_budgets` (20): `lightgbm` small, `xgboost`, `catboost`, `logistic_regression` across budgets `{111, 64, 32, 16, 8}` at `r=256`, `f=100%`.
-  - `forensic_models` (3): `lightgbm` large (`b=111`) and `tiny_mlp` small/large (`b=111`).
-  - `forensic_branches` (8): `lightgbm` small on `A`, `B`, `C_LBP`, `D_MFR`, `E`, `AB`, `ABE`, `ABCD`.
-  - `forensic_fractions` (13): `lightgbm` small (`10%, 25%, 50%, 75%`) and `xgboost`, `catboost`, `logistic_regression` (`25%, 50%, 75%`) at `b=111`, `r=256`.
+- **Experiment Groups (75 total):**
+  - `forensic_models` (2): `tiny_mlp` small/large at `b=111`, `r=256`, `f=100%`.
+  - `forensic_budgets` (15): `xgboost`, `catboost`, `logistic_regression` across feature budgets `{111, 64, 32, 16, 8}` at `r=256`, `f=100%`.
+  - `forensic_fractions` (6): `xgboost`, `catboost`, `logistic_regression` at `f=50%` and `f=75%`, `b=111`.
+  - `forensic_branches` (16): `xgboost` and `logistic_regression` on `A`, `B`, `C_LBP`, `D_MFR`, `E`, `AB`, `ABE`, `ABCD`.
+  - `forensic_pca` (36): `xgboost` and `logistic_regression` across the eight branch sets (two PCA sizes each) plus `b111` PCA55/PCA83.
 
 ---
 
@@ -73,5 +74,6 @@ Implemented in `src/training/models.py` and registered in `src/experiments/regis
 - **Training Runner:** `src/forensics/train_run.py` (CPU, 4 threads). Produces `config.json`, `checkpoints/`, `selected_features.json`, `feature_selection_metadata.json`, `training_history.json`, `validation_results.json`, `validation_predictions.parquet` (`PREDICTION_COLUMNS`), `experiment_metadata.json`, and `train.log` under `outputs/experiments/<experiment_id>/`.
 - **Test Evaluation Runner:** `src/forensics/test_run.py`. Loads frozen checkpoint + selected feature list + frozen threshold from `validation_results.json`, evaluates on the untouched `test` split, and writes Block 4 artifacts under `outputs/evaluation/forensic/<experiment_id>/`.
 - **Current Status:**
-  - **Training & Validation:** All **44/44** registered forensic experiments have `status: "completed"` under `outputs/experiments/` (validation metrics and `validation_predictions.parquet` generated).
-  - **Final Test Evaluation:** **Pending** — validation metrics must not be presented as final test results; full 45,000-image test evaluation via `src/forensics/test_run.py` has not yet been completed.
+  - **Training & Validation:** All **75/75** registered forensic experiments have `status: "completed"` under `outputs/experiments/` (validation metrics and `validation_predictions.parquet` generated).
+  - **Final Test Evaluation:** **Complete** — all **75/75** experiments were evaluated on the full 45,000-image test split with frozen `threshold_sel_2700` thresholds (`outputs/phase7_test_evaluation_v1/`). No test labels or metadata entered inference.
+  - **Audits:** Phase 8 reproduced the leading checkpoints on all 42,000 training rows with zero metric discrepancies. Phase 9 audited training dynamics, score shift, threshold portability and error complementarity; MLP-small is the leading balanced candidate (test ROC-AUC 0.9616, balanced accuracy 0.8977), but no unseen-generator generalisation has been demonstrated. See [`PHASE9_REPORT.md`](../outputs/phase9_training_dynamics_audit_v1/PHASE9_REPORT.md).

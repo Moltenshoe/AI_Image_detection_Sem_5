@@ -1,0 +1,9 @@
+pattern,n,exactly_k_models_wrong,models_wrong
+000,34102,0,
+001,3199,1,XGB-PCA83
+010,1469,1,MLP-large
+011,520,2,MLP-large;XGB-PCA83
+100,367,1,MLP-small
+101,527,2,MLP-small;XGB-PCA83
+110,2228,2,MLP-small;MLP-large
+111,2588,3,MLP-small;MLP-large;XGB-PCA83

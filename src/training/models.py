@@ -16,7 +16,7 @@ import torch.nn as nn
 from torchvision import models
 
 from src.experiments.config import ExperimentConfig
-from src.rgb.split_dataset import MODE_CHANNELS
+from src.rgb.input_contract import INPUT_CHANNELS, resolve_input_kind
 
 
 class TinyMLP(nn.Module):
@@ -63,7 +63,11 @@ class TinyMLP(nn.Module):
 
 
 def _adapt_first_conv(conv: nn.Conv2d, in_channels: int) -> nn.Conv2d:
-    """Adapt a Conv2d layer to accept `in_channels` instead of 3."""
+    """Expand a three-channel stem, retaining RGB weights and zeroing added inputs."""
+    if conv.groups != 1:
+        raise ValueError(f"RGB stem adaptation requires groups=1, got {conv.groups}")
+    if in_channels < conv.in_channels:
+        raise ValueError(f"Cannot adapt {conv.in_channels}-channel convolution to {in_channels} channels")
     if in_channels == conv.in_channels:
         return conv
     new_conv = nn.Conv2d(
@@ -76,17 +80,19 @@ def _adapt_first_conv(conv: nn.Conv2d, in_channels: int) -> nn.Conv2d:
         groups=conv.groups,
         bias=(conv.bias is not None),
         padding_mode=conv.padding_mode,
+        device=conv.weight.device,
+        dtype=conv.weight.dtype,
     )
     with torch.no_grad():
-        mean_w = conv.weight.mean(dim=1, keepdim=True)
-        new_conv.weight.copy_(mean_w.repeat(1, in_channels, 1, 1))
+        new_conv.weight.zero_()
+        new_conv.weight[:, :conv.in_channels].copy_(conv.weight)
         if conv.bias is not None and new_conv.bias is not None:
             new_conv.bias.copy_(conv.bias)
     return new_conv
 
 
 class MobileNetV3Classifier(nn.Module):
-    """MobileNetV3 (small/large) adapted for 3/6/9-channel RGB forensic inputs."""
+    """MobileNetV3 adapted for RGB (3ch) or RGB+PiD (6ch) inputs."""
 
     def __init__(
         self,
@@ -118,7 +124,7 @@ class MobileNetV3Classifier(nn.Module):
 
 
 class ShuffleNetV2Classifier(nn.Module):
-    """ShuffleNetV2 (small=x0_5, large=x1_5) adapted for 3/6/9-channel RGB forensic inputs."""
+    """ShuffleNetV2 adapted for RGB (3ch) or RGB+PiD (6ch) inputs."""
 
     def __init__(
         self,
@@ -479,8 +485,8 @@ def build_model(config: ExperimentConfig, input_dim: Optional[int] = None) -> An
         raise ValueError(f"Unsupported forensic architecture: {arch!r}")
 
     if config.pipeline == "rgb":
-        mode = config.feature_representation.get("mode", "A")
-        in_channels = MODE_CHANNELS[mode]
+        input_kind = resolve_input_kind(config.feature_representation)
+        in_channels = INPUT_CHANNELS[input_kind]
         if arch == "mobilenet_v3":
             return MobileNetV3Classifier(
                 in_channels=in_channels,

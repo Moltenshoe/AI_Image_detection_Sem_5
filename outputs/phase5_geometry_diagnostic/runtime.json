@@ -1,0 +1,13 @@
+{
+  "per_stage_seconds": {
+    "feature_and_score_extraction": 6.359843879999971,
+    "forensic_model_inference": 0.010507229002541862,
+    "feature_sensitivity_analysis": 0.014623459999711486,
+    "total": 7.069441867002752
+  },
+  "total_seconds": 7.069441867002752,
+  "target_runtime_s": 600.0,
+  "absolute_runtime_s": 720.0,
+  "within_target": true,
+  "within_absolute_limit": true
+}

@@ -1,0 +1,1139 @@
+[
+  {
+    "duplicate_group_id": "dup_00000",
+    "retained_sample": {
+      "split": "train",
+      "sample_idx": 737,
+      "image_id": "train_000737"
+    },
+    "hashes": {
+      "original_bytes_sha256": "be4933eca98ee5d3389841e940b305ddd2dc2beab1c6603e3bb736577b208d15",
+      "decoded_rgb_sha256": "977b718b540fc710411f31ac588147f4b7532124a0490eea7a5115924e02b2c4",
+      "canonical_rgb256_sha256": "af802c8c5fe2d0e8789cdfe6956be26d93a9f01d1e94b4f73359306a583d3f40"
+    },
+    "members": [
+      {
+        "split": "train",
+        "sample_idx": 737,
+        "image_id": "train_000737",
+        "source_file": "train-00000-of-00007.parquet",
+        "source_row": 737,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": true,
+        "exclusion_reason": null
+      },
+      {
+        "split": "train",
+        "sample_idx": 3089,
+        "image_id": "train_003089",
+        "source_file": "train-00000-of-00007.parquet",
+        "source_row": 3089,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "train",
+        "sample_idx": 14819,
+        "image_id": "train_014819",
+        "source_file": "train-00002-of-00007.parquet",
+        "source_row": 2819,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "train",
+        "sample_idx": 16871,
+        "image_id": "train_016871",
+        "source_file": "train-00002-of-00007.parquet",
+        "source_row": 4871,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "train",
+        "sample_idx": 30101,
+        "image_id": "train_030101",
+        "source_file": "train-00005-of-00007.parquet",
+        "source_row": 101,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      }
+    ]
+  },
+  {
+    "duplicate_group_id": "dup_00001",
+    "retained_sample": {
+      "split": "train",
+      "sample_idx": 2033,
+      "image_id": "train_002033"
+    },
+    "hashes": {
+      "original_bytes_sha256": "e027cb36b19dc4628e4ca6f7fa0c51ef69b57083dbb6df9f12836449ec52ae77",
+      "decoded_rgb_sha256": "4bfdde510b8c42b8e39a0f0a646bdf77d928dc98bf7d8e50dd99a738fed8d02e",
+      "canonical_rgb256_sha256": "63a22b788515cda9d5a20363b070caae4d5b630d2631716f13f4884737091d35"
+    },
+    "members": [
+      {
+        "split": "train",
+        "sample_idx": 2033,
+        "image_id": "train_002033",
+        "source_file": "train-00000-of-00007.parquet",
+        "source_row": 2033,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": true,
+        "exclusion_reason": null
+      },
+      {
+        "split": "train",
+        "sample_idx": 19523,
+        "image_id": "train_019523",
+        "source_file": "train-00003-of-00007.parquet",
+        "source_row": 1523,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "train",
+        "sample_idx": 33965,
+        "image_id": "train_033965",
+        "source_file": "train-00005-of-00007.parquet",
+        "source_row": 3965,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "train",
+        "sample_idx": 39515,
+        "image_id": "train_039515",
+        "source_file": "train-00006-of-00007.parquet",
+        "source_row": 3515,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "test",
+        "sample_idx": 30169,
+        "image_id": "test_030169",
+        "source_file": "test-00005-of-00008.parquet",
+        "source_row": 2044,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "lower_priority_split_than_train"
+      }
+    ]
+  },
+  {
+    "duplicate_group_id": "dup_00002",
+    "retained_sample": {
+      "split": "train",
+      "sample_idx": 4487,
+      "image_id": "train_004487"
+    },
+    "hashes": {
+      "original_bytes_sha256": "331c7590cb2bb4efe3eac739cd892c6f0f50ab1b5ced1bc9e7fac0510687ec98",
+      "decoded_rgb_sha256": "373e5846dfcaf3ee66fe0bc7d55e5d3a4be4d542a1ad4d7a36e5a10125102d7d",
+      "canonical_rgb256_sha256": "c26f713d7a8056e857a7cccaf779cb8349ce2c9b721e2260ac5f742b1db6aeb3"
+    },
+    "members": [
+      {
+        "split": "train",
+        "sample_idx": 4487,
+        "image_id": "train_004487",
+        "source_file": "train-00000-of-00007.parquet",
+        "source_row": 4487,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": true,
+        "exclusion_reason": null
+      },
+      {
+        "split": "train",
+        "sample_idx": 18479,
+        "image_id": "train_018479",
+        "source_file": "train-00003-of-00007.parquet",
+        "source_row": 479,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "train",
+        "sample_idx": 33659,
+        "image_id": "train_033659",
+        "source_file": "train-00005-of-00007.parquet",
+        "source_row": 3659,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "train",
+        "sample_idx": 36239,
+        "image_id": "train_036239",
+        "source_file": "train-00006-of-00007.parquet",
+        "source_row": 239,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "train",
+        "sample_idx": 38951,
+        "image_id": "train_038951",
+        "source_file": "train-00006-of-00007.parquet",
+        "source_row": 2951,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "validation",
+        "sample_idx": 3928,
+        "image_id": "validation_003928",
+        "source_file": "validation-00000-of-00002.parquet",
+        "source_row": 3928,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "lower_priority_split_than_train"
+      }
+    ]
+  },
+  {
+    "duplicate_group_id": "dup_00003",
+    "retained_sample": {
+      "split": "train",
+      "sample_idx": 4781,
+      "image_id": "train_004781"
+    },
+    "hashes": {
+      "original_bytes_sha256": "b83b676f6a77595a237b3f1d52098998c01c951b0588a297e4526f9711b7b0fa",
+      "decoded_rgb_sha256": "bc3a606a013947afe49136075526e0d443ffa20a5300bd66f7929946a3122c8f",
+      "canonical_rgb256_sha256": "f2c66215ce150f6da7cbf97fad5421461ebe07702ba42b8d9b095c7db2a8fe1d"
+    },
+    "members": [
+      {
+        "split": "train",
+        "sample_idx": 4781,
+        "image_id": "train_004781",
+        "source_file": "train-00000-of-00007.parquet",
+        "source_row": 4781,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": true,
+        "exclusion_reason": null
+      },
+      {
+        "split": "train",
+        "sample_idx": 33587,
+        "image_id": "train_033587",
+        "source_file": "train-00005-of-00007.parquet",
+        "source_row": 3587,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      }
+    ]
+  },
+  {
+    "duplicate_group_id": "dup_00004",
+    "retained_sample": {
+      "split": "train",
+      "sample_idx": 5507,
+      "image_id": "train_005507"
+    },
+    "hashes": {
+      "original_bytes_sha256": "c4761df0a38cd4f60916d1298b9fa52cb145f4dc784129221168ba0ef3e1994c",
+      "decoded_rgb_sha256": "6ceaa66cb969fa2b0efab45172cda13984fd43ceadea8d5e5e42cef7de8d4ac6",
+      "canonical_rgb256_sha256": "9800fe244dd42048b55416f31639603d13fb71d6b6f4e7e71dc67bb119e9550b"
+    },
+    "members": [
+      {
+        "split": "train",
+        "sample_idx": 5507,
+        "image_id": "train_005507",
+        "source_file": "train-00000-of-00007.parquet",
+        "source_row": 5507,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": true,
+        "exclusion_reason": null
+      },
+      {
+        "split": "train",
+        "sample_idx": 18539,
+        "image_id": "train_018539",
+        "source_file": "train-00003-of-00007.parquet",
+        "source_row": 539,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "validation",
+        "sample_idx": 6457,
+        "image_id": "validation_006457",
+        "source_file": "validation-00001-of-00002.parquet",
+        "source_row": 1957,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "lower_priority_split_than_train"
+      },
+      {
+        "split": "validation",
+        "sample_idx": 7949,
+        "image_id": "validation_007949",
+        "source_file": "validation-00001-of-00002.parquet",
+        "source_row": 3449,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "lower_priority_split_than_train"
+      }
+    ]
+  },
+  {
+    "duplicate_group_id": "dup_00005",
+    "retained_sample": {
+      "split": "train",
+      "sample_idx": 5753,
+      "image_id": "train_005753"
+    },
+    "hashes": {
+      "original_bytes_sha256": "ab2861cf521ad6b6a33a9a35a5f60125d0fdc71badd4a2c24536e9545cc359fd",
+      "decoded_rgb_sha256": "0e6a53b8a7cfc65c999c51ddb6f7e7c94cfcfa3e4dd6f47a9fb1711acd4f0bcb",
+      "canonical_rgb256_sha256": "6a16545489a931d7e46cd4b6c444900aa665a302c2c56154af3a0c0a167333d5"
+    },
+    "members": [
+      {
+        "split": "train",
+        "sample_idx": 5753,
+        "image_id": "train_005753",
+        "source_file": "train-00000-of-00007.parquet",
+        "source_row": 5753,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": true,
+        "exclusion_reason": null
+      },
+      {
+        "split": "train",
+        "sample_idx": 5873,
+        "image_id": "train_005873",
+        "source_file": "train-00000-of-00007.parquet",
+        "source_row": 5873,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "train",
+        "sample_idx": 25049,
+        "image_id": "train_025049",
+        "source_file": "train-00004-of-00007.parquet",
+        "source_row": 1049,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "train",
+        "sample_idx": 26819,
+        "image_id": "train_026819",
+        "source_file": "train-00004-of-00007.parquet",
+        "source_row": 2819,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "test",
+        "sample_idx": 29826,
+        "image_id": "test_029826",
+        "source_file": "test-00005-of-00008.parquet",
+        "source_row": 1701,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "lower_priority_split_than_train"
+      }
+    ]
+  },
+  {
+    "duplicate_group_id": "dup_00006",
+    "retained_sample": {
+      "split": "train",
+      "sample_idx": 7007,
+      "image_id": "train_007007"
+    },
+    "hashes": {
+      "original_bytes_sha256": "5c7305efd63589f6820712b8b5bac21d19159438d1eca408c77aa417faedf922",
+      "decoded_rgb_sha256": "21e493fb764c8e35c8a7f0ce91dafde3e7b5ba0e8c6d8b55d937173c93e3f327",
+      "canonical_rgb256_sha256": "ac64b54ca11a41d405884ac0aa6865b7a512d3f79e57e2baf700e7d7bb2eab08"
+    },
+    "members": [
+      {
+        "split": "train",
+        "sample_idx": 7007,
+        "image_id": "train_007007",
+        "source_file": "train-00001-of-00007.parquet",
+        "source_row": 1007,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": true,
+        "exclusion_reason": null
+      },
+      {
+        "split": "train",
+        "sample_idx": 34505,
+        "image_id": "train_034505",
+        "source_file": "train-00005-of-00007.parquet",
+        "source_row": 4505,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "validation",
+        "sample_idx": 5706,
+        "image_id": "validation_005706",
+        "source_file": "validation-00001-of-00002.parquet",
+        "source_row": 1206,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "lower_priority_split_than_train"
+      },
+      {
+        "split": "test",
+        "sample_idx": 31948,
+        "image_id": "test_031948",
+        "source_file": "test-00005-of-00008.parquet",
+        "source_row": 3823,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "lower_priority_split_than_train"
+      }
+    ]
+  },
+  {
+    "duplicate_group_id": "dup_00007",
+    "retained_sample": {
+      "split": "train",
+      "sample_idx": 7187,
+      "image_id": "train_007187"
+    },
+    "hashes": {
+      "original_bytes_sha256": "04cca1dd91290e76507d2192d7755c0f9ba7175899a168a69bf0e9fd281ea2c7",
+      "decoded_rgb_sha256": "62def8633c032bacff86d4fc4596617beddffbf2a69335365285d8164d128a4e",
+      "canonical_rgb256_sha256": "e1c8b523165f44835c51f109aeedf79aac271646d12413d6f876432c12d7d48b"
+    },
+    "members": [
+      {
+        "split": "train",
+        "sample_idx": 7187,
+        "image_id": "train_007187",
+        "source_file": "train-00001-of-00007.parquet",
+        "source_row": 1187,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": true,
+        "exclusion_reason": null
+      },
+      {
+        "split": "train",
+        "sample_idx": 19181,
+        "image_id": "train_019181",
+        "source_file": "train-00003-of-00007.parquet",
+        "source_row": 1181,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "train",
+        "sample_idx": 24851,
+        "image_id": "train_024851",
+        "source_file": "train-00004-of-00007.parquet",
+        "source_row": 851,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "train",
+        "sample_idx": 32345,
+        "image_id": "train_032345",
+        "source_file": "train-00005-of-00007.parquet",
+        "source_row": 2345,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "validation",
+        "sample_idx": 487,
+        "image_id": "validation_000487",
+        "source_file": "validation-00000-of-00002.parquet",
+        "source_row": 487,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "lower_priority_split_than_train"
+      }
+    ]
+  },
+  {
+    "duplicate_group_id": "dup_00008",
+    "retained_sample": {
+      "split": "train",
+      "sample_idx": 14681,
+      "image_id": "train_014681"
+    },
+    "hashes": {
+      "original_bytes_sha256": "66e47ea3886c95a865e4a1d42662f0f8d37934ec6055518fb1089f67814ef3d3",
+      "decoded_rgb_sha256": "11e41770f21a6e73aca5ba92398576dc48099a6db15f70287aa96dad4e9fa5d1",
+      "canonical_rgb256_sha256": "6acf940712995fdb2d3f2853e1c1da3ad927b1b32ab6cf981b9464e43339a18d"
+    },
+    "members": [
+      {
+        "split": "train",
+        "sample_idx": 14681,
+        "image_id": "train_014681",
+        "source_file": "train-00002-of-00007.parquet",
+        "source_row": 2681,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": true,
+        "exclusion_reason": null
+      },
+      {
+        "split": "train",
+        "sample_idx": 17825,
+        "image_id": "train_017825",
+        "source_file": "train-00002-of-00007.parquet",
+        "source_row": 5825,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "validation",
+        "sample_idx": 658,
+        "image_id": "validation_000658",
+        "source_file": "validation-00000-of-00002.parquet",
+        "source_row": 658,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "lower_priority_split_than_train"
+      },
+      {
+        "split": "test",
+        "sample_idx": 27118,
+        "image_id": "test_027118",
+        "source_file": "test-00004-of-00008.parquet",
+        "source_row": 4618,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "lower_priority_split_than_train"
+      }
+    ]
+  },
+  {
+    "duplicate_group_id": "dup_00009",
+    "retained_sample": {
+      "split": "train",
+      "sample_idx": 16487,
+      "image_id": "train_016487"
+    },
+    "hashes": {
+      "original_bytes_sha256": "e9a1aa008d175efdf85abb72754cbb810535880e7214530866568a9716769c81",
+      "decoded_rgb_sha256": "826c9346471e9afcb1f8f40d16c82a69094ae8ea24b3109b3f7e9b6d6c159c7a",
+      "canonical_rgb256_sha256": "1980199bf069ea2f89c8d9df25ecf31822ad232271039d6365bc02e7383385ca"
+    },
+    "members": [
+      {
+        "split": "train",
+        "sample_idx": 16487,
+        "image_id": "train_016487",
+        "source_file": "train-00002-of-00007.parquet",
+        "source_row": 4487,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": true,
+        "exclusion_reason": null
+      },
+      {
+        "split": "train",
+        "sample_idx": 21383,
+        "image_id": "train_021383",
+        "source_file": "train-00003-of-00007.parquet",
+        "source_row": 3383,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "train",
+        "sample_idx": 31631,
+        "image_id": "train_031631",
+        "source_file": "train-00005-of-00007.parquet",
+        "source_row": 1631,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "test",
+        "sample_idx": 29014,
+        "image_id": "test_029014",
+        "source_file": "test-00005-of-00008.parquet",
+        "source_row": 889,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "lower_priority_split_than_train"
+      }
+    ]
+  },
+  {
+    "duplicate_group_id": "dup_00010",
+    "retained_sample": {
+      "split": "train",
+      "sample_idx": 18299,
+      "image_id": "train_018299"
+    },
+    "hashes": {
+      "original_bytes_sha256": "63aa38506767cc76674a23559017aaa3dc308637869883c467216f2410ce49fb",
+      "decoded_rgb_sha256": "b6593aabb003e042d966ab8ce05869eee11ddd400d2f355a639cf8a8c06fa9c1",
+      "canonical_rgb256_sha256": "6c5e8d08894a68983a3b3fb1d362ce57f67c98ebe27fa17fc4f744d10312e9b4"
+    },
+    "members": [
+      {
+        "split": "train",
+        "sample_idx": 18299,
+        "image_id": "train_018299",
+        "source_file": "train-00003-of-00007.parquet",
+        "source_row": 299,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": true,
+        "exclusion_reason": null
+      },
+      {
+        "split": "train",
+        "sample_idx": 25943,
+        "image_id": "train_025943",
+        "source_file": "train-00004-of-00007.parquet",
+        "source_row": 1943,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "train",
+        "sample_idx": 28919,
+        "image_id": "train_028919",
+        "source_file": "train-00004-of-00007.parquet",
+        "source_row": 4919,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "validation",
+        "sample_idx": 7255,
+        "image_id": "validation_007255",
+        "source_file": "validation-00001-of-00002.parquet",
+        "source_row": 2755,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "lower_priority_split_than_train"
+      },
+      {
+        "split": "test",
+        "sample_idx": 27362,
+        "image_id": "test_027362",
+        "source_file": "test-00004-of-00008.parquet",
+        "source_row": 4862,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "lower_priority_split_than_train"
+      },
+      {
+        "split": "test",
+        "sample_idx": 35070,
+        "image_id": "test_035070",
+        "source_file": "test-00006-of-00008.parquet",
+        "source_row": 1320,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "lower_priority_split_than_train"
+      }
+    ]
+  },
+  {
+    "duplicate_group_id": "dup_00011",
+    "retained_sample": {
+      "split": "train",
+      "sample_idx": 18425,
+      "image_id": "train_018425"
+    },
+    "hashes": {
+      "original_bytes_sha256": "c90f89c68071715d2cb26db6d55a9d2e1c71960d57a46a04f0b55b4c97d3f174",
+      "decoded_rgb_sha256": "4c5a6c9798f05987b2f635c328652a80d6c15f2323441f21e4b06563271a3f8d",
+      "canonical_rgb256_sha256": "6f9ed5f8f0ef0769866e2a60936c27c60344e4da96f284ce5b181aa44438e366"
+    },
+    "members": [
+      {
+        "split": "train",
+        "sample_idx": 18425,
+        "image_id": "train_018425",
+        "source_file": "train-00003-of-00007.parquet",
+        "source_row": 425,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": true,
+        "exclusion_reason": null
+      },
+      {
+        "split": "train",
+        "sample_idx": 19709,
+        "image_id": "train_019709",
+        "source_file": "train-00003-of-00007.parquet",
+        "source_row": 1709,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "train",
+        "sample_idx": 29099,
+        "image_id": "train_029099",
+        "source_file": "train-00004-of-00007.parquet",
+        "source_row": 5099,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "train",
+        "sample_idx": 31301,
+        "image_id": "train_031301",
+        "source_file": "train-00005-of-00007.parquet",
+        "source_row": 1301,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "test",
+        "sample_idx": 34736,
+        "image_id": "test_034736",
+        "source_file": "test-00006-of-00008.parquet",
+        "source_row": 986,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "lower_priority_split_than_train"
+      }
+    ]
+  },
+  {
+    "duplicate_group_id": "dup_00012",
+    "retained_sample": {
+      "split": "train",
+      "sample_idx": 20729,
+      "image_id": "train_020729"
+    },
+    "hashes": {
+      "original_bytes_sha256": "7d5f4c22e9bf65414b42c48c8b835404ef9635f442d8e289a4d4ed459912db37",
+      "decoded_rgb_sha256": "0e30ea3177a1aa1844156ea461b3238fc7341d40ead5985bc10f5c033863670f",
+      "canonical_rgb256_sha256": "8ef8a5e75bdb879f16ecbe6dffcb0f61a4664af78e7c761eaa3d28209396c358"
+    },
+    "members": [
+      {
+        "split": "train",
+        "sample_idx": 20729,
+        "image_id": "train_020729",
+        "source_file": "train-00003-of-00007.parquet",
+        "source_row": 2729,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": true,
+        "exclusion_reason": null
+      },
+      {
+        "split": "train",
+        "sample_idx": 26987,
+        "image_id": "train_026987",
+        "source_file": "train-00004-of-00007.parquet",
+        "source_row": 2987,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      }
+    ]
+  },
+  {
+    "duplicate_group_id": "dup_00013",
+    "retained_sample": {
+      "split": "train",
+      "sample_idx": 27023,
+      "image_id": "train_027023"
+    },
+    "hashes": {
+      "original_bytes_sha256": "e6c7d03828671017bc55287123c8aadee45ce8ac9a9923cbe2256598b3115bb6",
+      "decoded_rgb_sha256": "46f6d74c0a9ad17be92e336876383d612095b98ff702bda95bf818dc97404518",
+      "canonical_rgb256_sha256": "8eb7bad26e8cc30837c8827d06a0422a8a4976125ef36d8db67370ba8e4f0afd"
+    },
+    "members": [
+      {
+        "split": "train",
+        "sample_idx": 27023,
+        "image_id": "train_027023",
+        "source_file": "train-00004-of-00007.parquet",
+        "source_row": 3023,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": true,
+        "exclusion_reason": null
+      },
+      {
+        "split": "train",
+        "sample_idx": 33779,
+        "image_id": "train_033779",
+        "source_file": "train-00005-of-00007.parquet",
+        "source_row": 3779,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      },
+      {
+        "split": "validation",
+        "sample_idx": 1029,
+        "image_id": "validation_001029",
+        "source_file": "validation-00000-of-00002.parquet",
+        "source_row": 1029,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "lower_priority_split_than_train"
+      },
+      {
+        "split": "validation",
+        "sample_idx": 5449,
+        "image_id": "validation_005449",
+        "source_file": "validation-00001-of-00002.parquet",
+        "source_row": 949,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "lower_priority_split_than_train"
+      }
+    ]
+  },
+  {
+    "duplicate_group_id": "dup_00014",
+    "retained_sample": {
+      "split": "train",
+      "sample_idx": 35897,
+      "image_id": "train_035897"
+    },
+    "hashes": {
+      "original_bytes_sha256": "8ef7a0c2ddf6e33175fbae7c41b3efbf1685927bb1a695e29d8bd7919afaa7ba",
+      "decoded_rgb_sha256": "106b9b01bcd7dcc1ae3a482614dbd5dd515109e22c7dfc9ef4d1a1d10ccb4a8b",
+      "canonical_rgb256_sha256": "e3f84026e2e503c6bb42ac07f1a7bcedcbe10a3a4a343c23c0bec1e38545d8c4"
+    },
+    "members": [
+      {
+        "split": "train",
+        "sample_idx": 35897,
+        "image_id": "train_035897",
+        "source_file": "train-00005-of-00007.parquet",
+        "source_row": 5897,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": true,
+        "exclusion_reason": null
+      },
+      {
+        "split": "train",
+        "sample_idx": 37307,
+        "image_id": "train_037307",
+        "source_file": "train-00006-of-00007.parquet",
+        "source_row": 1307,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      }
+    ]
+  },
+  {
+    "duplicate_group_id": "dup_00015",
+    "retained_sample": {
+      "split": "train",
+      "sample_idx": 40673,
+      "image_id": "train_040673"
+    },
+    "hashes": {
+      "original_bytes_sha256": "a0e227af622bf0a11a4cf217925fb8fc96a7832740208166c0903ed6613598fe",
+      "decoded_rgb_sha256": "53505d356cda04876fca50849e90599ba64f1d59865168c81c5bacb82897a354",
+      "canonical_rgb256_sha256": "97d149bc9540a6c4f3a860246194db9e18ccd563ab70f4c85da6e0f7e4910ec4"
+    },
+    "members": [
+      {
+        "split": "train",
+        "sample_idx": 40673,
+        "image_id": "train_040673",
+        "source_file": "train-00006-of-00007.parquet",
+        "source_row": 4673,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": true,
+        "exclusion_reason": null
+      },
+      {
+        "split": "test",
+        "sample_idx": 30002,
+        "image_id": "test_030002",
+        "source_file": "test-00005-of-00008.parquet",
+        "source_row": 1877,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "lower_priority_split_than_train"
+      }
+    ]
+  },
+  {
+    "duplicate_group_id": "dup_00016",
+    "retained_sample": {
+      "split": "test",
+      "sample_idx": 362,
+      "image_id": "test_000362"
+    },
+    "hashes": {
+      "original_bytes_sha256": "7883df5b9cf9bc91b22d4942c85cf409e489ef73858c2b237b47f8243284c63f",
+      "decoded_rgb_sha256": "5694c72c85fde6798d30bf9a585b7c475c95d1e41934c228f6cbcfb69d92ab96",
+      "canonical_rgb256_sha256": "51b61974310ea60b80a7519b007a63996f763049906b596fb1d5678f63a97508"
+    },
+    "members": [
+      {
+        "split": "test",
+        "sample_idx": 362,
+        "image_id": "test_000362",
+        "source_file": "test-00000-of-00008.parquet",
+        "source_row": 362,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": true,
+        "exclusion_reason": null
+      },
+      {
+        "split": "test",
+        "sample_idx": 8070,
+        "image_id": "test_008070",
+        "source_file": "test-00001-of-00008.parquet",
+        "source_row": 2445,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      }
+    ]
+  },
+  {
+    "duplicate_group_id": "dup_00017",
+    "retained_sample": {
+      "split": "test",
+      "sample_idx": 18362,
+      "image_id": "test_018362"
+    },
+    "hashes": {
+      "original_bytes_sha256": "58c934dda30e4dff0a259215114cb59eda9262c0b3bf634b74342bce7ce5962b",
+      "decoded_rgb_sha256": "5cd4ea1e1fa1b0c66c38541d07475ccd87ef20c100b163729bf7ff7f19b98820",
+      "canonical_rgb256_sha256": "a63707747c65cb605cc104acda025c00c4eef5022f9c9e7087282850e800428f"
+    },
+    "members": [
+      {
+        "split": "test",
+        "sample_idx": 18362,
+        "image_id": "test_018362",
+        "source_file": "test-00003-of-00008.parquet",
+        "source_row": 1487,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": true,
+        "exclusion_reason": null
+      },
+      {
+        "split": "test",
+        "sample_idx": 26070,
+        "image_id": "test_026070",
+        "source_file": "test-00004-of-00008.parquet",
+        "source_row": 3570,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      }
+    ]
+  },
+  {
+    "duplicate_group_id": "dup_00018",
+    "retained_sample": {
+      "split": "test",
+      "sample_idx": 36362,
+      "image_id": "test_036362"
+    },
+    "hashes": {
+      "original_bytes_sha256": "60c764d04fa62203abe8364a8840c63b064fbf85e1a6b7a37017a4a47c08924c",
+      "decoded_rgb_sha256": "439b14b632c958224e1aadd3b5c70eb4a791d747e8b37e5b06e0dc85559a330f",
+      "canonical_rgb256_sha256": "6e50b820907211e28081ba6c97d270e9a5a721c07545eb0bfc47ca99c8d3ffee"
+    },
+    "members": [
+      {
+        "split": "test",
+        "sample_idx": 36362,
+        "image_id": "test_036362",
+        "source_file": "test-00006-of-00008.parquet",
+        "source_row": 2612,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": true,
+        "exclusion_reason": null
+      },
+      {
+        "split": "test",
+        "sample_idx": 44070,
+        "image_id": "test_044070",
+        "source_file": "test-00007-of-00008.parquet",
+        "source_row": 4695,
+        "label_a": 1,
+        "label_b": 5,
+        "generator_name": "Midjourney",
+        "retained": false,
+        "exclusion_reason": "duplicate_within_split_lower_sample_idx"
+      }
+    ]
+  }
+]

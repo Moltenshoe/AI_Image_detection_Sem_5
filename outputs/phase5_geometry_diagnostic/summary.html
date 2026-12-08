@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phase 5 — Geometry Sensitivity Diagnostic</title>
+<style>
+  .wrap { font-family: var(--font-sans); color: var(--foreground); padding: 0 16px; }
+  h2 { font-size: 1.05rem; margin: 22px 0 8px; }
+  .sub { color: var(--muted-foreground); font-size: 0.82rem; margin: 0 0 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.8rem; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted-foreground); font-weight: 600; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .bar-row { display: grid; grid-template-columns: 210px 1fr 84px; gap: 10px; align-items: center; margin: 5px 0; font-size: 0.78rem; }
+  .bar-track { position: relative; height: 16px; background: var(--secondary); border-radius: 4px; overflow: hidden; }
+  .bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+  .barA { background: var(--chart-1); }
+  .barB { background: var(--chart-2); }
+  .legend { display: flex; gap: 16px; font-size: 0.76rem; color: var(--muted-foreground); margin: 4px 0 10px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  .panel { background: var(--card); color: var(--card-foreground); border-radius: var(--radius); padding: 16px; margin: 12px 0; }
+  .callout { background: var(--warning-surface, var(--accent-surface)); color: var(--warning-foreground, var(--accent-surface-foreground)); border-radius: var(--radius); padding: 12px 16px; font-size: 0.85rem; margin: 12px 0; }
+  .kpi { display: flex; gap: 12px; flex-wrap: wrap; margin: 10px 0; }
+  .kpi > div { background: var(--secondary); color: var(--secondary-foreground); border-radius: var(--radius); padding: 10px 14px; flex: 1; min-width: 130px; }
+  .kpi b { display: block; font-size: 1.15rem; }
+  .kpi span { font-size: 0.72rem; color: var(--muted-foreground); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h2 style="margin-top:6px">Phase 5 — Pixel-Shortcut Geometry Sensitivity Diagnostic</h2>
+  <p class="sub">100 validation images (50 real / 50 AI; 10 per generator family) · Condition A = canonical center-crop · Condition B = full content + gray-pad (geometry-preserving) · existing checkpoints, read-only</p>
+
+  <div class="kpi">
+    <div><b>4 / 4</b><span>detectors degrade under geometry-preserving preprocessing</span></div>
+    <div><b>8–20 / 100</b><span>predictions flipped — all real → AI</span></div>
+    <div><b>Δscore AI = 0.000</b><span>AI scores identical (square originals coincide)</span></div>
+    <div><b>7 s</b><span>total runtime (target 600 s)</span></div>
+  </div>
+
+  <div class="panel">
+    <div class="legend">
+      <span><span class="dot" style="background:var(--chart-1)"></span>Condition A (canonical crop)</span>
+      <span><span class="dot" style="background:var(--chart-2)"></span>Condition B (geometry-preserving)</span>
+    </div>
+    <div class="sub">ROC-AUC per detector</div>
+    <div class="bar-row"><span>Forensics MLP (111 feat)</span><div class="bar-track"><div class="bar barA" style="width:99.0%"></div><div class="bar barB" style="width:97.3%; top:8px; height:8px; opacity:.9"></div></div><span class="num">.990 → .973</span></div>
+    <div class="bar-row"><span>Forensics XGBoost (PCA-83)</span><div class="bar-track"><div class="bar barA" style="width:97.8%"></div><div class="bar barB" style="width:94.5%; top:8px; height:8px; opacity:.9"></div></div><span class="num">.978 → .945</span></div>
+    <div class="bar-row"><span>Forensics LogReg (PCA-83)</span><div class="bar-track"><div class="bar barA" style="width:90.6%"></div><div class="bar barB" style="width:79.6%; top:8px; height:8px; opacity:.9"></div></div><span class="num">.906 → .796</span></div>
+    <div class="bar-row"><span>RGB MobileNetV3-Small*</span><div class="bar-track"><div class="bar barA" style="width:91.5%"></div><div class="bar barB" style="width:72.4%; top:8px; height:8px; opacity:.9"></div></div><span class="num">.915 → .724</span></div>
+    <div class="sub" style="margin-top:6px">* RGB checkpoint is partially trained (interrupted run) — indicative only. AE / MobileNetV3-hybrid AE v2: no checkpoints exist, not run.</div>
+  </div>
+
+  <h2>Where the change happens</h2>
+  <table>
+    <tr><th>Group</th><th class="num">n</th><th class="num">mean score A</th><th class="num">mean score B</th><th class="num">Δ (B−A)</th></tr>
+    <tr><td>Real (non-square originals)</td><td class="num">46</td><td class="num">low</td><td class="num">higher</td><td class="num" style="color:var(--destructive)">+0.17 … +0.32 (toward "AI")</td></tr>
+    <tr><td>Real (square originals)</td><td class="num">4</td><td class="num">=</td><td class="num">=</td><td class="num">0.000 (pixels identical)</td></tr>
+    <tr><td>AI (all 5 generator families)</td><td class="num">50</td><td class="num">high</td><td class="num">high</td><td class="num">0.000 (pixels identical)</td></tr>
+  </table>
+
+  <h2>Feature sensitivity (Forensics 111-d / RGB 576-d embedding)</h2>
+  <table>
+    <tr><th>Pipeline</th><th class="num">change on real</th><th class="num">change on AI</th><th>largest shifts</th></tr>
+    <tr><td>Forensics raw 111-d</td><td class="num">L2 35.8</td><td class="num">L2 0.0</td><td>LL3_entropy (1.47σ), HH3/LH3 entropy, dct_ac_kurtosis, mfr_kurtosis</td></tr>
+    <tr><td>Forensics PCA-83 space</td><td class="num">L2 6.5 (mean)</td><td class="num">0.0</td><td>shared persisted train-only PCA fit, read-only</td></tr>
+    <tr><td>RGB embedding (576-d)</td><td class="num">cos 0.38</td><td class="num">cos 1.00</td><td>penultimate MobileNetV3 features</td></tr>
+  </table>
+
+  <div class="callout">
+    <b>RESULT → INTERPRETATION:</b> all detectors score real images as <i>more AI-like</i> once the center-crop / resampling signature is removed, while AI images are untouched.
+    The models use the canonical crop-resize trace as a "real" cue (97.5% of real images are non-square; AI images are square) — a pixel-derived dataset shortcut.
+    Geometry-preserving preprocessing <b>worsened</b> measured accuracy here; that is evidence of shortcut reliance, not evidence that cropping is better preprocessing.
+  </div>
+
+  <p class="sub">Full report, per-image scores, feature tables and verification: <code>outputs/phase5_geometry_diagnostic/</code> · seed 42 · validation split only · no model retrained or refit (SHA-256 verified).</p>
+</div>
+</body>
+</html>

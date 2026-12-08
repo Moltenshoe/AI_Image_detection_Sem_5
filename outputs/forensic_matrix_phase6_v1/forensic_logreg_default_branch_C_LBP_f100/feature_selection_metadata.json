@@ -1,0 +1,26 @@
+{
+  "method": "full_representation",
+  "fit_split": "train",
+  "train_samples_used": 42000,
+  "candidate_count": 16,
+  "selected_count": 16,
+  "representation": "C_LBP",
+  "selected_features": [
+    "lbp_bin_0",
+    "lbp_bin_1",
+    "lbp_bin_2",
+    "lbp_bin_3",
+    "lbp_bin_4",
+    "lbp_bin_5",
+    "lbp_bin_6",
+    "lbp_bin_7",
+    "lbp_bin_8",
+    "lbp_bin_nonuniform",
+    "lbp_entropy",
+    "lbp_uniformity",
+    "lbp_dominant_bin",
+    "lbp_mean_code",
+    "lbp_std_code",
+    "lbp_nonuniform_ratio"
+  ]
+}

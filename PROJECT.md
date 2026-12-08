@@ -4,7 +4,7 @@
 
 ## 1. Project Status
 
-**Current phase:** Block 1 & Block 2 complete (Forensics, RGB on-the-fly, and AE data interface); Block 3 & Block 4 frameworks implemented (`src/experiments/`, `src/training/`, `src/ae/`, `src/fusion/`, `src/evaluation/`); **44/44 Forensics validation experiments completed** (`outputs/experiments/`); RGB full-scale training interrupted on first run (`rgb_mobilenet_v3_small_mode_A_r256_f100`); AE full-scale training, Late Fusion calibration, and 45,000-image Test evaluations remain pending.
+**Current phase:** Block 1 & Block 2 complete (Forensics, RGB, and AE data interface); Block 3 & Block 4 frameworks implemented (`src/experiments/`, `src/training/`, `src/ae/`, `src/fusion/`, `src/evaluation/`); **75/75 Forensics validation experiments completed** and **75/75 evaluated on the complete 45,000-image test split with frozen thresholds** (`outputs/phase7_test_evaluation_v1/`); Phase 8 independently reproduced in-sample train performance, Phase 9 completed the training-dynamics, generalisation and documentation audit ([Phase 9 report](outputs/phase9_training_dynamics_audit_v1/PHASE9_REPORT.md)), and Phase 10 completed a read-only training-history audit of 123 root-qualified runs ([analysis](outputs/phase10_training_history_audit_v1/training_dynamics_analysis.md); [missing-data report](outputs/phase10_training_history_audit_v1/missing_data_report.md)). Phase 10 preserves saved metrics, histories, configurations, and prediction references; Phase 7 results are descriptive only, and 44 flagged historical runs are unreliable for performance comparison. The RGB pipeline was redesigned (DEC-017): active inputs are RGB-only (3ch) and RGB+PiD (6ch, PiD computed after target-resolution resize), the active registry is exactly 11 `rgb_v2_*` configurations plus 5 unchanged AE/hybrid configurations, and Lab is removed from active paths (its cache storage requirements were impractical for the available hardware/storage); implementation and lightweight verification are complete, and **the redesigned RGB matrix completed training on 2026-12-07: 11/11 `rgb_v2_*` experiments finished validation-level training successfully** (sequential, from scratch, deduplicated manifests; per-experiment results under `outputs/experiments/rgb_v2_*`). Historical Mode A completed results and the partial Lab-dependent Mode B checkpoint are preserved and must not be treated as results of the redesigned pipeline; the Mode B run must not be resumed. AE full-scale training, Late Fusion calibration and AE/fusion test evaluations remain pending. RGB train+test evaluation of all 11 models completed 2026-12-08 (`outputs/rgb_v2_final_evaluation_v1/`: 41,969 train + 44,988 test deduplicated samples, frozen `threshold_sel` thresholds). **Phase 1 (independent results audit) and Phase 2 (leakage/shortcut investigation) completed 2026-12-08** (`outputs/rgb_v2_final_evaluation_v1/audit/`, `.../audit/phase2/phase2_leakage_investigation.md`): all metrics independently verified with zero discrepancies; no metadata input leakage; no true source-family crossing; **but original image dimensions alone perfectly classify real vs AI on this dataset (confirmed shortcut)** and PiD models are fragile to Gaussian noise. Per DEC-018 the project now prioritizes generalization beyond Defactify and shortcut-controlled evaluation before further architecture development — see [`docs/GENERALIZATION_ROADMAP.md`](docs/GENERALIZATION_ROADMAP.md).
 
 
 This document describes the current project state.
@@ -30,6 +30,8 @@ while retaining useful performance on:
 - relevant image transformations
 
 The project prioritizes experimentally demonstrated generalization rather than performance caused by dataset-specific shortcuts.
+
+**Current direction (DEC-018, 2026-12-08):** develop a detector that generalizes beyond Defactify and does not depend on dataset-specific processing artifacts. Shortcut-controlled evaluation and source-family-disjoint hardening take priority over further architecture development. The prioritized plan (shortcut-controlled evaluation, family-disjoint evaluation, leave-one-generator-out, cross-dataset evaluation, processing-robust training, representation experiments, robustness evaluation) is documented in [`docs/GENERALIZATION_ROADMAP.md`](docs/GENERALIZATION_ROADMAP.md); it is not duplicated here.
 
 ---
 
@@ -195,8 +197,12 @@ Key confounders identified and controlled:
 ## Known issue: native resolution differences
 Native image dimensions vary substantially between dataset sources/generator categories (100% of AI images are square; 97.46% of real images are non-square). Controlled via canonical largest centered square crop followed by area-based resizing (`cv2.INTER_AREA` to 256×256) per DEC-008.
 
+**Phase 2 refinement (2026-12-08, FACT):** this control is incomplete. Original dimensions alone still classify the label with 100% accuracy (metadata-side), and class-correlated resampling/crop artifacts remain visible in pixel statistics after preprocessing (hand-crafted feature classifier AUC 0.76). The canonical preprocessing applies different resampling chains to square-native AI images and non-square photos. Classified as strong evidence of dataset shortcut availability (`audit/phase2/phase2_leakage_investigation.md` §3, §5); shortcut-controlled evaluation is planned as roadmap item G1.
+
 ## Known issue: caption overlap
 Captions are extensively reused across the dataset, including across real and generated images. Captions are strictly excluded from detector inputs.
+
+**Phase 2 refinement (2026-12-08, FACT):** true source families (1 real + 5 generated variants sharing a caption) never cross train/validation/test — verified structurally across all 9,943 (caption, official-split) groups. The cross-split overlap is caption *collision* between unrelated families: 55 caption strings span splits (31 train∩test = 240 train / 930 test rows); cross-split same-caption images showed no near-duplicates under a dHash check (weak detector; residual caution retained).
 
 ## Known issue: class imbalance
 The binary dataset contains substantially more AI-generated images than real images (5:1 ratio). Accuracy alone is not sufficient as a primary metric; ROC-AUC, PR-AUC, F1, and TPR@FPR must be reported.
@@ -292,12 +298,12 @@ data/forensic_dataset/
 Block 3 consumes the independent Block 2 outputs/interfaces (`src/forensics/train_run.py`, `src/rgb/train_run.py`, `src/ae/train_run.py`):
 
 ## Forensic Models (`src/training/models.py`)
-- **Models:** LightGBM (`small`, `large`), XGBoost, CatBoost, Logistic Regression, TinyMLP (`small`, `large`).
-- **Status:** **44/44** registered forensic experiments completed (validation results and predictions saved under `outputs/experiments/`).
+- **Active registry models:** XGBoost, CatBoost, Logistic Regression, and TinyMLP (`small`, `large`). The LightGBM wrapper remains only for historical checkpoint compatibility and has no active registry entries.
+- **Status:** **75/75** registered forensic experiments completed (validation results and predictions saved under `outputs/experiments/`), and **75/75** evaluated on the complete 45,000-image test split with frozen validation thresholds (`outputs/phase7_test_evaluation_v1/`). The three leading test models are MLP-small (ROC-AUC 0.9616, balanced accuracy 0.8977), MLP-large (0.9609, 0.8902) and XGB-PCA83 (0.9496, 0.8737); see the [Phase 9 report](outputs/phase9_training_dynamics_audit_v1/PHASE9_REPORT.md).
 
 ## RGB Models (`src/training/models.py`)
-- **Active RGB Matrix:** MobileNetV3-Small, ShuffleNetV2 (`small` = `x0_5`, `large` = `x1_5`) across Modes A–D (`3/6/6/9` channels), resolutions `{128, 192, 224, 256}`, and fractions `{0.1, 0.25, 0.5, 1.0}`. (`MobileNetV3-Large` removed per DEC-016; `src/experiments/registry.py` still contains 1 deprecated entry.)
-- **Status:** **Not completed** — first full-scale run (`rgb_mobilenet_v3_small_mode_A_r256_f100`) was interrupted during execution.
+- **Active RGB Matrix:** exactly 11 registered configurations (all distinct `rgb_v2_*` IDs): RGB-only and RGB+PiD MobileNetV3-Small baselines at 256px/100%; three RGB+PiD backbone variants (MobileNetV3-Large, ShuffleNetV2-Small, ShuffleNetV2-Large); three RGB+PiD resolution variants (128/192/224px; 256px shared baseline); three RGB+PiD training-fraction variants (10%/25%/50%; 100% shared baseline). RGB-only is a true 3-channel model; RGB+PiD is 6-channel (RGB then PiD) with pretrained RGB stem weights preserved and PiD stem weights zero-initialized. PiD is computed after target-resolution resize. Historical Lab inputs/modes are inactive; historical artifacts are preserved. No registered RGB configuration uses Lab.
+- **Status:** **11/11 validation training runs completed (2026-12-07)** — all 11 revised configurations trained sequentially from scratch on the deduplicated train/validation manifests (best val ROC-AUC: RGB-only baseline 0.9168; RGB+PiD baselines/backbones 0.9973/0.9995/0.9973/0.9984; resolution variants 0.9918/0.9965/0.9980 at 128/192/224px; fraction variants 0.5502/0.9863/0.9971 at 10/25/50%); thresholds frozen on `threshold_sel` only. RGB train+test evaluation completed 2026-12-08 (`outputs/rgb_v2_final_evaluation_v1/`, deduplicated train 41,969 + test 44,988): best test model `rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100` (test ROC-AUC 0.9995, balanced accuracy 0.9916, F1 0.9925); RGB-only baseline 0.8416. Documented limitation: 31 caption/source families span the deduplicated train and test manifests (see `integrity_report.md`). Historical Mode A completed results and the partial Mode B checkpoint are preserved untouched in `outputs/rgb_ae_deduplicated_audit_retry0w_20261207_093600/`.
 
 ## Dual Autoencoders & Hybrid AE v2 (`src/ae/`)
 - **Models:** Independent Real & AI Pixel CAEs (`ConvolutionalAutoencoder`), frozen MobileNetV3 feature extractor (`mobilenet_v3_large` 960-d / `mobilenet_v3_small` 576-d) + Real & AI `FeatureAutoencoder`, and Hybrid AE v2 `FusionClassifier`.
@@ -308,12 +314,13 @@ Block 3 consumes the independent Block 2 outputs/interfaces (`src/forensics/trai
 
 ---
 
-# 14. Evaluation Metrics (Block 4 — Implemented; Full Test Pending)
+# 14. Evaluation Metrics (Block 4 — Forensic Test Complete)
 
 Implemented in `src/evaluation/` and `src/*/test_run.py`:
 - ROC-AUC, PR-AUC, balanced accuracy, precision, recall, F1, TPR@1%FPR, TPR@5%FPR, FPR(real), FNR(AI).
 - Per-generator analysis (`Label_B`: Real, SD2.1, SDXL, SD3, DALL-E3, Midjourney).
 - Efficiency: feature count, parameter count, model size, latency, RAM/RSS, CUDA VRAM.
+- **Execution:** all **75/75** forensic experiments have full 45,000-image test metrics, per-generator metrics and frozen-threshold provenance (`outputs/phase7_test_evaluation_v1/`). The mean test ROC-AUC across the 75 experiments is 0.8488 (median 0.8824); this mean includes deliberately weak ablations and is not a single-model result. RGB train+test evaluation of the 11 `rgb_v2_*` models is complete (`outputs/rgb_v2_final_evaluation_v1/`, best test model `rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100` at test ROC-AUC 0.9995); AE and fusion test evaluations remain pending.
 
 ---
 
@@ -337,11 +344,14 @@ Full-scale robustness sweeps across trained models remain pending.
 
 ```text
 1. Complete Block 1 & Block 2 (Forensics, RGB, AE data interface) [DONE]
-2. Run Forensics validation experiments (44/44)                  [DONE]
-3. Audit/optimize training runtime & complete RGB CNN training    [PENDING]
-4. Execute full-scale AE / Hybrid AE v2 training                  [PENDING]
-5. Run untouched 45,000-image test evaluations & Late Fusion      [PENDING]
-6. Execute Block 4 compression robustness & generator-disjoint    [PENDING]
+2. Run Forensics validation experiments (75/75)                  [DONE]
+3. Evaluate all Forensics experiments on the 45k test split      [DONE]
+4. Redesign RGB pipeline to RGB/RGB+PiD (DEC-017) & verify        [DONE]
+5. Execute the 11-configuration RGB training matrix               [DONE — 11/11 validation runs, 2026-12-07]
+6. Execute full-scale AE / Hybrid AE v2 training                  [PENDING]
+7. Run RGB/AE/fusion test evaluations & Late Fusion calibration   [RGB train+test DONE 2026-12-08; AE/fusion pending]
+8. Execute Block 4 compression robustness & generator-disjoint    [PENDING]
+9. Execute the generalization roadmap (DEC-018)                    [PENDING — docs/GENERALIZATION_ROADMAP.md]
 ```
 
 ---
@@ -363,27 +373,33 @@ Full-scale robustness sweeps across trained models remain pending.
 - Block 2 Persistent Forensic Dataset materialized at `data/forensic_dataset/` (42,000 rows × 111 features, 11 metadata columns, 5 persistent selected budget views, registries, manifest).
 - `ForensicDataset` reader interface implemented and verified (`src/forensics/dataset.py`).
 - Block 2 forensic test suite verified: **89/89 PASS** (`src/forensics/tests/run_tests.py`).
-- Block 2 RGB Pipeline implemented and finalized (`src/rgb/`):
-  - Branch A (Lab Local Correlation Maps): CIE Lab conversion, 7×7 Pearson local correlation maps ($L$-$a$, $L$-$b$, $a$-$b$).
-  - Branch B (Active: PiD YCbCr Residuals; Research: NQP): PiD YCbCr ($s=0.2$) residual extraction finalized as active representation (DEC-015), deterministic, non-degenerate (~15% zero fraction). 100-image screening harness completed across 8 configurations; NQP retained as research-only probe for reproducibility.
-  - Branch C (Final Representation Validation): quality control suite, structure, range, and 1:1 Block 1 ID alignment validation.
-  - Orchestration & integration: `RGBPipeline`, `RGBDataset` on-the-fly data loader for Block 3 ablations A–D directly from Block 1 Parquet images. Zero redundant image datasets created.
-- Block 2 RGB test suite verified: **30/30 PASS** (`src/rgb/tests/run_tests.py`), including on-the-fly `RGBDataset` integration across all four ablation configurations.
-- Total repository test suite: **142/142 PASS** (Block 1: 23, Forensics: 89, RGB: 30).
+- Block 2 RGB Pipeline finalized to active RGB / RGB+PiD inputs (`src/rgb/`):
+  - **Active inputs:** RGB-only (3ch) and RGB+PiD (6ch, RGB followed by PiD residual channels), with PiD (BT.601 YCbCr round-trip, $s=0.2$; DEC-015, unchanged) computed after target-resolution resize.
+  - **Optional PiD cache:** train/validation only, lossless Zarr v2, manifest/identity/label/checksum validated, bounded-memory atomic construction, stale/incomplete/corrupt rejection, storage preflight with temporary overhead and 5 GiB free-space reserve.
+  - **Historical preservation:** Lab modules, NQP research code, and prior experiment outputs/checkpoints are preserved but excluded from active datasets, runners, registry and cache paths.
 
 - Block 2 AE data interface (`src/ae/dataset.py`, `src/ae/loader.py`) and Dual AE / Hybrid AE v2 pipeline (`src/ae/`) implemented and unit-tested (`src/ae/tests/`).
 - Experiment registry (`src/experiments/`), training framework (`src/training/`), late fusion (`src/fusion/`), and Block 4 evaluation framework (`src/evaluation/`) implemented and unit-tested (`tests/`).
-- Forensics Block 3 validation runs: **44/44 registered experiments completed** (`outputs/experiments/forensic_*`).
+- Forensics Block 3 validation runs: **75/75 registered experiments completed** (`outputs/experiments/forensic_*`).
+- Forensics Block 4 test evaluation: **75/75 experiments evaluated on the complete 45,000-image test split** with frozen validation thresholds (`outputs/phase7_test_evaluation_v1/`).
+- Phase 8 independent train-performance audit: three leading checkpoints reproduced on all 42,000 training rows with zero metric discrepancies.
+- Phase 9 training-dynamics/generalisation/documentation audit: complete; see [`PHASE9_REPORT.md`](outputs/phase9_training_dynamics_audit_v1/PHASE9_REPORT.md).
+- RGB v2 final train+test evaluation: complete (`outputs/rgb_v2_final_evaluation_v1/`).
+- Phase 1 independent results audit: complete (`outputs/rgb_v2_final_evaluation_v1/audit/phase1_complete_results.md`) — all 693 stored metric values independently recomputed with zero discrepancies (max abs diff ≤ 2.2e-16); confusion matrices exactly equal; label/threshold/prediction semantics verified.
+- Phase 2 leakage/shortcut investigation: complete (`outputs/rgb_v2_final_evaluation_v1/audit/phase2/phase2_leakage_investigation.md`) — no metadata input leakage (code-level), no true source-family crossing (structural proof), confirmed perfect dimension/aspect shortcut, PiD ablations (zero/permuted/noise ≈ chance), noise fragility of PiD models, preprocessing pixel-artifact diagnostics.
 
 ---
 
 # 19. Current Pending Work
 
-1. Remove deprecated `rgb_mobilenet_v3_large_mode_D_r256_f100` entry from `src/experiments/registry.py` (DEC-016).
-2. Audit and optimize training/testing runtime and complete full-scale RGB CNN training (`src/rgb/train_run.py`).
-3. Execute full-scale AE / Hybrid AE v2 training (`src/ae/train_run.py`).
-4. Execute untouched 45,000-image test evaluations (`src/forensics/test_run.py`, `src/rgb/test_run.py`, `src/ae/test_run.py`) and Late Fusion calibration/testing (`src/fusion/cli.py`, `src/fusion/test_run.py`).
-5. Execute Block 4 compression robustness sweeps and generator-disjoint evaluations.
+1. Address the DataLoader worker row-group memory amplification measured during the 2026-12-07 RGB v2 run (~4.8 GB retained per loader worker vs the ~170 MB design estimate in `src/data/parquet_rows.py`); the matrix completed safely under the runner's documented `num_workers=0` configuration, but `num_workers=2` trips the RAM guard on this host.
+2. Execute full-scale AE / Hybrid AE v2 training (`src/ae/train_run.py`).
+3. Execute untouched test evaluations for the AE pipeline (`src/ae/test_run.py`) and Late Fusion calibration/testing (`src/fusion/cli.py`, `src/fusion/test_run.py`). Forensic (45,000 official) and RGB (44,988 deduplicated) test evaluations are complete (`outputs/phase7_test_evaluation_v1/`, `outputs/rgb_v2_final_evaluation_v1/`).
+4. Execute Block 4 compression robustness sweeps and generator-disjoint/leave-one-generator-out evaluations; no unseen-generator generalisation has yet been demonstrated.
+5. Correct the XGBoost training-history writer so it records meaningful rounds, `best_iteration`, `train_loss` and the full `evals_result()` instead of the current one-row pseudo-epoch with `best_epoch=0`.
+6. Execute the generalization roadmap (`docs/GENERALIZATION_ROADMAP.md`, DEC-018): shortcut-controlled evaluation (G1, highest priority), source-family-disjoint evaluation (G2), leave-one-generator-out (G3), cross-dataset evaluation (G4), processing-robust training (G5), representation experiments (G6), robustness evaluation (G7). Future experiments use the versioned `outputs/generalization_v1/` storage convention defined in the roadmap.
+
+**Resolved investigation item (2026-12-08):** the cross-split source-family overlap item is resolved by Phase 2 — true source families never cross splits; the residual overlap is caption collision (55 strings, no near-duplicates found by dHash), recorded in PROJECT.md §8 and the Phase 2 report. Residual caution retained pending a stronger near-duplicate check (roadmap G2/G4 notes).
 
 
 

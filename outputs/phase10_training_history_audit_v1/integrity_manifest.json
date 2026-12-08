@@ -1,0 +1,3505 @@
+{
+  "audit_directory": "outputs/phase10_training_history_audit_v1",
+  "generated_deliverables": [
+    {
+      "path": "outputs/phase10_training_history_audit_v1/run_inventory.csv",
+      "sha256": "b1b583239a4b06d17257ef2b832deb5702121245fe49d91a56066f344edef56a",
+      "size_bytes": 256871
+    },
+    {
+      "path": "outputs/phase10_training_history_audit_v1/epoch_history.csv",
+      "sha256": "1bf50ed58b62f047d46edbe79b2cd675613c21c90a543e9fb3a2240698074ae0",
+      "size_bytes": 8289194
+    },
+    {
+      "path": "outputs/phase10_training_history_audit_v1/run_configurations.csv",
+      "sha256": "e4b6aa62ad21e1ebc3d6baa4f881a0f2fdfe5a0bb82ba8e37262bfb6b139d6db",
+      "size_bytes": 327003
+    },
+    {
+      "path": "outputs/phase10_training_history_audit_v1/split_metrics.csv",
+      "sha256": "3ec8e9eabf0e1976e7f8248cc2db41865b705515f5d408392db64fc1eefd2dbe",
+      "size_bytes": 286729
+    },
+    {
+      "path": "outputs/phase10_training_history_audit_v1/per_generator_metrics.csv",
+      "sha256": "2f5a103827c82e5edac693161eebba06ed243041fe9ad605f62d8261b3e749e1",
+      "size_bytes": 1261609
+    },
+    {
+      "path": "outputs/phase10_training_history_audit_v1/training_dynamics_analysis.md",
+      "sha256": "ef9601e847e63834ab1b453294a1c8208058af083531e1e17b2da2b28c16187e",
+      "size_bytes": 84479
+    },
+    {
+      "path": "outputs/phase10_training_history_audit_v1/missing_data_report.md",
+      "sha256": "302b3a9c05667412cdbf23f338cc36b4edd73838d9b73c02d84b463bf47dcb80",
+      "size_bytes": 7503
+    }
+  ],
+  "manifest_self_hash": "omitted to avoid recursive self-reference",
+  "manifest_version": 1,
+  "scope": "Saved artifact extraction only; no training, inference, prediction regeneration, threshold changes, or metrics recomputation.",
+  "source_artifacts_read": [
+    {
+      "path": "catboost_info/catboost_training.json",
+      "sha256": "f06eef5a07b33025a045294f39b60392aa8cd2d357eea6fcd34429c9b7a514f7",
+      "size_bytes": 59621
+    },
+    {
+      "path": "outputs/benchmark_phase3/forensic_logreg_default_b111_pca83_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "355cdb8929e178a3175f5a51040bf334b21f4b079b94c260bd9837a28ea1d21c",
+      "size_bytes": 19503
+    },
+    {
+      "path": "outputs/benchmark_phase3/forensic_logreg_default_b111_pca83_r256_f100/config.json",
+      "sha256": "604444476f763f5578b459059a59476c20feb9a4bb9f901fc2be23b64a670d50",
+      "size_bytes": 1495
+    },
+    {
+      "path": "outputs/benchmark_phase3/forensic_logreg_default_b111_pca83_r256_f100/experiment_metadata.json",
+      "sha256": "b4ba7986792f8639a5ced3838fc0b9bf4c74ba06a282ac5b02e13aeb4990a00d",
+      "size_bytes": 2029
+    },
+    {
+      "path": "outputs/benchmark_phase3/forensic_logreg_default_b111_pca83_r256_f100/training_history.json",
+      "sha256": "81d87af56780a4a29184f536a23317309c8b9265948e7aa3c565894e87adcbde",
+      "size_bytes": 899
+    },
+    {
+      "path": "outputs/benchmark_phase3/forensic_logreg_default_b111_pca83_r256_f100/validation_results.json",
+      "sha256": "c417bc1b43279f874735909938680c1fb39ebb32b1aa8a147180c34139bf860f",
+      "size_bytes": 73327
+    },
+    {
+      "path": "outputs/benchmark_phase3/forensic_mlp_small_b111_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "112965920a6c0643c844ab96e75f0a01603a7dcfdc8065b9f64cd16610fe36e4",
+      "size_bytes": 152181
+    },
+    {
+      "path": "outputs/benchmark_phase3/forensic_mlp_small_b111_r256_f100/config.json",
+      "sha256": "001dc9747de9d51b35a84c32decf31a08e2ce9d6e20c7084155752cd8fd04f5d",
+      "size_bytes": 1309
+    },
+    {
+      "path": "outputs/benchmark_phase3/forensic_mlp_small_b111_r256_f100/experiment_metadata.json",
+      "sha256": "835ca818525115526f1da77f58e8442eaeece6bbf41d27eac13ea2cc24b72b60",
+      "size_bytes": 1974
+    },
+    {
+      "path": "outputs/benchmark_phase3/forensic_mlp_small_b111_r256_f100/training_history.json",
+      "sha256": "4c601da523c4fd069ce3042a94e1ec1c7ab3e3a44911ac3c8dd36db695a6f480",
+      "size_bytes": 8372
+    },
+    {
+      "path": "outputs/benchmark_phase3/forensic_mlp_small_b111_r256_f100/validation_results.json",
+      "sha256": "97f385726647df782ef17b2a63f77ddcef506258c73314fa6f43a1b3d86aa5af",
+      "size_bytes": 72977
+    },
+    {
+      "path": "outputs/benchmark_phase3/forensic_xgb_default_b111_pca83_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "341c55693762ffa251b3e8726e7ce0a0058759aefe597d40c4f501421d7d07aa",
+      "size_bytes": 1641007
+    },
+    {
+      "path": "outputs/benchmark_phase3/forensic_xgb_default_b111_pca83_r256_f100/config.json",
+      "sha256": "e153bf2ae88ebefd39bb9443fd3c80948f0c006aa1d84ef56c1366b4d0576103",
+      "size_bytes": 1563
+    },
+    {
+      "path": "outputs/benchmark_phase3/forensic_xgb_default_b111_pca83_r256_f100/experiment_metadata.json",
+      "sha256": "08a71a1f4da15974419a9e29e456bd24e36fe039213bc0d2ad4a6b3f4bebd18e",
+      "size_bytes": 2013
+    },
+    {
+      "path": "outputs/benchmark_phase3/forensic_xgb_default_b111_pca83_r256_f100/training_history.json",
+      "sha256": "b3c353539590fbb2053fe62193c8a93f4b4fc2b07fe09e02bda331b20f03647e",
+      "size_bytes": 190
+    },
+    {
+      "path": "outputs/benchmark_phase3/forensic_xgb_default_b111_pca83_r256_f100/validation_results.json",
+      "sha256": "c4d39e2aee172bf136d267e3f3d8f9414483d821f9b98ac98cfed6800fd76d36",
+      "size_bytes": 73351
+    },
+    {
+      "path": "outputs/experiments/HISTORICAL_UNRELIABLE.json",
+      "sha256": "8aee21ac924e9154d3e7d51499d370206f0d0295a40b3dd44ddb339bad93749e",
+      "size_bytes": 2914
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b111_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "fdc31e683e3077b8199c6078420414cad0cebd1906e93e35cf716705a2573423",
+      "size_bytes": 112815
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b111_r256_f100/config.json",
+      "sha256": "83fe10114d26d2065f6c1ebba8e479f85a9255d2f1e936dd5e91020e0576cb0c",
+      "size_bytes": 1411
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b111_r256_f100/experiment_metadata.json",
+      "sha256": "07f59fb610403449dfe0ad799bb2903821b18db4d51592026edb709cb4069374",
+      "size_bytes": 1988
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b111_r256_f100/training_history.json",
+      "sha256": "c34f15125f7259c8683c2f32b7b97b4d57876cb0cedab81987aba51a50e2781b",
+      "size_bytes": 189
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b111_r256_f100/validation_results.json",
+      "sha256": "5cbd00bec03fd40a91b7793e18f22d8856d01250dc5d4bab76c9c02f960b968c",
+      "size_bytes": 17371
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b111_r256_f25/checkpoints/best_checkpoint.pt",
+      "sha256": "a118dbd726433b507c460200ec45e912b213c2091c42352d8912678e339e3f72",
+      "size_bytes": 102959
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b111_r256_f25/config.json",
+      "sha256": "beac80039c208508ca62bdc744ffa559930a7700635e4b374f0610edbbdcc7d1",
+      "size_bytes": 1398
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b111_r256_f25/experiment_metadata.json",
+      "sha256": "d82162492d1d1a9a7ea5a3d50c5420311c8d75c20ac88c78181e4502a594311a",
+      "size_bytes": 1980
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b111_r256_f25/training_history.json",
+      "sha256": "7dd9dc91ba73a924359b429147524640c61eb0666b3e4c19acc57369ed09262a",
+      "size_bytes": 189
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b111_r256_f25/validation_results.json",
+      "sha256": "59c7a32173056b9728ed9e2ce57c05b57aa187aeaaf74c7a27c17836aa580364",
+      "size_bytes": 17364
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b111_r256_f50/checkpoints/best_checkpoint.pt",
+      "sha256": "1780f7abfda3179ca224a1db45e892320bae277f446bd10193b48a231b6e1161",
+      "size_bytes": 132847
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b111_r256_f50/config.json",
+      "sha256": "bbe1576624ea84804514be6c64358ab27e2f883cccdb28349a7cf685d11dd6b5",
+      "size_bytes": 1397
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b111_r256_f50/experiment_metadata.json",
+      "sha256": "436a5ed354f6fbede8b5781ed13142eb36bbc34ac9b17f39a14b090f046af6e4",
+      "size_bytes": 1982
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b111_r256_f50/training_history.json",
+      "sha256": "8e5cb1b7f3494e982cda7f6a3c89410af2b33c88f5000d525417fc1f0dce72cc",
+      "size_bytes": 190
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b111_r256_f50/validation_results.json",
+      "sha256": "4dbc5a5f14f4f751081f5692e365ce2495402569f1cfa858d41d15af6788c975",
+      "size_bytes": 17376
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b111_r256_f75/checkpoints/best_checkpoint.pt",
+      "sha256": "2f449f449ff49107dce283122d23ecaf9bba8b80b448105f74ed52d58a1e0e64",
+      "size_bytes": 99503
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b111_r256_f75/config.json",
+      "sha256": "c30ffeb30e247da04c69c0a9b90b55772f8cc4cf7fa28134182aa88adcf6979f",
+      "size_bytes": 1398
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b111_r256_f75/experiment_metadata.json",
+      "sha256": "5dc2630833007f6f635b4ca4464f0dfa9b189fbce86bb37addd0f2fe0107da44",
+      "size_bytes": 1979
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b111_r256_f75/training_history.json",
+      "sha256": "dd2f878ec14e49f9417fed47feb928480de86383b646317be7da706d9a862280",
+      "size_bytes": 188
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b111_r256_f75/validation_results.json",
+      "sha256": "6880b308a6545c50cfa5af7a6756401b3ca62f8c775dfd388baf2da2a0c6da78",
+      "size_bytes": 17297
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b16_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "09568bd6a4e309fe3a8158d7163bd69016ef58153c39814ead3b3ad857988228",
+      "size_bytes": 87535
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b16_r256_f100/config.json",
+      "sha256": "87fe845e6eebef44576a3530cd41a27c8ef04ab78a45e6285d9696f957c463ea",
+      "size_bytes": 1406
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b16_r256_f100/experiment_metadata.json",
+      "sha256": "429d0ad23ae2786f9ecf3732de89b44a0ed485d14829c7287a9c24e8968f1bd3",
+      "size_bytes": 1980
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b16_r256_f100/training_history.json",
+      "sha256": "8687eb70b58e6d2840eb903a33b8fea4366cf1b5ee577ea6a195890888e83500",
+      "size_bytes": 190
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b16_r256_f100/validation_results.json",
+      "sha256": "72507d46e930c6de0c803e03996a5f818fc071cb0941b0c90e8f66ca49181a00",
+      "size_bytes": 15281
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b32_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "3f9bea8270c55bb4539121704b047a1b60d743ee427e93acf2af0a7606134117",
+      "size_bytes": 138607
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b32_r256_f100/config.json",
+      "sha256": "bf1472f4ef161a5f93b427dafd5b3f04f434d4feb659738044acbd4b3f7c1129",
+      "size_bytes": 1406
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b32_r256_f100/experiment_metadata.json",
+      "sha256": "685e3d079b3b30c6a3538d89795d3337bea42212d55047cdbc3417aee534ad58",
+      "size_bytes": 1979
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b32_r256_f100/training_history.json",
+      "sha256": "0b72847127d8cfd752bc3dac7e2b65949ac8ab650d822dadf3c6044723683bfc",
+      "size_bytes": 190
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b32_r256_f100/validation_results.json",
+      "sha256": "9f9f54631ffef9aa0985e6b226d6d6c35de20c7440fb1f103313bdc3fbcf33d1",
+      "size_bytes": 15644
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b64_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "fd706c58c870debdefbe0d2afed5824505482846ec99217362bd14a277ab2dd3",
+      "size_bytes": 103727
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b64_r256_f100/config.json",
+      "sha256": "7f7f87302653bcfb9aac91ace30c5e4aec629605fe5c272070c2fc480fbe1dbb",
+      "size_bytes": 1406
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b64_r256_f100/experiment_metadata.json",
+      "sha256": "fe1b38aa957c85ff148a34461df1755c9921548bccfdb02789853b3d086c9d3e",
+      "size_bytes": 1981
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b64_r256_f100/training_history.json",
+      "sha256": "bc04eba278f99cea987ee916594eb615e7846e508260b23dec0eb7dec4809829",
+      "size_bytes": 190
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b64_r256_f100/validation_results.json",
+      "sha256": "b3c67a0a68e2faf261fb7b6ea91bd7c5647ac95671b895160bd684f7a8e3b6b3",
+      "size_bytes": 16350
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b8_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "f8678a0432c2338c22caad3d833e0a03c669dc1cecda9b79c301d0ef6d5a8b97",
+      "size_bytes": 76207
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b8_r256_f100/config.json",
+      "sha256": "72be033422f0bf397b471892a85d27a054843ac96e4e1faf35f3bb9bf5bbc230",
+      "size_bytes": 1401
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b8_r256_f100/experiment_metadata.json",
+      "sha256": "b1f44b6e40a1c036e46338f83c51577a40b3a4af3f76d533a99448dbb875d0cb",
+      "size_bytes": 1971
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b8_r256_f100/training_history.json",
+      "sha256": "09f784af7273d83bddb49039491186c5888d3010e6e9d7ac7389b30f922a8df4",
+      "size_bytes": 188
+    },
+    {
+      "path": "outputs/experiments/forensic_catboost_default_b8_r256_f100/validation_results.json",
+      "sha256": "2bc5e31cb3de665457325f1fd3dcd8844aa9c69502f24095efa70ba4219ee019",
+      "size_bytes": 15054
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_large_b111_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "3a712c9773285d346cbe934ee2dc1e52858f7f17b5440aec382c9c0506183717",
+      "size_bytes": 26543
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_large_b111_r256_f100/config.json",
+      "sha256": "331aae331241cc60970d0581ee30a0bd71662bde4f5fe960cd18e86b82ae3276",
+      "size_bytes": 1353
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_large_b111_r256_f100/experiment_metadata.json",
+      "sha256": "343b8a66a565a939e16269a3d1b546a134a3751ee72e5fb067f3434d712e1137",
+      "size_bytes": 1944
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_large_b111_r256_f100/training_history.json",
+      "sha256": "03aa08ee1907bf6cb730e6b21b4f9316655c2048b2524e5a9003b9736f19aab7",
+      "size_bytes": 187
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_large_b111_r256_f100/validation_results.json",
+      "sha256": "914d2d61daf02df132d1af7043f03c77080bb981a8ee933d5102df73efe3ee1c",
+      "size_bytes": 17343
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f10/checkpoints/best_checkpoint.pt",
+      "sha256": "a25370fe97a67a7865d85daed5ae027f960097091a3a61d051019f1fa6687215",
+      "size_bytes": 129135
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f10/config.json",
+      "sha256": "f19ecc846dcbf10c738d16734ebe65d03252b3cf0d2f9cdef6996fcd41b9d999",
+      "size_bytes": 1395
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f10/experiment_metadata.json",
+      "sha256": "e6fb23a5b425ca217176c74bf491fba8fb17d6ca69ad5d1c144a7c98d22c799e",
+      "size_bytes": 1936
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f10/training_history.json",
+      "sha256": "042af129331141a7b114d83848d2213674db0cb60880be71e4f5ea6e1cf531ad",
+      "size_bytes": 189
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f10/validation_results.json",
+      "sha256": "e711c5460b276fddc3f226f7f1da55624b87e5b3e4072d07420359810aecc298",
+      "size_bytes": 17346
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "32aadf032f8edb52473d2ec8770d04d776f6ec4f991085679acb596167553e3c",
+      "size_bytes": 23151
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f100/config.json",
+      "sha256": "2f588caeb278111823d9c2f14b5369a2ac4e4fa362f024a8e5a6270ac7ea6e07",
+      "size_bytes": 1409
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f100/experiment_metadata.json",
+      "sha256": "dc95fa7449f73cbf674cbbd8995bac0f164d836627e289c8b9f1de4aba90f72c",
+      "size_bytes": 1949
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f100/training_history.json",
+      "sha256": "915918535e6b0fddd393962b256e0882e481a6664a75fdb21a6b3b4eb7abd5da",
+      "size_bytes": 189
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f100/validation_results.json",
+      "sha256": "51c5dc2b5b2c0a0ad5a0aeb6312c78da0ebddcdd9e05052933d346ca79a9cb65",
+      "size_bytes": 17351
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f25/checkpoints/best_checkpoint.pt",
+      "sha256": "e606801bba701c629531aea7948d499d75e1b86b23659d2e02a38c6bb95ae4aa",
+      "size_bytes": 23343
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f25/config.json",
+      "sha256": "98498a03ab9eeffc542e61397fc16320a0422916fa2a4a6c6885b80cf87160c5",
+      "size_bytes": 1396
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f25/experiment_metadata.json",
+      "sha256": "3ccafbab543e018cf603bf7c73b058cca6b7c1712242aa6166245c3938f610e7",
+      "size_bytes": 1937
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f25/training_history.json",
+      "sha256": "8086182cf45860e894d01f6068797a5bbf347333a1cf265bbeb42d8d1c3a9682",
+      "size_bytes": 188
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f25/validation_results.json",
+      "sha256": "4e9fe85c836fce993030aa695bac29faf6fc5e5abdd4f6528a08fd444eab003e",
+      "size_bytes": 17309
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f50/checkpoints/best_checkpoint.pt",
+      "sha256": "860dbc61c0975f3d5d15401d24dec0846f1b7418ca5613604177887a0ae1ccec",
+      "size_bytes": 23151
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f50/config.json",
+      "sha256": "e74351928a98d1477e1dc9f6b71df9833a9454921c03c9205f1e263b8e4c0fd3",
+      "size_bytes": 1395
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f50/experiment_metadata.json",
+      "sha256": "351c82f99141dfec2c8c62cd7486ab4e6ae726aab2b48bf89b63b9fc87ce067d",
+      "size_bytes": 1941
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f50/training_history.json",
+      "sha256": "5353c5907851cf09c65c93c75d74001356e87355f594e1ff0ff666f2cf2ce146",
+      "size_bytes": 189
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f50/validation_results.json",
+      "sha256": "253315c81e4cb9e32547204a891322f4c020f28eb439f11a1144a2c1e3dec7f2",
+      "size_bytes": 17287
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f75/checkpoints/best_checkpoint.pt",
+      "sha256": "65487a174f1e8e7b187c23b914a5e3b28483fc10b8220b57e05f4cfe884fa397",
+      "size_bytes": 23151
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f75/config.json",
+      "sha256": "7ea15872288a392ff84509a60a417ad100d2a53d72825c664f0c4ca0bfacd5f4",
+      "size_bytes": 1396
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f75/experiment_metadata.json",
+      "sha256": "b55b2d7adb8270e3ff10cb2cb5543d526eec68fd7cd92f8f33858ca07d2a0761",
+      "size_bytes": 1939
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f75/training_history.json",
+      "sha256": "b86bad4485744df6a806eea90aaeb2defb50eb20ba156a5aa1d96277a23cbf0b",
+      "size_bytes": 189
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b111_r256_f75/validation_results.json",
+      "sha256": "2e557b765d1b0de337ee6988a3e153b68b983540a876a618813886638940c762",
+      "size_bytes": 17287
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b16_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "177b760c885833b90067c78ba23a260f9c2dd35dfdb476e88a28910143b50590",
+      "size_bytes": 15919
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b16_r256_f100/config.json",
+      "sha256": "410244108f65bf17d0b20115295f318b18dc4c141e7baf70c059f4ee693420ab",
+      "size_bytes": 1404
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b16_r256_f100/experiment_metadata.json",
+      "sha256": "8b5c55915efd7b8d05a55c2829a3abd5d5d4c0fb54f105deaa82235558c794e2",
+      "size_bytes": 1937
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b16_r256_f100/training_history.json",
+      "sha256": "3514b55dbd3884d78384bc34247bfa83a4d29aa9e869e3a5ef549aeda03e2a92",
+      "size_bytes": 187
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b16_r256_f100/validation_results.json",
+      "sha256": "23f33a89f126a8dfec2e5011110fe99a8ec873c8bd34a65817ec50d1a7b5ad2d",
+      "size_bytes": 15160
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b32_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "6a0051dd36bc14df0919034d267eac8c37b3475e7ca7a2c2caec964bfb2a6eb5",
+      "size_bytes": 17135
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b32_r256_f100/config.json",
+      "sha256": "318a5997d5b9c94b5c397f8c7895272c590d97d22750c7d65330d33463008c00",
+      "size_bytes": 1404
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b32_r256_f100/experiment_metadata.json",
+      "sha256": "2fdf62557be6c32b49f65c7a3f9aa163e92e995302f86c67fd8f0ab2b21f84dd",
+      "size_bytes": 1939
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b32_r256_f100/training_history.json",
+      "sha256": "c561c37436cc893ac47bae4a46f792a78dcde40b669dcb79532d51987aaec4ed",
+      "size_bytes": 187
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b32_r256_f100/validation_results.json",
+      "sha256": "044118da54ecf147e9a20ff51049ebfc94cb7afea7a37527794f800fbe8cd592",
+      "size_bytes": 15624
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b64_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "5cfb330f4de80cb6ca46366c7c094f0e791893c732ff9596dc05466b55faf76b",
+      "size_bytes": 19695
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b64_r256_f100/config.json",
+      "sha256": "49981da4fac3e008dd9eb5f60eef970694de844d1a6e846270bb5e16dff126aa",
+      "size_bytes": 1404
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b64_r256_f100/experiment_metadata.json",
+      "sha256": "08f83c19c235c4acb81c4a7eb1ee5b49aa047bb0c014a0c27efcfa2eb23175d8",
+      "size_bytes": 1941
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b64_r256_f100/training_history.json",
+      "sha256": "dcee4879a2d6eb7032b45c8ffa6503d97761d92c6d587b2ea145bcefbd046b6a",
+      "size_bytes": 188
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b64_r256_f100/validation_results.json",
+      "sha256": "16608c147ca32a17f44a61d2a1a3947f4cd6f38dff8dc1e313e56dbc75fa1b49",
+      "size_bytes": 16357
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b8_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "9a4a6dbf2b021d9770a122227c6e334f7478b217d0131c5f371d093353825ff7",
+      "size_bytes": 15215
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b8_r256_f100/config.json",
+      "sha256": "b3c0b6baae6e48007cced9c7e0300d49a180b71aa9f295de105f3523f80f2452",
+      "size_bytes": 1399
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b8_r256_f100/experiment_metadata.json",
+      "sha256": "638e65849deaf5041803a06d7bdf169f9bbe2409a50200bfa112160063b0c034",
+      "size_bytes": 1916
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b8_r256_f100/training_history.json",
+      "sha256": "a3196dbddc394d135985cee50fef4fa2c827ae1ca2c075f4ee41ca1a0efc8c95",
+      "size_bytes": 188
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_b8_r256_f100/validation_results.json",
+      "sha256": "c4646a41bba31f4f1696d8d3a24affb31b72c890e914ddad0fee1d08976ff14a",
+      "size_bytes": 14885
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_ABCD_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "981cad0eb5268c7fb1387431ff5b8870929f3f94993439a0f4d2f2ecac362dbc",
+      "size_bytes": 21231
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_ABCD_f100/config.json",
+      "sha256": "999fd680824c53c3973a9616f4b8391ba9e489c8febaa116b52fa588db4227a7",
+      "size_bytes": 1430
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_ABCD_f100/experiment_metadata.json",
+      "sha256": "2d65499754425a7fc69630a2b4cc84011881e73c768aab9a2f9fccf5cfb38f3c",
+      "size_bytes": 1968
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_ABCD_f100/training_history.json",
+      "sha256": "a35c312478d6bc73e702a517f92b270674528c987e1ba98d63b338b53a8db229",
+      "size_bytes": 189
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_ABCD_f100/validation_results.json",
+      "sha256": "5c8518afe117778d6e695a2b3d7bc30accae5b42c3662a6389277814cb79c4f3",
+      "size_bytes": 16778
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_ABE_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "e9b7e375c0476f1af4473549b2a1fda91196fc9a22365fac432b1ceca170eab1",
+      "size_bytes": 25327
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_ABE_f100/config.json",
+      "sha256": "66e1240464d4a418a9659d2509f5739ba44b6b4a29f56bb628e9a6d48d3b07b3",
+      "size_bytes": 1396
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_ABE_f100/experiment_metadata.json",
+      "sha256": "197c8198d24c9a5df7510d3371bfdd29a3be44015147f7b25242798bd724e3eb",
+      "size_bytes": 1948
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_ABE_f100/training_history.json",
+      "sha256": "18b18925324f0fbc1b3d6ab604a8a7f07a7c7186d006fefc465f87ca167b968a",
+      "size_bytes": 188
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_ABE_f100/validation_results.json",
+      "sha256": "5fcd6f1a8aa66b22a50ea6c67b6945c2aaf6eac2aec09c32b1e85542ed04c456",
+      "size_bytes": 16843
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_AB_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "948fd021a214c59ce0579f831aecae49b4f7ca066961417fcc56bfd33a8a32b8",
+      "size_bytes": 19631
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_AB_f100/config.json",
+      "sha256": "12ed9b1eaf742dbbd426756118c610a05f8e20553ac2e59c89fb845b2597d4af",
+      "size_bytes": 1378
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_AB_f100/experiment_metadata.json",
+      "sha256": "ebc3695d8ca71020ea035902bc5b888eb8011114e253977a9ee6dab8e0822150",
+      "size_bytes": 1943
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_AB_f100/training_history.json",
+      "sha256": "ac83fe2aafa12070fae9a53533419be84a300262f5a532e2591b27b9b053d5d5",
+      "size_bytes": 189
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_AB_f100/validation_results.json",
+      "sha256": "ef39b6d01de87447b3586d3852179bb79c3e5c769e9a19e96b920e77d5473228",
+      "size_bytes": 16334
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_A_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "3257edfc959878c93bca2e1aaa75c2efe441c3d687e3c97a22f0b5da03b3d1d4",
+      "size_bytes": 17519
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_A_f100/config.json",
+      "sha256": "e2cafcd9d2221d3e246987774ee3e669b9f395d3fc2ef1856b6214eca6078d57",
+      "size_bytes": 1374
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_A_f100/experiment_metadata.json",
+      "sha256": "d205595a4f6c901ba3f739772f8914a2d73c4c70576efbe0ce2c9ac84f540674",
+      "size_bytes": 1936
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_A_f100/training_history.json",
+      "sha256": "aab951430cbba4a5ef5dc4a0fdd6a4b471b08f2f50bbcbf0ef775a6d09650f75",
+      "size_bytes": 189
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_A_f100/validation_results.json",
+      "sha256": "2899fca5ae6cbac5a07bddda978a461c65c46e245786e1dee5e4c23b045140ac",
+      "size_bytes": 15697
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_B_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "9fbf4da26baa0936898ffb51a975cda6eebab40c00452f7d7e876e78cde4f666",
+      "size_bytes": 20335
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_B_f100/config.json",
+      "sha256": "f7496eb330034bb1f61a74d60918539e86272d6230b0ab005a4bf2f5d16d68ca",
+      "size_bytes": 1371
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_B_f100/experiment_metadata.json",
+      "sha256": "6738820b18f67be78dbcb1ee364439205540460252335a1f8f6e5ca63313c6cf",
+      "size_bytes": 1917
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_B_f100/training_history.json",
+      "sha256": "3fe3fe5f365506d168a846528c4488e58ce56b09438458aebbc52ba5cb98d168",
+      "size_bytes": 189
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_B_f100/validation_results.json",
+      "sha256": "e398675a15f4276414ad2da0e2f9869ae47cf064e84251cfa1d1886d163a9289",
+      "size_bytes": 15251
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_C_LBP_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "4ce8cc362733f272dae6dac28bd45278c22d6af151247cd1e5bece3360edff4e",
+      "size_bytes": 79535
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_C_LBP_f100/config.json",
+      "sha256": "62a4f31a487c660e44050ae383a2b56a19e3331e4f517b613f12c1dcf82e3b8c",
+      "size_bytes": 1390
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_C_LBP_f100/experiment_metadata.json",
+      "sha256": "3bebe9abd5792a138b7b1bea837d0f990269abe975002c14479d429d9a899853",
+      "size_bytes": 1959
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_C_LBP_f100/training_history.json",
+      "sha256": "03ca91dd50b93730abd368040672f5ef0e9dcac18216fcf857b1ccc94b4e1571",
+      "size_bytes": 189
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_C_LBP_f100/validation_results.json",
+      "sha256": "bb93e57562317820805d08a48c911fdc39c9552db4ef10445eb3b6db5ebad6e6",
+      "size_bytes": 15238
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_D_MFR_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "86b427a9367b460c2066d003c219614284a514894238bfd6d1dd3c04bdb9260b",
+      "size_bytes": 18543
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_D_MFR_f100/config.json",
+      "sha256": "a1f84e02bb2b47d1f4479b4e52520be40abeb3d1ac9aacafd793d97e805e52db",
+      "size_bytes": 1392
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_D_MFR_f100/experiment_metadata.json",
+      "sha256": "d9770ec1a575944a25650455d5ec388d881114098ade1057cbd1dee139c902a1",
+      "size_bytes": 1960
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_D_MFR_f100/training_history.json",
+      "sha256": "24840a0b5c73b01b91aef130bccb69d38ec44dd593027a9258b0d8ca7a47a9e7",
+      "size_bytes": 189
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_D_MFR_f100/validation_results.json",
+      "sha256": "2e36e5d8e10e8fe36d0c183fb31f4ae9d70790ce0342e17de6db363f9d6adac1",
+      "size_bytes": 14921
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_E_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "e9697003744c2518be1db2b6665f2a773d8fc5c7f81df5fd01021c0bf46084de",
+      "size_bytes": 16751
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_E_f100/config.json",
+      "sha256": "4e24b51ee1661513dbe3abfa8554725342f7a2c8624f69d79c89dc0ea92a7e4f",
+      "size_bytes": 1370
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_E_f100/experiment_metadata.json",
+      "sha256": "4f65e0cb575abbc9025358a583efe096b2e2438f26ce8b19bbcc16ece923136f",
+      "size_bytes": 1933
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_E_f100/training_history.json",
+      "sha256": "a4f91fb4b146ee1d9a7383ef054bff64fc1654d8fa7aa7f6e8ea1d1fbc3d21c2",
+      "size_bytes": 189
+    },
+    {
+      "path": "outputs/experiments/forensic_lgb_small_branch_E_f100/validation_results.json",
+      "sha256": "577bda2aad3442e1b2f43325f3a54d1fcfc12d70596a9751c88fedc8dea4e094",
+      "size_bytes": 15432
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b111_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "868ad7e1d4ca0e9ea24ae3a1f675e89197871187d54afbe61db8c677d3e9e5c6",
+      "size_bytes": 12975
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b111_r256_f100/config.json",
+      "sha256": "c015c6328ebfa1ea8f2c32a822739ae364febc57d7b4bc912205a9c17648a527",
+      "size_bytes": 1370
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b111_r256_f100/experiment_metadata.json",
+      "sha256": "ccac827dcd3db569f5d2287dfc4ee517b9628eb940fcdbe5b062b31015fc9838",
+      "size_bytes": 1983
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b111_r256_f100/training_history.json",
+      "sha256": "b367f87cda0665a21103b3deeba312d41d4e6b8793ecbe7c7e2850b4c04fe419",
+      "size_bytes": 898
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b111_r256_f100/validation_results.json",
+      "sha256": "f4bc23dd50af23f41a61819f5dbb08faa868a2128f5333acc9ed6426423ffc86",
+      "size_bytes": 17370
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b111_r256_f25/checkpoints/best_checkpoint.pt",
+      "sha256": "51660f282fedbbda6442ff474f9df169f4d9f4038301168a901d8217b8326ccb",
+      "size_bytes": 12911
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b111_r256_f25/config.json",
+      "sha256": "dd956791eae51eb07c7b66ca3308d9ecdc597585a5b83945736c591a22f638fc",
+      "size_bytes": 1357
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b111_r256_f25/experiment_metadata.json",
+      "sha256": "6cda6b4d0f121f231c9e7d2f6d4f199363006e8351b5a416106fa9d04a97ac3e",
+      "size_bytes": 1973
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b111_r256_f25/training_history.json",
+      "sha256": "6afd83ab8c10f9d87bb98409d79d4545b59ac46e6358b4f4a049ff1e2ddd9aa1",
+      "size_bytes": 897
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b111_r256_f25/validation_results.json",
+      "sha256": "2a17ac345bd14519c93b7a878bb86ea604976d0169721077597c379273cd5c3b",
+      "size_bytes": 17380
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b111_r256_f50/checkpoints/best_checkpoint.pt",
+      "sha256": "f971770563f4386315b7355be247d47a2ed5961eb9c5679e631223e854c6f37b",
+      "size_bytes": 12911
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b111_r256_f50/config.json",
+      "sha256": "1d12c9c02604becf1b935e29de463e5e7edfa8e5dbf79a99d5b803f1f42ff08a",
+      "size_bytes": 1356
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b111_r256_f50/experiment_metadata.json",
+      "sha256": "b28ce547aebe84c86506317df23bead6a973c7b0a00d2740505ebc8c91f123cc",
+      "size_bytes": 1974
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b111_r256_f50/training_history.json",
+      "sha256": "082838ce1a3b87ca03223a3d535e2db26702c17b7bc76b15d061eb9afd3655c1",
+      "size_bytes": 894
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b111_r256_f50/validation_results.json",
+      "sha256": "9d58585150f79fa3a787d98936d93a1094e0f6ea024109ef876688e5dfbe7321",
+      "size_bytes": 17370
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b111_r256_f75/checkpoints/best_checkpoint.pt",
+      "sha256": "9a5da6b99799e807be47c470bc4087b2bfdbdd5eeb5c58fee20cc996fa1c3e03",
+      "size_bytes": 12911
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b111_r256_f75/config.json",
+      "sha256": "7381f6ada15eb11824b0eda71bcc5bd506b3405647b363e01cdd966cf94615ea",
+      "size_bytes": 1357
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b111_r256_f75/experiment_metadata.json",
+      "sha256": "adca320b81689cc53518f212f07bbd33ed485bae023c5d197ac8376bf14a7c13",
+      "size_bytes": 1973
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b111_r256_f75/training_history.json",
+      "sha256": "d0028f9ffcb3d0d2c89ccacad2efe5d8b40c75439ea267303d571d52b042616d",
+      "size_bytes": 897
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b111_r256_f75/validation_results.json",
+      "sha256": "e0569e6a0978a66f226b184243a7082763a567244de503ade356d62bfc10b7b1",
+      "size_bytes": 17351
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b16_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "6642afa2d377b1b2a53bd2eb90fa949947fcbb90afc7157357931dd1b27a3d1b",
+      "size_bytes": 6255
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b16_r256_f100/config.json",
+      "sha256": "fa46063dc1abf8a43e9c80f5092aa51c49be1f16bde49736eebd9fabaf1ce52b",
+      "size_bytes": 1365
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b16_r256_f100/experiment_metadata.json",
+      "sha256": "def3c23e1d624affd6a60a8233b500827d48592abcb9d2d44934a6ce7fcd2492",
+      "size_bytes": 1972
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b16_r256_f100/training_history.json",
+      "sha256": "f5f426a6dc826ebeef91ff5815515092bd167a31c28574bdecbcbfc8764524b0",
+      "size_bytes": 891
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b16_r256_f100/validation_results.json",
+      "sha256": "aac8f1780f19bdcff1e99aa80c06e615dfa5fbe1615465de32798acba08fd199",
+      "size_bytes": 15264
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b32_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "9f01f95e4b2e5975cc2a7b9464a599dc3789112084babe7107b94437967afe4a",
+      "size_bytes": 7343
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b32_r256_f100/config.json",
+      "sha256": "754557ee52faeeabb40b38569c2b72f16040190017da1697d991b16b07988904",
+      "size_bytes": 1365
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b32_r256_f100/experiment_metadata.json",
+      "sha256": "ab9c47359e8fc6d7ade625d069bfa739398352e07ef697eaca08cbaefb32d4de",
+      "size_bytes": 1971
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b32_r256_f100/training_history.json",
+      "sha256": "6c0a9199f923933e43c50f1b66478e719cc761326529563c0419875e3ae5eefb",
+      "size_bytes": 896
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b32_r256_f100/validation_results.json",
+      "sha256": "cc96ad97467328668bd1cd7b52910db22d19101a3903e648e0e2b97057a332d6",
+      "size_bytes": 15583
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b64_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "a99ceb177b00861c5e8620cab2e366b689f14b1a9f64282e3b4426a2bb510cf0",
+      "size_bytes": 9647
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b64_r256_f100/config.json",
+      "sha256": "34b3ebe33a143c0d722cf777f30eaa59ad845113acc89e1df1824a471cb0fb04",
+      "size_bytes": 1365
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b64_r256_f100/experiment_metadata.json",
+      "sha256": "b89201f4cb1ef061580457b74e4e272a4981614790e8fb64dc8e45ba14bd7151",
+      "size_bytes": 1938
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b64_r256_f100/training_history.json",
+      "sha256": "e2a2c2e6bdaf546719d7859ec49c97f396d329220066b776c1ae30e2a352bc7a",
+      "size_bytes": 895
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b64_r256_f100/validation_results.json",
+      "sha256": "13aee5cfb35b612b023fd28750a8455b28d481d09ef03487a9f337b701ed8dfb",
+      "size_bytes": 16231
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b8_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "fa71ee9cb0c541f8f6877710e9985e0b6ce6eee607e7e5cd5bb20e229658843b",
+      "size_bytes": 5679
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b8_r256_f100/config.json",
+      "sha256": "defc5c5779feb5bda2e169d2b141b767973d0db563e65c50747a6c09a65a4524",
+      "size_bytes": 1360
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b8_r256_f100/experiment_metadata.json",
+      "sha256": "739fc98ad74378d3eb2f3b86fe6ba15265be347d095f3a643336842194a64f12",
+      "size_bytes": 1966
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b8_r256_f100/training_history.json",
+      "sha256": "0ac9ded999d1331f71e2fe9e535b3f6ff5b0120456b49baf9d9a679a53b69058",
+      "size_bytes": 892
+    },
+    {
+      "path": "outputs/experiments/forensic_logreg_default_b8_r256_f100/validation_results.json",
+      "sha256": "a487cf30cd25c2b27fdb1c341304a9a4d78845ffde29b5354a9c390b96e3b7cd",
+      "size_bytes": 15089
+    },
+    {
+      "path": "outputs/experiments/forensic_mlp_large_b111_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "40b16bee460edd755575b3950306e379180fe3163ee30ae05a3768ac05640248",
+      "size_bytes": 893453
+    },
+    {
+      "path": "outputs/experiments/forensic_mlp_large_b111_r256_f100/config.json",
+      "sha256": "79543e43f75de94792dda957d81763b0174a4763fa01d4379c297269f636739d",
+      "size_bytes": 1311
+    },
+    {
+      "path": "outputs/experiments/forensic_mlp_large_b111_r256_f100/experiment_metadata.json",
+      "sha256": "3964d022df2a80f7e4e344d76d3d16a2d11aa7bb09d7e11c1ce79b1f688e042b",
+      "size_bytes": 1951
+    },
+    {
+      "path": "outputs/experiments/forensic_mlp_large_b111_r256_f100/training_history.json",
+      "sha256": "7739ac42cb1cd79a0df03af62862ae9c40fcff9440ca848f701cf2e8e6434d18",
+      "size_bytes": 2473
+    },
+    {
+      "path": "outputs/experiments/forensic_mlp_large_b111_r256_f100/validation_results.json",
+      "sha256": "515c8797b1e39880f58df9cb81edad26642c09b9bf7c523156f222ce23f1ddac",
+      "size_bytes": 17352
+    },
+    {
+      "path": "outputs/experiments/forensic_mlp_small_b111_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "9a157286ea503459db15067327bbc6e762fc98e69792f81a261f79057560cd11",
+      "size_bytes": 150581
+    },
+    {
+      "path": "outputs/experiments/forensic_mlp_small_b111_r256_f100/config.json",
+      "sha256": "bb89d54b0519d0f9da272c356f949fd0fde2a0f4c1c9172a8b28b114ac330961",
+      "size_bytes": 1299
+    },
+    {
+      "path": "outputs/experiments/forensic_mlp_small_b111_r256_f100/experiment_metadata.json",
+      "sha256": "3f1ef24ce740e5eec6b20e750c6b2ce2c88533f7edd380b3ceeac054b35b84cc",
+      "size_bytes": 1949
+    },
+    {
+      "path": "outputs/experiments/forensic_mlp_small_b111_r256_f100/training_history.json",
+      "sha256": "a12476e51f54e0c09a4d86f2faafb92b7601b8d74a2ac5f27df821f8c9ed4d17",
+      "size_bytes": 5390
+    },
+    {
+      "path": "outputs/experiments/forensic_mlp_small_b111_r256_f100/validation_results.json",
+      "sha256": "bb7352e32f5a791c9225811ce5d7e6fdb6acff166d1daed601a64be71b3a978c",
+      "size_bytes": 17328
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b111_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "19c4ddc13d15f5018ae78d6e55dc840d03e3522dd61fba6eae61e9ad5006efe4",
+      "size_bytes": 307183
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b111_r256_f100/config.json",
+      "sha256": "b08a07339be507acd4b280cff985d3a21616081161bf714aa043a316ee9111a3",
+      "size_bytes": 1438
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b111_r256_f100/experiment_metadata.json",
+      "sha256": "95ca18ac4ecf31b861555f828400c6ef173a06cbb5863a172aab6c70b0ada74c",
+      "size_bytes": 1956
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b111_r256_f100/training_history.json",
+      "sha256": "d368f16a29413de853752a8be6dd12b2fe0b4b8b535224261bf94f30c4ef9200",
+      "size_bytes": 188
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b111_r256_f100/validation_results.json",
+      "sha256": "a5aad3ed706988e67ca1ee56908e88b89be15ec9e8650d8f635e8d426a0ea213",
+      "size_bytes": 17306
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b111_r256_f25/checkpoints/best_checkpoint.pt",
+      "sha256": "7ed9b31289ba86c2ed0411a128170e782a93a053557b328c8c347c27a07f262c",
+      "size_bytes": 559087
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b111_r256_f25/config.json",
+      "sha256": "91256992cf0f982c65708b6a600099a281d690a07aed09f21ebf09c2e83319f3",
+      "size_bytes": 1425
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b111_r256_f25/experiment_metadata.json",
+      "sha256": "3a267effc36feca2d6bdb5bee4208880531530f02344e83ded6824ef6825b12b",
+      "size_bytes": 1951
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b111_r256_f25/training_history.json",
+      "sha256": "d965f8500055aa5c06810e4fa0cc947429932c0ea4c4b15382ac25492b456fba",
+      "size_bytes": 190
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b111_r256_f25/validation_results.json",
+      "sha256": "0c5aa3d269f4696d0dfc9d8b5020b19113527f6dd4cd235bc55a4b45cd1f4281",
+      "size_bytes": 17348
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b111_r256_f50/checkpoints/best_checkpoint.pt",
+      "sha256": "cf9e5c93008519a12708267288de03bfdf22dddbe3a78dadc7f6dd12b6df0587",
+      "size_bytes": 288623
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b111_r256_f50/config.json",
+      "sha256": "d08efcf59da55529073dce4e85ddbfa74baf64555888819b96aca3954e93a135",
+      "size_bytes": 1424
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b111_r256_f50/experiment_metadata.json",
+      "sha256": "e941cf1755c1e3e56e02683bf6ab2e80be2139fb18acd8ce95605b68ce61e287",
+      "size_bytes": 1949
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b111_r256_f50/training_history.json",
+      "sha256": "14cfae22131cb5477f3aca4e238f58c7760ee3b304dfe7ef0a87e1160e35017c",
+      "size_bytes": 188
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b111_r256_f50/validation_results.json",
+      "sha256": "2a2da36f0a2cf9b6ba59786556823823f8c5bbfd54ff73626e51920d9caae162",
+      "size_bytes": 17246
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b111_r256_f75/checkpoints/best_checkpoint.pt",
+      "sha256": "4b8705223715a4373d6ac6488d6ed085ad069cdf89eefb8686e3456f20702f73",
+      "size_bytes": 298479
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b111_r256_f75/config.json",
+      "sha256": "09a6ce500c7b5eaf4bc08e7cadc8b79d7d8fe54fad5469c103a84ce911b0e3f7",
+      "size_bytes": 1425
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b111_r256_f75/experiment_metadata.json",
+      "sha256": "7cdc330c5eae761e9f7601aa65e9d2daa0d5fae092ec530c984d87feaadf0fdc",
+      "size_bytes": 1951
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b111_r256_f75/training_history.json",
+      "sha256": "4d7992d210b246d50c65152cd364dc1740a1ba40b9550482f2ddf5247fc6cf07",
+      "size_bytes": 189
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b111_r256_f75/validation_results.json",
+      "sha256": "6d7cfb53c811516b61f8dc8c5df40697b2e5363765dcbb13fc6f8b66182383e0",
+      "size_bytes": 17286
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b16_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "1d06892b864abfb66d24e41ac8c48df6f0f436e97ef04a5dec4725b58f3955fb",
+      "size_bytes": 297647
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b16_r256_f100/config.json",
+      "sha256": "6b6f34e7f90439af75f2195092765d8e12c746fb8dcedd666524fd8c8ead7b01",
+      "size_bytes": 1433
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b16_r256_f100/experiment_metadata.json",
+      "sha256": "28de02741369821758792892f3045841e83e4b2b7546d84c43b1463ce1a6547c",
+      "size_bytes": 1951
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b16_r256_f100/training_history.json",
+      "sha256": "d21c626be9e73b0cbd3ddad46e27bd2c94f58020e2aa8882a3b8c70e7336fc35",
+      "size_bytes": 189
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b16_r256_f100/validation_results.json",
+      "sha256": "85323636ab0c8da95bf0a2b7f19044333c12d8f7ac6831142e5c232342d43b53",
+      "size_bytes": 15198
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b32_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "1e4bbdce490634b8190a811f82ba903eb249a90fcd54bd405d2f1f8c900d8497",
+      "size_bytes": 313903
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b32_r256_f100/config.json",
+      "sha256": "9928d473e165b2bfdbbe8cc4550317876d4daee3db6ee14a2165a0e41cc07be7",
+      "size_bytes": 1433
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b32_r256_f100/experiment_metadata.json",
+      "sha256": "54228479e19ade85c194ac11646019e9ca00ae2009d1d232f1d1d8e766d37f29",
+      "size_bytes": 1950
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b32_r256_f100/training_history.json",
+      "sha256": "c3b4c9979ddaab361ec9e8917567cd7cad63e3e37b31ca2677cf2fb07f4a8fae",
+      "size_bytes": 189
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b32_r256_f100/validation_results.json",
+      "sha256": "1630574b5f3a2f116100e06c19eb1de8a38615dcc60709efe7ea34200201f8c3",
+      "size_bytes": 15566
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b64_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "489e3272e86ef674ff81de8f8127793c0e58d924cb09e2f8311326e92857a752",
+      "size_bytes": 337583
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b64_r256_f100/config.json",
+      "sha256": "3d97beb877ae5d60e02662d51ed805350d2ce43bb54ea60a182af8848288373c",
+      "size_bytes": 1433
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b64_r256_f100/experiment_metadata.json",
+      "sha256": "0de9b28db587962831deac3ecd857df777e64a754dbde876737a46a406cacd52",
+      "size_bytes": 1949
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b64_r256_f100/training_history.json",
+      "sha256": "f8ddcd60020604b872704dcd449638cc8af98a822ed76438894ca37a5badc4b5",
+      "size_bytes": 188
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b64_r256_f100/validation_results.json",
+      "sha256": "6bb6f355b8fcf0d8f39e2f7bea2d65ccb7d606e3385dcb7458a2d10732a901fc",
+      "size_bytes": 16352
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b8_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "f145ae1328c01320be242c2e272afe3a4a4429ea00235d60447cf5e68cfe203e",
+      "size_bytes": 271855
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b8_r256_f100/config.json",
+      "sha256": "b44db75d6f709d1fbdef1c9037a9938be8e7226bf3bec0bf2e032fc352437247",
+      "size_bytes": 1428
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b8_r256_f100/experiment_metadata.json",
+      "sha256": "e2eab0d3b17436b567276d53fc93ada16049a90a3aeb8221da7420fb967dfac2",
+      "size_bytes": 1944
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b8_r256_f100/training_history.json",
+      "sha256": "f4a8eae499672166e2dc396848de68c43b17e9725935b1617965518e9ad3e42d",
+      "size_bytes": 188
+    },
+    {
+      "path": "outputs/experiments/forensic_xgb_default_b8_r256_f100/validation_results.json",
+      "sha256": "026f31625c8f4f09a3899f4acecf7bf60cec731ed7c61e0702c307697ac20175",
+      "size_bytes": 14927
+    },
+    {
+      "path": "outputs/experiments/rgb_mobilenet_v3_small_mode_A_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "d10cff5ca0a7c52722b804c5a9cfc36b3e2ef7adb54ce89dfeb3d3d0634e5a4c",
+      "size_bytes": 18506785
+    },
+    {
+      "path": "outputs/experiments/rgb_mobilenet_v3_small_mode_A_r256_f100/config.json",
+      "sha256": "090c6a5460dac33981cc59812131803be4611979626b85ab60b560798ca0b72b",
+      "size_bytes": 1279
+    },
+    {
+      "path": "outputs/experiments/rgb_mobilenet_v3_small_mode_A_r256_f100/experiment_metadata.json",
+      "sha256": "3255b82a4d8c4bf75c0fb24b62b2e9b8ba225ac9a84aa83a31e192969035b53f",
+      "size_bytes": 796
+    },
+    {
+      "path": "outputs/experiments/rgb_mobilenet_v3_small_mode_A_r256_f100/training_history.json",
+      "sha256": "95e0cebc0c5540498433af83fb3c81b9e7d50201246a852106ea72c3e9a40866",
+      "size_bytes": 1904
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b111_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "a429a9fbb0a51da6ed45b4083dc8f7113f7ea6571110cb7762bbf7abcd1c3453",
+      "size_bytes": 776239
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b111_r256_f100/config.json",
+      "sha256": "1dbf1c78daebd1db5d4358dca82ea8d82c68c793d40b42640ed724900f186eb3",
+      "size_bytes": 1439
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b111_r256_f100/experiment_metadata.json",
+      "sha256": "63791d9c1925091561a854b1fb7336f69a3be1670ee6b9399130a4d319658401",
+      "size_bytes": 2041
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b111_r256_f100/training_history.json",
+      "sha256": "3e2055afd8c6ad45a17a1f6c793cf1050b3d90b1690ad18ce82148acdc9ff9ba",
+      "size_bytes": 190
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b111_r256_f100/validation_results.json",
+      "sha256": "a6eb359a0c0c33f8c9fcbe983f52bf5eca54abc4437d6c5e08f6c3abded44d83",
+      "size_bytes": 74508
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b111_r256_f50/checkpoints/best_checkpoint.pt",
+      "sha256": "dd8d1158ab6d5c7962d2ab09e376b6345a35eb4a6cf9a976a40f6c925e01d7ef",
+      "size_bytes": 768111
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b111_r256_f50/config.json",
+      "sha256": "0c5b0fc3596e76be0bdfd5e37489a12d3dde6a4580a84c44f0acda6fe3567f20",
+      "size_bytes": 1425
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b111_r256_f50/experiment_metadata.json",
+      "sha256": "bb81062d3895b36c3b15c83d97820ebc50fcf300d26c16c0a7ce5d07da735515",
+      "size_bytes": 2039
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b111_r256_f50/training_history.json",
+      "sha256": "c4f2761db1ebea63c6c0ddcf7d1d190543005befbf8604f9c17700be3a3e3a0d",
+      "size_bytes": 191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b111_r256_f50/validation_results.json",
+      "sha256": "88a38923439ecef092460c704dd1da4f9ee1631a06e5aa544e68109e0373f2bc",
+      "size_bytes": 74567
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b111_r256_f75/checkpoints/best_checkpoint.pt",
+      "sha256": "906ced86d1a8c322af2d09f28e80120c0aa1e9b3b71588065150764d03124e9a",
+      "size_bytes": 772015
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b111_r256_f75/config.json",
+      "sha256": "30c48652f04436bf5e93321904c55926e403a6d78fbdbd7f5447ad3d545707c5",
+      "size_bytes": 1426
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b111_r256_f75/experiment_metadata.json",
+      "sha256": "8dc102e6b70fce776bb80c633ad4ef6396fde8fe7b2c3acc9b2f4d19368c9076",
+      "size_bytes": 2038
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b111_r256_f75/training_history.json",
+      "sha256": "6978d1892a57e2c560464adc26ad05e738d66b00413a8b4ec5fab2fdec58831e",
+      "size_bytes": 191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b111_r256_f75/validation_results.json",
+      "sha256": "6551cc6e09f352fc54e0f9a45f6b3cf6b52226aa83748806e4a56b2753e62c64",
+      "size_bytes": 74587
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b16_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "4128fe9090a158bdb8f1a54c2bbe031bf0499a83bcb3ff3f6b4e988ab0e13d69",
+      "size_bytes": 746991
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b16_r256_f100/config.json",
+      "sha256": "2eee6280be1665d962fb682a5cab4c8e060fb3682b26b50e01b683a7e85c65c3",
+      "size_bytes": 1434
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b16_r256_f100/experiment_metadata.json",
+      "sha256": "34c2c5d2c190a86534d7b59d26370cf438cf841d30f83d7866c4c40b29ff19bd",
+      "size_bytes": 2036
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b16_r256_f100/training_history.json",
+      "sha256": "1687be63720d1c061748a7853e142c780ae2787c49f3d000e074b471779af76a",
+      "size_bytes": 191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b16_r256_f100/validation_results.json",
+      "sha256": "a8c52ab33f557d71447621b80d1520cb697fa46179e4b1505b7e997f1159f9cc",
+      "size_bytes": 72428
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b32_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "e686d097d21a2d6e82768292860014766242b5a008329a480636343865f3d456",
+      "size_bytes": 761647
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b32_r256_f100/config.json",
+      "sha256": "59c4731313f38e2f7381591b95c65c09489f22a3d985e8ecd4ae4e0a2273074c",
+      "size_bytes": 1434
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b32_r256_f100/experiment_metadata.json",
+      "sha256": "8f1e95ae6a12fdb0bc28eede57a565d630a5579655d4a3c35df414368100edb4",
+      "size_bytes": 2037
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b32_r256_f100/training_history.json",
+      "sha256": "ec7326c2f9ab2374c2b3849e2a970647f37954e7dc0fc9335c58813f135d0db7",
+      "size_bytes": 191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b32_r256_f100/validation_results.json",
+      "sha256": "98e8306e5e514b34a09fe4f027e50fbda9054adec78ca12cac00dec5cd3f8832",
+      "size_bytes": 72750
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b64_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "edd4eeb437b62214db9d2bb1c432d2051a70c6b63977d79a41dbe7c63e496a0b",
+      "size_bytes": 772271
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b64_r256_f100/config.json",
+      "sha256": "34dfe91158214248f3ae7d48ef8a797b3f7341e55af305f1f881cfcc5755ead5",
+      "size_bytes": 1434
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b64_r256_f100/experiment_metadata.json",
+      "sha256": "0b404fe189ba039ddba31c2fc5f3e139827f2c05252e491eb771064a96966f70",
+      "size_bytes": 2037
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b64_r256_f100/training_history.json",
+      "sha256": "f4ff8a6dbecf265f7e1fa15b4fa6a88e96024433c597e15ff8bfa8d9775efcb7",
+      "size_bytes": 190
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b64_r256_f100/validation_results.json",
+      "sha256": "ce5bbb2bae6d9ca5aae90fbac3098d422354df076e99c6efe296e926bd15e7cc",
+      "size_bytes": 73569
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b8_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "731161d4674d0d925b93fac28a38e084070a270e48b2d928a54d55d4b3b186f4",
+      "size_bytes": 719919
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b8_r256_f100/config.json",
+      "sha256": "add9e71ee41d6212e3619898a5d61c487ca78f87fd96ea33ac89d05440df033b",
+      "size_bytes": 1429
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b8_r256_f100/experiment_metadata.json",
+      "sha256": "e0cdd1760778700b1ef30564f72fee606587022742391bcc46d34d2667501e6a",
+      "size_bytes": 2030
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b8_r256_f100/training_history.json",
+      "sha256": "98b8ab8397a74d61a8c948960210fc8499dd85923c4c7afc2fa5612175457785",
+      "size_bytes": 189
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_catboost_default_b8_r256_f100/validation_results.json",
+      "sha256": "130fd06981c4df69806d745e5820aa4039df0b1d1cd57bf07df12e921b8dd6d2",
+      "size_bytes": 72245
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_pca55_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "9d5c8240e8ffa1d037870f3952b0975d7d3432ac3c05a05b2001288387863a9c",
+      "size_bytes": 16687
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_pca55_r256_f100/config.json",
+      "sha256": "54bfcdbd1fc87ceaf40ca8f79a7db91baded80a82803ee0fe53642ffe18491bb",
+      "size_bytes": 1513
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_pca55_r256_f100/experiment_metadata.json",
+      "sha256": "21edbd02f6387a364ad74f31313dda428f1a8d7dedbbedabbeebb2adfd768bb7",
+      "size_bytes": 2066
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_pca55_r256_f100/training_history.json",
+      "sha256": "ce5eb582aed1dea046c3cf948372e25acd5ec98bdaf629c6bbe37ce3bfd52e78",
+      "size_bytes": 898
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_pca55_r256_f100/validation_results.json",
+      "sha256": "8a50fbc10aa90254fe6dd75a602a74b00e6c2f9b91f7a3ee7a3f515de0cf9a5c",
+      "size_bytes": 72899
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_pca83_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "e0bb8e4408f44cad3b29b04bcfbee2044603333ae2ae6459f9203d4fb628fa4a",
+      "size_bytes": 19503
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_pca83_r256_f100/config.json",
+      "sha256": "1d1565fa53eda656582700ab4506ec4faab13bcfda9245f4f9be51f6b1853def",
+      "size_bytes": 1513
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_pca83_r256_f100/experiment_metadata.json",
+      "sha256": "0dc7ca8f302cc9daf2bf74a770f0e9e15ebc85393b7993e755a3d0c6c668b040",
+      "size_bytes": 2065
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_pca83_r256_f100/training_history.json",
+      "sha256": "c4228595a83e75330d6767cfdc2026243c7ef6a05c657d9075dc780472894255",
+      "size_bytes": 898
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_pca83_r256_f100/validation_results.json",
+      "sha256": "06b1f040b6fe92dfca6daf8bdf7ea8eec2694c4c2b0cd8c9dd780fcc8c5f75e5",
+      "size_bytes": 73380
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "e51bc7e34823403fc40e4f45efbe2ba7689821c659b2a3daa23604dcfb7cdf0d",
+      "size_bytes": 12975
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_r256_f100/config.json",
+      "sha256": "6f1cadbdd7ab69c26634e51e9808f8d96daba4be0f8b9a6734274afac403dcbc",
+      "size_bytes": 1398
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_r256_f100/experiment_metadata.json",
+      "sha256": "3f359c8ba46ab2730e842e26217e95dcaad971b04b56aedbaf437044f1f15c89",
+      "size_bytes": 2032
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_r256_f100/training_history.json",
+      "sha256": "6d61f4d2985ffa53289b6b0f5e52975d1da429f3de87d500da8911bb9090c89d",
+      "size_bytes": 901
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_r256_f100/validation_results.json",
+      "sha256": "b9a3d491bd15e8c651e04776b3f4be70290b3e6b1648a4a9de59f2d9f5284f89",
+      "size_bytes": 74455
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_r256_f50/checkpoints/best_checkpoint.pt",
+      "sha256": "03462c2da0673745bf9d15ce135bd49f52c9815d69b3cdb58ff9a46986a0480d",
+      "size_bytes": 12911
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_r256_f50/config.json",
+      "sha256": "528a2531f61d122978e4e955831a03d0f1b4d9bd83a973f709a1fff532dcb872",
+      "size_bytes": 1384
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_r256_f50/experiment_metadata.json",
+      "sha256": "04e969f9ca5a36130ea3b447f2cbaa8072826bdc158b9a59be467e21ddcc5c1d",
+      "size_bytes": 2025
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_r256_f50/training_history.json",
+      "sha256": "6fa0436d604a4e9b44c16aa210e71e9156ae92fb7fe384b65a12fb1f017bb412",
+      "size_bytes": 902
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_r256_f50/validation_results.json",
+      "sha256": "1fbb29058915dc6a59e3e1532db97e4fa208e7752f810251bbbe8f7d03111069",
+      "size_bytes": 74519
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_r256_f75/checkpoints/best_checkpoint.pt",
+      "sha256": "7d9ca7695fd2cf0c05500d1453b92d700ea95bfea9631fd2420808d975928308",
+      "size_bytes": 12975
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_r256_f75/config.json",
+      "sha256": "8af4a839dcab4e4b4b0c6abf85b0bbe32d5fbe2efa32bdce487620e29bbe3053",
+      "size_bytes": 1385
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_r256_f75/experiment_metadata.json",
+      "sha256": "72725ddae57a6957507e2fb59314d9664e43ded43daa0dddd0199fce29594bc0",
+      "size_bytes": 2026
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_r256_f75/training_history.json",
+      "sha256": "6cd102dc2ae2d953cae081ca587780435555fd2bb35ab8c9b09c788b79d56fbf",
+      "size_bytes": 901
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b111_r256_f75/validation_results.json",
+      "sha256": "8e0c9846056c0d2777aa1d14a07ac798728bc3ff849188ec73a40824c921d7ad",
+      "size_bytes": 74444
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b16_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "96a3e33599b01dd477a35b480af9e63b4e3f4ae01d91abfa8fb98ce5c78e59d5",
+      "size_bytes": 6255
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b16_r256_f100/config.json",
+      "sha256": "a0214f877e8d02ed757f183d6ef06f82a4a1c692e68a795728f20b13d46c3c6c",
+      "size_bytes": 1393
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b16_r256_f100/experiment_metadata.json",
+      "sha256": "7aa180390c032e042d47bedc654724a7b1a9d2e86d9598c96482e8296ff94561",
+      "size_bytes": 2023
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b16_r256_f100/training_history.json",
+      "sha256": "375eb2b3c591afb3882bf3ceaccfa91adee9760b1ace605d5cfe2e146454ca08",
+      "size_bytes": 896
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b16_r256_f100/validation_results.json",
+      "sha256": "85af603de588e96a367b61e297c5666b08d23fc1f76cc61b71105e1446c424cd",
+      "size_bytes": 72411
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b32_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "6ff6d9e8930be948b28c110fcd43faa6c35f1b9e9cdf171ec6e5dc9b0f3d5823",
+      "size_bytes": 7343
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b32_r256_f100/config.json",
+      "sha256": "0510124b51a38c4c36c42926930426fd748c838f5aaa388537ab5cff8bb06031",
+      "size_bytes": 1393
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b32_r256_f100/experiment_metadata.json",
+      "sha256": "0c3a4aa4504ceaf492837186a1699deed09ebdf3e7152b16400eb2be35bda236",
+      "size_bytes": 2026
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b32_r256_f100/training_history.json",
+      "sha256": "c4d090db2b60e51a29803572f7c870123f4e5295718b47b36e58c7346758ddac",
+      "size_bytes": 899
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b32_r256_f100/validation_results.json",
+      "sha256": "1314f19f6bd163c95073b84b09fd65a5fc95a1d92d3aae939b2d46fad00db18f",
+      "size_bytes": 72753
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b64_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "2fd0dca069d722a36b55a12656f95fa644cff3ec0340fe2f0fcac247f34b862d",
+      "size_bytes": 9711
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b64_r256_f100/config.json",
+      "sha256": "086c1b56e85185a2906805b2431c94ccb0e5e5508c258ccd52baa23ff724d855",
+      "size_bytes": 1393
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b64_r256_f100/experiment_metadata.json",
+      "sha256": "d30752e84aa5d820bd3d8ebe9e6c4edf8621ea60c96e17914d3a217322d1943f",
+      "size_bytes": 2024
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b64_r256_f100/training_history.json",
+      "sha256": "afdbb5c26b0d3336fa48305a38e0cc9351c19d8cb926e1c9d74a6904b93aef6a",
+      "size_bytes": 901
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b64_r256_f100/validation_results.json",
+      "sha256": "9d1574681019dba295fd7c981cf51a5ba73d114081612db820432000d05222b9",
+      "size_bytes": 73518
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b8_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "e588e6e9dcf3bc8ecb66cf393ee72bca23b3b2e910daa4c372edf8e638b0ed91",
+      "size_bytes": 5743
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b8_r256_f100/config.json",
+      "sha256": "1da6435373a51e2ead5572fe4be315f9f7b3a90d4e7d5f0e4f11e7cacf35ae77",
+      "size_bytes": 1388
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b8_r256_f100/experiment_metadata.json",
+      "sha256": "3ce67fdd25533bd2bf45eecf36593f09b86c5cbb32370060b393fa4e9a07ed4c",
+      "size_bytes": 2017
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b8_r256_f100/training_history.json",
+      "sha256": "160ef959b145a65c34f5da86dacd774b51b23b7b410eae97a139688ee6bb4ce5",
+      "size_bytes": 896
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_b8_r256_f100/validation_results.json",
+      "sha256": "7c475d46bd13210d0417c889a29bc198f643b2f8eb0a42031a8945b01492db9e",
+      "size_bytes": 72188
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABCD_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "a45ae0220de307a43225406ec1bb53c42d32fa7b15ce6329d497780087308f9b",
+      "size_bytes": 11247
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABCD_f100/config.json",
+      "sha256": "9946ffe3ff73c282ee8cd9e9faac0da9001f4b50850d59e9d6a5f4075f0d6bf9",
+      "size_bytes": 1509
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABCD_f100/experiment_metadata.json",
+      "sha256": "59eec5f89ffcc1aa89862323ae06559a08767994c6302f91f1c46be78888a259",
+      "size_bytes": 2050
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABCD_f100/training_history.json",
+      "sha256": "88670ca4777bd79e29e5d18f65c1562f4fb077418c77468026517fc936b572b3",
+      "size_bytes": 899
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABCD_f100/validation_results.json",
+      "sha256": "4d9bfb0b887a50446591ab666ce56fb3a1ab3e22ed0987cfd9f93e239cdd0ef8",
+      "size_bytes": 73987
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABCD_pca42_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "80f38843a4955aca2ef127c9b123ef7ce86e084142d68285e1ee4f1c66fb25b2",
+      "size_bytes": 14191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABCD_pca42_f100/config.json",
+      "sha256": "5f80e43b171e8e33847cc61df62349a71a7efdc1390779d55b7d098fad48ce60",
+      "size_bytes": 1582
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABCD_pca42_f100/experiment_metadata.json",
+      "sha256": "5cdeb82fbe5dabd86ee0f1c574b6e0332ded841ce1e567b7ec3acaf64034c129",
+      "size_bytes": 2084
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABCD_pca42_f100/training_history.json",
+      "sha256": "89c83cf6ee70f2f2640d756d4b2fcd88733588ff306520173d854d95640004d2",
+      "size_bytes": 895
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABCD_pca42_f100/validation_results.json",
+      "sha256": "44d281ae1692d5c84fe5c39116c3ffac59f1038112215c6671d20354255d5122",
+      "size_bytes": 72613
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABCD_pca63_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "a18199c4e3270f2b9fc3f870994e5a9949cde488d08e9eb93761f1110e304d0e",
+      "size_bytes": 16303
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABCD_pca63_f100/config.json",
+      "sha256": "d8d4a646d30e83ab1b8f3f14ead2bccf21df6e79ea94bd8b75b65eb09e31a4ee",
+      "size_bytes": 1582
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABCD_pca63_f100/experiment_metadata.json",
+      "sha256": "e2f366a90005c9032a5d43068a05f18ad29b4818303b8e61d8981a8fb268f661",
+      "size_bytes": 2085
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABCD_pca63_f100/training_history.json",
+      "sha256": "29f56bac8f9a914b4c09450cbe7aeae12386e2af89aa359170a62ffe1bf38f05",
+      "size_bytes": 898
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABCD_pca63_f100/validation_results.json",
+      "sha256": "c2e1dff734956027b0870f37ff6af115131ef9e4b445ecbea30cd637042517de",
+      "size_bytes": 73042
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABE_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "0cd8b938f7735366bc6467196819fb282e0a7bbff1e6341dfe621630ec948538",
+      "size_bytes": 11567
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABE_f100/config.json",
+      "sha256": "94e036e92d9b9976683e2090a3fbc3bb770a2f933039e2b0678bedc930807c1f",
+      "size_bytes": 1475
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABE_f100/experiment_metadata.json",
+      "sha256": "9a7abba171f9e962a62fa538aca82bedd5a539063cdde70fe7bf88a6952f72fa",
+      "size_bytes": 2035
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABE_f100/training_history.json",
+      "sha256": "e04b708023071e9ee426b10429affdf35d289a866f3010fba2ab60209d0c0cac",
+      "size_bytes": 899
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABE_f100/validation_results.json",
+      "sha256": "e87cb39fcabecc12bda128a5886ab276c030ad1bbed2b7bdb8033368534e7f1f",
+      "size_bytes": 74163
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABE_pca45_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "2d327dfc3414f765acde2e95c4a5bb9e6d7746c8450374a14d36313429fffbd6",
+      "size_bytes": 14767
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABE_pca45_f100/config.json",
+      "sha256": "3056d539a47ef27eb02aa89a82dd0e0e7de4a1d7294af087624b776b4e978376",
+      "size_bytes": 1559
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABE_pca45_f100/experiment_metadata.json",
+      "sha256": "a1c1a2539a286aaf88d40c85770bb77b506e3cb708794da90c6a56a3adb416fc",
+      "size_bytes": 2068
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABE_pca45_f100/training_history.json",
+      "sha256": "ad788537996fe84980b37d925096d5977e8c6ec0d6fc63f76168a14a84db6af4",
+      "size_bytes": 896
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABE_pca45_f100/validation_results.json",
+      "sha256": "bbb56e25edca4dade46f4c3afe4ae43d711f453a049bb003f2f7016172f0fd73",
+      "size_bytes": 72782
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABE_pca67_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "08cb15ab23ebbf56c837f79a3017c0418f7145b784d13b7ea59b61dd8a572db8",
+      "size_bytes": 17007
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABE_pca67_f100/config.json",
+      "sha256": "c12ed9f9410bf50413aa9db6a3f660b7980727c580a943fa026fae5d0c8a8008",
+      "size_bytes": 1559
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABE_pca67_f100/experiment_metadata.json",
+      "sha256": "a10be48cb69b81cdb207b2d86dc3950037c2b3b55bdf7ecc25432c1a0e5b8450",
+      "size_bytes": 2069
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABE_pca67_f100/training_history.json",
+      "sha256": "438eaead1a66528e9f9f6758449cc1e84fe2216ada477692e862066735129b88",
+      "size_bytes": 895
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABE_pca67_f100/validation_results.json",
+      "sha256": "2a2c36ac5d99b60b113dd1d50c7ce603efc675fd20621ccad434908fd9e52209",
+      "size_bytes": 73141
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_AB_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "0de01b687ed13b090b6bce94561107d5d588cd620a4fef8cacf0b8032abad1f9",
+      "size_bytes": 9711
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_AB_f100/config.json",
+      "sha256": "9d105260635445f8a213c64d46b003cd253a0d4745bc8fee41e77fe6eb6e81f6",
+      "size_bytes": 1457
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_AB_f100/experiment_metadata.json",
+      "sha256": "a3cee64c067d649284a6078119a18c2601cfb21ad4d9760c8cab29f7d51fe8a3",
+      "size_bytes": 2026
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_AB_f100/training_history.json",
+      "sha256": "e5636773bca6d0e666f326bd8d7c2c760d79901f4c04d3499481a95054cd3972",
+      "size_bytes": 898
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_AB_f100/validation_results.json",
+      "sha256": "517eb59c8ca55a7100ab93335be90030983a7571cd4b23d8672325019223bada",
+      "size_bytes": 73497
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_AB_pca32_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "4ae3fb1fe034436bc6254e11cf72125583288d546d98cc8c1926431f4cd004d0",
+      "size_bytes": 12271
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_AB_pca32_f100/config.json",
+      "sha256": "0404a2dd568008242a297aa78b890cdaabdc5f53d2b3455a5918e6c5a2606980",
+      "size_bytes": 1544
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_AB_pca32_f100/experiment_metadata.json",
+      "sha256": "aa3129f16ffa28d2671cbb1caaa1fe3ffc6514d9859f80e1f329683e242e98f9",
+      "size_bytes": 2059
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_AB_pca32_f100/training_history.json",
+      "sha256": "b87973fdd71db4b1d104ee08cec745ff1a4a19133c23b7d8db0c84c189f4a7ff",
+      "size_bytes": 895
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_AB_pca32_f100/validation_results.json",
+      "sha256": "f0f293683cea273a031c00c7c6512a36c503a7dc61258b99ae24480b7a9c400c",
+      "size_bytes": 72510
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_AB_pca48_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "1a0b3141d35b4032e11b1ca0c0fb09c3b152aa47318fe8205e8f8f4c43927849",
+      "size_bytes": 13871
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_AB_pca48_f100/config.json",
+      "sha256": "f4d6dc81ed018932325c3162b1e2e71c224ba2efa88b1c24eb2909da8a086c1e",
+      "size_bytes": 1544
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_AB_pca48_f100/experiment_metadata.json",
+      "sha256": "f0954d57648f6d8388844febadc898393ccbaf5baa91a478fbdeddbec6e68199",
+      "size_bytes": 2059
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_AB_pca48_f100/training_history.json",
+      "sha256": "e3cc113661fbd335c989b318df0b2ca4ca3d4e9723c4a3473def989d1e1e18a5",
+      "size_bytes": 896
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_AB_pca48_f100/validation_results.json",
+      "sha256": "2e2e4a5e51d1552de513f5bd6792f072690c548ca46f85b480655f9285b4436f",
+      "size_bytes": 72812
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_A_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "62d27d76bbdab0379419f2920a5b8057bc64a051a63e1e9879e1a8771469ba97",
+      "size_bytes": 7663
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_A_f100/config.json",
+      "sha256": "2e179b17ef2e02fa3b91874724d46beb1ea51fae677ab26c58418b0bfc5f13de",
+      "size_bytes": 1453
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_A_f100/experiment_metadata.json",
+      "sha256": "417e4e3848af46919873e7f1705af0f54e33969592b6c830a9cd87538b55650b",
+      "size_bytes": 2016
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_A_f100/training_history.json",
+      "sha256": "a2db5a69383f81efca6259c8c8d6301ce2f886daa1250b96d31ed20872b27f74",
+      "size_bytes": 898
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_A_f100/validation_results.json",
+      "sha256": "6cba82a1ff672aedb3b19031eb564970f9d48fba4ad55f046e0a5c143719a15d",
+      "size_bytes": 72953
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_A_pca17_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "3aab39d838e3047bb8bac0e1a1fdd0a953f83dc520917a04d1eff7d55f2532e1",
+      "size_bytes": 9327
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_A_pca17_f100/config.json",
+      "sha256": "3e4883bb697042ef5c69e1f02e7497100d338f0964ff491a3a994a5afd3d7881",
+      "size_bytes": 1529
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_A_pca17_f100/experiment_metadata.json",
+      "sha256": "d443cfcffcb262ff0275c1023985c1d1ef5f78c102f1599759d874c525472906",
+      "size_bytes": 2053
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_A_pca17_f100/training_history.json",
+      "sha256": "7b73997693a84a0efa2ccd0230d97fe655b590a52ae0e2c482a80f028f84749f",
+      "size_bytes": 895
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_A_pca17_f100/validation_results.json",
+      "sha256": "eae175b5b7cd0621be78538fd497afa46aaf87e4b5381332eff9b402c368c2bd",
+      "size_bytes": 72342
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_A_pca25_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "5b995ce926cbb8b48669e88cc11f92c67ba94fe859d4af712e1b9a7ebbcd542a",
+      "size_bytes": 10159
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_A_pca25_f100/config.json",
+      "sha256": "164fe884b055d6833d94afd1dd7e729a2efd5f46fc41e5efa9cddd05aca67af4",
+      "size_bytes": 1529
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_A_pca25_f100/experiment_metadata.json",
+      "sha256": "72fdeeabf3ab8ea1bcbefce0035a54a72fbbc9eb070f68b8459a616ce400a9c4",
+      "size_bytes": 2051
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_A_pca25_f100/training_history.json",
+      "sha256": "a27dd27548ca97da1121605f25cbfccd8531a16f189d610988bcaa93b784404e",
+      "size_bytes": 893
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_A_pca25_f100/validation_results.json",
+      "sha256": "d6eb2113597761a0c2e0a175e4424d228333e7a3333511ccf4542fee6c1f09a1",
+      "size_bytes": 72288
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_B_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "eb23ded5cb3661c8940d74cd464ffab2f77e2c9b2608a1e761ef4d3fd093c025",
+      "size_bytes": 7151
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_B_f100/config.json",
+      "sha256": "77dd47e345bcee0f628145ff4a561e06fdd791c60391e7c34f923e2c155096d4",
+      "size_bytes": 1450
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_B_f100/experiment_metadata.json",
+      "sha256": "c7c2144d640deea649774bb4e1cf289decfbd4840311c0ba5c49f234a983b5ac",
+      "size_bytes": 2017
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_B_f100/training_history.json",
+      "sha256": "78299997d4b5a745e2d80d758c311e1490f5356a9614ec18df194d09226326e9",
+      "size_bytes": 898
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_B_f100/validation_results.json",
+      "sha256": "73fece84093f96ce5ed420d7142fc1e0aa6b6e3f914ca5f4563a366850018fc1",
+      "size_bytes": 72513
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_B_pca15_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "4016b97690b187405c128d5e65ca2673a2c88bddab2df2bf6ed961f82df0e295",
+      "size_bytes": 8751
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_B_pca15_f100/config.json",
+      "sha256": "4bbb1ae7a38c76e165499936b2d5a80054514b8ee590c880e365554c7d6cbae1",
+      "size_bytes": 1529
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_B_pca15_f100/experiment_metadata.json",
+      "sha256": "50e918dabe1ee35aac5a51bfec852c93f044bc931d51d68d51c96b40e6e236c3",
+      "size_bytes": 2051
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_B_pca15_f100/training_history.json",
+      "sha256": "8e1289ed5987c36a5e518ee2b6b7208833b0b4c363f71a0d581250ba0d830fa8",
+      "size_bytes": 891
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_B_pca15_f100/validation_results.json",
+      "sha256": "0352dcf9f1b0bcbc95db276816a1bc572a082ca7f7509442f93a5b9cefd86976",
+      "size_bytes": 72166
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_B_pca22_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "a0a7d1d3942ef2241c8a4fa9bd3a278a28cc0e0a856f79dce58c6ce6964bd70f",
+      "size_bytes": 9455
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_B_pca22_f100/config.json",
+      "sha256": "004bca075ac176bedb4922a589c0a4b87c902b987d48b147b221f452fb4545f6",
+      "size_bytes": 1529
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_B_pca22_f100/experiment_metadata.json",
+      "sha256": "53777d5e47fd2c0137068cb459fa59ba9c19af236e43f6f21e0a3c9457a1bd4b",
+      "size_bytes": 2051
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_B_pca22_f100/training_history.json",
+      "sha256": "fda6cdf2f666ae5a39a59d7f2c8d0575c2141c2aec142313c2ff0b912e08ff46",
+      "size_bytes": 891
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_B_pca22_f100/validation_results.json",
+      "sha256": "4553a24b6aa143215329795df81bb8f2de4f54d092d0a335528c66b2b9cdc9a1",
+      "size_bytes": 72378
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_C_LBP_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "529aa9ecafe47e956fda6740391ebe71943552b20856215ceadd3f8a91ad4f7a",
+      "size_bytes": 6255
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_C_LBP_f100/config.json",
+      "sha256": "a7575d8c7665294d414dfde5ecf83a18e821332a3540f7007c429ef5d5e1d70e",
+      "size_bytes": 1469
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_C_LBP_f100/experiment_metadata.json",
+      "sha256": "a80e2ae74a10a7be597533fa1f5663d98fb1297f5f72c5aae9f9854cac94e743",
+      "size_bytes": 2045
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_C_LBP_f100/training_history.json",
+      "sha256": "bc3b28096c349d49d3294f08bd52721cdda434089cad10fa86195d56c26011fe",
+      "size_bytes": 897
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_C_LBP_f100/validation_results.json",
+      "sha256": "10481b9ea167b30fd76a10d5e8ff3abbd56a9e2bedc011dbdbbdcba797cccc68",
+      "size_bytes": 72297
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_C_LBP_pca12_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "e288455c588186bf0399f195cb1eddc3363f1f215d0509d120a49c8bb03f86a4",
+      "size_bytes": 7791
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_C_LBP_pca12_f100/config.json",
+      "sha256": "43aba1f2afecb8978c6f2cd9602ee01f37eea9e6f36b1e680ac10206e6ba5293",
+      "size_bytes": 1549
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_C_LBP_pca12_f100/experiment_metadata.json",
+      "sha256": "50c793be3855c42edb818d082fe5c7b25263fcdbb6e10417f05a7a7c69ce6a35",
+      "size_bytes": 2080
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_C_LBP_pca12_f100/training_history.json",
+      "sha256": "142d3ae54f46b30cbbcf47fd70f77c73bfb5435a51421f88caf153ca20b682e8",
+      "size_bytes": 891
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_C_LBP_pca12_f100/validation_results.json",
+      "sha256": "399575d1b840e8ffcf088c4a1926eaecf4314daa1f3801f37add89c65ae9f7de",
+      "size_bytes": 72170
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_C_LBP_pca8_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "9d5629184c9d61496ca60cc5919541a7d12c553adb9f6c8a4c639c41deb34344",
+      "size_bytes": 7407
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_C_LBP_pca8_f100/config.json",
+      "sha256": "08e73f5418995ad731bcca3cbfa5894d5d6454928f3f37bb45391b8677726b47",
+      "size_bytes": 1544
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_C_LBP_pca8_f100/experiment_metadata.json",
+      "sha256": "7121b79caca02d7104f7b9fb813cac41c71475519793dd0a4984a3c14c95e7c7",
+      "size_bytes": 2073
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_C_LBP_pca8_f100/training_history.json",
+      "sha256": "4fb1dcc2fad9dbc188fd22bf313ef6281b7a02829d00a04678b9c1b3aab253c5",
+      "size_bytes": 884
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_C_LBP_pca8_f100/validation_results.json",
+      "sha256": "1e0e0d69027f62f7110e3bf14b4ddbc5e2d88c25989e39d30b80dc0b068daf3f",
+      "size_bytes": 72098
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_D_MFR_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "903cc1b9fa5a432a59e320dfe5af1a64b2fd593479cf9ba74808e9a935f83607",
+      "size_bytes": 5551
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_D_MFR_f100/config.json",
+      "sha256": "5bf3aefeb13e7504de4aa347cd9ae0973c4d40be8f4d06199ed50473a62c9d71",
+      "size_bytes": 1471
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_D_MFR_f100/experiment_metadata.json",
+      "sha256": "adcb2ea33225703d18676c79e48b7680a7d2f3e0c79682c93f580cc9e7e63ab8",
+      "size_bytes": 2041
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_D_MFR_f100/training_history.json",
+      "sha256": "c7c1b41a2c9a244d19a384550b2c96a463ace7fa634c526d63b289bdcfda1fb9",
+      "size_bytes": 895
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_D_MFR_f100/validation_results.json",
+      "sha256": "3aa06d0470c78099ee57360c14b41066c1d12dc6693ed2f2770c2ad7fe10ac0b",
+      "size_bytes": 71834
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_D_MFR_pca2_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "777de3a2da602693a50ac4136ce71fa4bc16882bbda05d356fd5d8b43b3a7e5c",
+      "size_bytes": 6383
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_D_MFR_pca2_f100/config.json",
+      "sha256": "a0bdb92931485ed9980fe27b2f6f03f16e85ec5c4dbd61f6bb66ff1e2b44e3d3",
+      "size_bytes": 1543
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_D_MFR_pca2_f100/experiment_metadata.json",
+      "sha256": "b3930f94bb05058ed2b92b771e3987f2964a4a4ed38d5e063ec57c2eee65d573",
+      "size_bytes": 2073
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_D_MFR_pca2_f100/training_history.json",
+      "sha256": "f3ec1c2fdefb57dac0d83c5c023b354e96106f4744ba4d6578aeb54ac8457914",
+      "size_bytes": 893
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_D_MFR_pca2_f100/validation_results.json",
+      "sha256": "a20594e0fb1a2620db0bf0a5747da51302a6235647a28874303bb89cb495592b",
+      "size_bytes": 72145
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_D_MFR_pca3_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "1b80d4008ef49de9c40feba4639f2318cbc9bc3b235cbfc3e0a307e23b6e9fc6",
+      "size_bytes": 6447
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_D_MFR_pca3_f100/config.json",
+      "sha256": "bdc164c2b67d068fa1e4e0e05873c9ea6e64465db8cabdb37508817c53b39d87",
+      "size_bytes": 1543
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_D_MFR_pca3_f100/experiment_metadata.json",
+      "sha256": "1f753fbe492c32300a6ac3e409cadda917d8bc30e5c38c61317c2cc74b0366a3",
+      "size_bytes": 2072
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_D_MFR_pca3_f100/training_history.json",
+      "sha256": "e72a2f949aa90f4198c92b4a22265b4eacd6d91d10c2cb4139d491a236c8f103",
+      "size_bytes": 893
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_D_MFR_pca3_f100/validation_results.json",
+      "sha256": "79e4c91ca5db46b2a8d856eac33d15c3388d780c11669a012dc8d07a74bf2ba4",
+      "size_bytes": 72171
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_E_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "de49cdacce83ef69e2b73f8a5ebff0945de14495f1c05775d39e54646f9bd20f",
+      "size_bytes": 7023
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_E_f100/config.json",
+      "sha256": "11c1fd99c334d4d712b4b34f73200fb99b7a85fdeef4eccb3b5fd4608618350d",
+      "size_bytes": 1449
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_E_f100/experiment_metadata.json",
+      "sha256": "0cdfa5546b4e5cc34e4c266b6eabd0312dc52c47896149c546e1ebc4cd1bf74c",
+      "size_bytes": 2018
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_E_f100/training_history.json",
+      "sha256": "be3950623f12b38cf5c5b0055551b7ab872615dc15a18f448d15d8ec8f941a10",
+      "size_bytes": 901
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_E_f100/validation_results.json",
+      "sha256": "bbbb277b199b834d2ae512a56ac09cd82c0e0ba92ebe41b7d9a83cb632e5fc4d",
+      "size_bytes": 72649
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_E_pca13_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "917d38b9dda44a711af53742093bb9120fe6761a02a75be8051e4b890f883f8d",
+      "size_bytes": 8431
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_E_pca13_f100/config.json",
+      "sha256": "02c4eb6b586debdaabe867d89a1095099cba111cf2c5ba43ff04cfdf2e9fefb6",
+      "size_bytes": 1529
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_E_pca13_f100/experiment_metadata.json",
+      "sha256": "e1ca66d8038ed2c3e7e1ac5ffe863d9ffd8de9309d3706c70e08d21d27769e28",
+      "size_bytes": 2050
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_E_pca13_f100/training_history.json",
+      "sha256": "95c1b2c868209d5f5fc3268b276cbfc3756f33b4d8d6f738f56200a1107766a4",
+      "size_bytes": 889
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_E_pca13_f100/validation_results.json",
+      "sha256": "ef05bf878c0d9d47aa040ea377b5e52fb31f10d23fb067b9736af7a5eb487026",
+      "size_bytes": 72272
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_E_pca19_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "061c0e8b3739dffea99449211f3ceb1c8e80a3437d9f1fbb16cf6359ae204dbb",
+      "size_bytes": 9071
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_E_pca19_f100/config.json",
+      "sha256": "a6f7dffd0e3c81f97be4a11331d78ea0d530b63886f4a80f2a162bd8978cc6f1",
+      "size_bytes": 1529
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_E_pca19_f100/experiment_metadata.json",
+      "sha256": "8d43f09934b04b8d6fb26c47e06caefea98b74bd92f71336e2171b6bd0f2a5b9",
+      "size_bytes": 2052
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_E_pca19_f100/training_history.json",
+      "sha256": "25e6f6d6f48eb3193554eff12ec055b962e0314f0867a4c41d2b6b26fac85f61",
+      "size_bytes": 891
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_E_pca19_f100/validation_results.json",
+      "sha256": "99197b70028327961c7574e8ea74048f572ec6f3e157553bb0cf88411e2548cc",
+      "size_bytes": 72363
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_mlp_large_b111_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "d86519e50f9cc467af3de25f93e7b7f8742708375c8cfdf2343c709e6b0d60d5",
+      "size_bytes": 895629
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_mlp_large_b111_r256_f100/config.json",
+      "sha256": "6d2fa40837eb238b58603d00331b4e17160fceda4d932c72a8618e2eb6ef2305",
+      "size_bytes": 1339
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_mlp_large_b111_r256_f100/experiment_metadata.json",
+      "sha256": "54d3d494897fa69b6df96e1528d54ce6a173e0aa1182f67bc813278c68621900",
+      "size_bytes": 2010
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_mlp_large_b111_r256_f100/training_history.json",
+      "sha256": "093c994f22e44e6d007caf5d2df9e3dc7793d80846c94b14138440689a3f8f26",
+      "size_bytes": 7752
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_mlp_large_b111_r256_f100/validation_results.json",
+      "sha256": "13e331a2af7a878c5ae044fe4bb6520657471becd09d628577aa9c48326add2d",
+      "size_bytes": 72225
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_mlp_small_b111_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "004816cc1ea64e3f56797ab929c8a7e3692f6de03de82665a70806e524f03883",
+      "size_bytes": 152309
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_mlp_small_b111_r256_f100/config.json",
+      "sha256": "16a1bca85adfa408f67471d0a5e58a454e9d5e5333242166a4db51c2312ee609",
+      "size_bytes": 1327
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_mlp_small_b111_r256_f100/experiment_metadata.json",
+      "sha256": "f4323f75abd61c7b3ea6e83a1cb27bedc3e4cd851a1771fe57724d7bdd524ffc",
+      "size_bytes": 2010
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_mlp_small_b111_r256_f100/training_history.json",
+      "sha256": "5c0c91112db49f60853bf1de091b6548d637a4034dda5606b0d74acbe21df75c",
+      "size_bytes": 8354
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_mlp_small_b111_r256_f100/validation_results.json",
+      "sha256": "2dd51bdb173ba084a269ffee39332004edcea534a0ffc65872689601e044f319",
+      "size_bytes": 74095
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_pca55_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "ab42fc8bd8ee40dc49ea7bd33f043f44300963a7cb84100b10b89e6a0b27e3c5",
+      "size_bytes": 1621999
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_pca55_r256_f100/config.json",
+      "sha256": "c31f0c2d3ee3f8b6091a294c60e7f82a6e8f62d55d943c8bd1cdfe9dab6adf05",
+      "size_bytes": 1581
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_pca55_r256_f100/experiment_metadata.json",
+      "sha256": "536d59961934adc28659ca00963f2fabebecc78c4cdab5ef050a45e1d671ef81",
+      "size_bytes": 2050
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_pca55_r256_f100/training_history.json",
+      "sha256": "2defcbffbbf53e16526ef47c5d9ab0dd9f0107e2e00c013d78a530a0f4eeecf8",
+      "size_bytes": 191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_pca55_r256_f100/validation_results.json",
+      "sha256": "52a07466db754592f068c9cc8268d10aefa12e2272f5d9e9daec33f25f292f47",
+      "size_bytes": 72868
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_pca83_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "cbde684ca2d5e5ca29b5077b728ec64651d0dffdbe9e2a5827e5378ca194c78b",
+      "size_bytes": 1641007
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_pca83_r256_f100/config.json",
+      "sha256": "cb07617150f5c5f0138793bbb39f06cc129e9a3aa74a57d7fbce66ce629e9a4f",
+      "size_bytes": 1581
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_pca83_r256_f100/experiment_metadata.json",
+      "sha256": "ccf3b12748f0735c048caf28de49c112fda4e242f70be4470406d0298cf00410",
+      "size_bytes": 2049
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_pca83_r256_f100/training_history.json",
+      "sha256": "dd5da89f892c3ebc49128efa4620143e99fff50b460829ed145d21ecb4123301",
+      "size_bytes": 189
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_pca83_r256_f100/validation_results.json",
+      "sha256": "76722492f8a564103f3547b89a529df430f8878c2b4c9bab1b7a65a2ae66e29d",
+      "size_bytes": 73405
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "41c7a65d75545077b225953202af0f44f8e563090917ff92e74f8278dcde2441",
+      "size_bytes": 1593519
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_r256_f100/config.json",
+      "sha256": "34b3a9ec6c458e554916e34a7d806fb85ab1a839c1cfdeef9db193d1fb94e0db",
+      "size_bytes": 1466
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_r256_f100/experiment_metadata.json",
+      "sha256": "6bf4a06170b001c710ae80ac0aade44558655fbf9fedd38a78370be6de771efa",
+      "size_bytes": 2014
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_r256_f100/training_history.json",
+      "sha256": "bbd259b144b03fe4d4285db6471d3f4985e60348eb01a0d402e6fb6e8a169c22",
+      "size_bytes": 191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_r256_f100/validation_results.json",
+      "sha256": "0b92c4ed1a8cd3d2c7ee7907ddf91255173c0caead95b194562cc59ad457352e",
+      "size_bytes": 74518
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_r256_f50/checkpoints/best_checkpoint.pt",
+      "sha256": "75f7e4336a21bf440e1de3cf1f8cb9fdf50c3badd0cf4694353abdf0fda0867f",
+      "size_bytes": 1442607
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_r256_f50/config.json",
+      "sha256": "5d1155c71bc72a1585159ba69b5a48a9c55f2fecc752c886f81f9a3ac43b733b",
+      "size_bytes": 1452
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_r256_f50/experiment_metadata.json",
+      "sha256": "1d6bee6a1254487c039ba57b508723efc265dea6e79cbad21c8b36f8b1716381",
+      "size_bytes": 2008
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_r256_f50/training_history.json",
+      "sha256": "04040b50ceb4d9b661c760524fbf285a0b221f2049de67200cd5fc2f85780671",
+      "size_bytes": 190
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_r256_f50/validation_results.json",
+      "sha256": "e4494c82d22ffc5cd4170047a5fde92924747742bc7b919f124fcd4fed266dd0",
+      "size_bytes": 74512
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_r256_f75/checkpoints/best_checkpoint.pt",
+      "sha256": "3d5f239331b035cb83e6c2cb16f39b08475fda1b96e2db4de50143292a4a1b22",
+      "size_bytes": 1541615
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_r256_f75/config.json",
+      "sha256": "46f6f0ef1fc4ffd6478a09abeca513460967966893f0d794e1052b0ceeb2f4fd",
+      "size_bytes": 1453
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_r256_f75/experiment_metadata.json",
+      "sha256": "f009ca030bf5aca56aa16158d40ef63627057da94ff4f69a6af77a6921a00c0e",
+      "size_bytes": 2008
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_r256_f75/training_history.json",
+      "sha256": "67ff0193e3da591be9d0350582b8e12a86b95dda5c61b691b46a3e93cb72947e",
+      "size_bytes": 190
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b111_r256_f75/validation_results.json",
+      "sha256": "fd3a75a0280e943e5ba0a4406bb767781a5f523c37afcef908c804c63ed20f49",
+      "size_bytes": 74283
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b16_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "1cddaafcebc63413366a6da99ad2d2770557e44fbb6963db8cebeb2ac27f65c2",
+      "size_bytes": 1528559
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b16_r256_f100/config.json",
+      "sha256": "6f8101043723c2c0089f2fc6af72cd04820e237a39111f78b624bd87fafa3dd2",
+      "size_bytes": 1461
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b16_r256_f100/experiment_metadata.json",
+      "sha256": "516bc15b2587db0c2bfa60711a45ce5263dbbc8d1799ce1618d7d832c0ea32b1",
+      "size_bytes": 2007
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b16_r256_f100/training_history.json",
+      "sha256": "0a3cbb32309625a732a1b4e0ebfc3b02db3d435e1f2551b24f92b553cb78ebcb",
+      "size_bytes": 190
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b16_r256_f100/validation_results.json",
+      "sha256": "7d0d1396fe63a09269f40fdeadcf628ca5178401c5c5aeb20bd34e6a680af315",
+      "size_bytes": 72405
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b32_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "df0c0c2884cefb29460b309e670fc17d5389dd80dd555a603a28ed500f010c60",
+      "size_bytes": 1550703
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b32_r256_f100/config.json",
+      "sha256": "013753d706867c1fba99b2cd585774c00383c8963656bcc8c43159bbc1933bbe",
+      "size_bytes": 1461
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b32_r256_f100/experiment_metadata.json",
+      "sha256": "90c35f589d0e4d4efa7c4c510cf1c77fec63fe45796469ed054a1a57109a1743",
+      "size_bytes": 2007
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b32_r256_f100/training_history.json",
+      "sha256": "25619ce4e49d0521d80c2e1e6ca622a5b646def41397eeca19565b044b106b13",
+      "size_bytes": 191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b32_r256_f100/validation_results.json",
+      "sha256": "b1e765b6a8717189fcb8a69b3d73d8a8fefdbacf99d8fa3114c782a629ce8629",
+      "size_bytes": 72787
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b64_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "6f180a9d16235d69c084ef2bf493d7191231ff87f5517a0685837ca3a3866745",
+      "size_bytes": 1594927
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b64_r256_f100/config.json",
+      "sha256": "ea412fc12f76c69a1cb8fb968af4f3a7034a0fd9ec3d4709d7644b28d2e51a57",
+      "size_bytes": 1461
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b64_r256_f100/experiment_metadata.json",
+      "sha256": "89c42d1c71dbdae08a3672f19faf8668993f9f31af2bd3b041b41e6e32d9e47f",
+      "size_bytes": 2006
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b64_r256_f100/training_history.json",
+      "sha256": "e69638c93c89503eee3234f9225a0ea4cf379b666c4bad30f49302a9889b3e08",
+      "size_bytes": 191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b64_r256_f100/validation_results.json",
+      "sha256": "a558d68bd4207008588974b057fbdb00f411f7156605fbdb269562311ec23c5a",
+      "size_bytes": 73516
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b8_r256_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "983146c477e8792ba00da3038f8c3413534b1eaa291a25d666a793ce445d15b0",
+      "size_bytes": 1410479
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b8_r256_f100/config.json",
+      "sha256": "3e2004b145151fe2eec23bcb0c6952d48417f3ff9197a2045e76c31869f9b722",
+      "size_bytes": 1456
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b8_r256_f100/experiment_metadata.json",
+      "sha256": "4a1829bfb9930eac8df0d0d80b12ce51032b3158dca4aaba099a13f6ebbaa7cc",
+      "size_bytes": 2000
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b8_r256_f100/training_history.json",
+      "sha256": "f166ed6b4d7654ed517c6dbcd2e6b5ade09df2113de58e06f92e9b403923604d",
+      "size_bytes": 191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_b8_r256_f100/validation_results.json",
+      "sha256": "779f1b04980b0f2c1580467dd3f944adc2dc1dcf514c1738e9f192e8dcf80791",
+      "size_bytes": 72141
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABCD_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "94b927a92f41184bbd8015acf405f9bc7ef2787dc123acda9cb30424d042d5a8",
+      "size_bytes": 1570159
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABCD_f100/config.json",
+      "sha256": "ba90acb3261cd6a0ff554436b7ca5d3881eb8de6c0d169b2564fe5a253f1c403",
+      "size_bytes": 1577
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABCD_f100/experiment_metadata.json",
+      "sha256": "f1e024c8bcde87894e145334a301b5c2e0f929b07cda076f6af0e74601bb2240",
+      "size_bytes": 2030
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABCD_f100/training_history.json",
+      "sha256": "9a1d4163a06105125914ed7668c31e6a7ae8c30c3b5a57e211fb8134eb31d7d7",
+      "size_bytes": 189
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABCD_f100/validation_results.json",
+      "sha256": "5daecacc76f574cd95792f6e899b61c8ca0aaf5edeb0dd78f526e0b6f1955cdf",
+      "size_bytes": 73900
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABCD_pca42_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "864fb034f6a3f72239bbd02106bd1b4563e15828bf100a9d21390e1c7e65791e",
+      "size_bytes": 1591727
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABCD_pca42_f100/config.json",
+      "sha256": "8ad9427e60b1c5f6c20a8d5a9db34af3f1a22652c20f2d552a157c8dfdc039ca",
+      "size_bytes": 1650
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABCD_pca42_f100/experiment_metadata.json",
+      "sha256": "545a5fa5523a2f0f3f8375b556b0f0d87c5c48f03d2334b607dd5fc258f50fe0",
+      "size_bytes": 2066
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABCD_pca42_f100/training_history.json",
+      "sha256": "357a2002e07c96c6ce8720c8e2499e57a7276178a7db351b8094e0c768dd3ed3",
+      "size_bytes": 191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABCD_pca42_f100/validation_results.json",
+      "sha256": "863e4f4c742564faed69be9154a29d6ec09316343bdd187c2dc6132bfaa9a3fe",
+      "size_bytes": 72734
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABCD_pca63_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "636a6f91249c471e7ad40dbce5d8488833144b841598a128a48dfa463e5a34e8",
+      "size_bytes": 1593903
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABCD_pca63_f100/config.json",
+      "sha256": "1cb7ec08d494f64cb5e629aa5f667b2035a0e82bdd7e25231d07a8c263533322",
+      "size_bytes": 1650
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABCD_pca63_f100/experiment_metadata.json",
+      "sha256": "1c1a1fb765b383c5734a663e39e02875f3ad075d7af90cca742cf4118cd8e31d",
+      "size_bytes": 2068
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABCD_pca63_f100/training_history.json",
+      "sha256": "3cd03098fa00c366d2e9e66621c2148569f9f0865e11dc09575adc13b3971a19",
+      "size_bytes": 191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABCD_pca63_f100/validation_results.json",
+      "sha256": "0b66a00e7aea02cc39288c9bf47853a7f41c047499602c373fc568735b35cd0f",
+      "size_bytes": 72953
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABE_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "2d92381cdd1b426effcca1996df70b2c0856bdec1cd965494fc047c2dbfcdaf7",
+      "size_bytes": 1587119
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABE_f100/config.json",
+      "sha256": "c54ac81023dd41eb5a2787af9349ee2d9ee814f5b8649937718872b47b1dea59",
+      "size_bytes": 1543
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABE_f100/experiment_metadata.json",
+      "sha256": "39a4376ba3967f92ebc02105913d755f716fb28b14b224eb83e5cb489fa22c89",
+      "size_bytes": 2017
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABE_f100/training_history.json",
+      "sha256": "db20f4f51ad71ad1d2dbe9b700a83c32e08c460ab7f0ca9e6e1c32a43c133e23",
+      "size_bytes": 190
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABE_f100/validation_results.json",
+      "sha256": "5b5bac04612a8daab675b47d5fd8d5678d33dc257634049cacca42b68fbc6ced",
+      "size_bytes": 73971
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABE_pca45_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "cab2d4ce0029896eee7069f0ff6cb4525a294d4cd3e562b92b0b685bd997f5fc",
+      "size_bytes": 1590319
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABE_pca45_f100/config.json",
+      "sha256": "246a45640954dcda61fd5350d57524cd44ce30bafba031939ae4c5e1c3875575",
+      "size_bytes": 1627
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABE_pca45_f100/experiment_metadata.json",
+      "sha256": "e571a05e05f8dcd7f483119b14ed641b1884fb33a1f1caf9936d5e8f6ca7211e",
+      "size_bytes": 2053
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABE_pca45_f100/training_history.json",
+      "sha256": "6c98f2fda60cc5290bb9537e224a31d9e88285541eb73678dd31f5fed76f35e3",
+      "size_bytes": 191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABE_pca45_f100/validation_results.json",
+      "sha256": "b00f400137375f71f69bbc0e44e73a32f3e7d7f347b8c35e62c01ed1dca42346",
+      "size_bytes": 72656
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABE_pca67_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "0f4b226c1bde9a8e35a86263390792037cec72f752433299bad1d51422554d9d",
+      "size_bytes": 1626799
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABE_pca67_f100/config.json",
+      "sha256": "328e94356362365175a9b469f4dcb54e728f29f568ca5e62bb79ec568ea9b3a9",
+      "size_bytes": 1627
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABE_pca67_f100/experiment_metadata.json",
+      "sha256": "442fa09bad2d1e880468d862f1a235a1350d763efe73624f4d89b61fd33f1850",
+      "size_bytes": 2053
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABE_pca67_f100/training_history.json",
+      "sha256": "2a462eff3773d9e90c6af946d54bf13236ec73807556cb838c4cf7b72ef07ea1",
+      "size_bytes": 190
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_ABE_pca67_f100/validation_results.json",
+      "sha256": "58fa48a23c91453d6834de74dd9fa7803e4c1e3017ad67b1c56d73826e0ad1b5",
+      "size_bytes": 73051
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_AB_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "41cb7d84a04b5b5d669c737a0823fd81da8739c567dfe63c1b60a606d1b8c66f",
+      "size_bytes": 1513903
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_AB_f100/config.json",
+      "sha256": "edf7ba7c8f79f6c221c078b37cfb21c205937e2e983d9757094adf20ebd2195b",
+      "size_bytes": 1525
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_AB_f100/experiment_metadata.json",
+      "sha256": "c3e8af508660294f862dcd8c512280bafa47669996ba00916fd7077041a4cd5e",
+      "size_bytes": 2008
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_AB_f100/training_history.json",
+      "sha256": "315365bb719c187578649b385bb67e6f32091c1ff086ec2bd78c282abab97b09",
+      "size_bytes": 191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_AB_f100/validation_results.json",
+      "sha256": "774e3a4bbe81176606b90e62688bcc28c933fca54e804441cad33a47af5e19a3",
+      "size_bytes": 73523
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_AB_pca32_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "5ead53328eb79a8b86b6e10b80b56d31d51004dd970b1da80ae21d4dd4c0d669",
+      "size_bytes": 1530735
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_AB_pca32_f100/config.json",
+      "sha256": "cb9b0bc5c1154442b7261acab8d4ed6ce37a8f69f8643ed1194901928b7edd0d",
+      "size_bytes": 1612
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_AB_pca32_f100/experiment_metadata.json",
+      "sha256": "1bb607e54b083daf26a3a59be2a7b2b902e424cb578935d64f877e8ea596cc7e",
+      "size_bytes": 2045
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_AB_pca32_f100/training_history.json",
+      "sha256": "50d507d2e98d9b83ae8862efd9c2cfa12f3c1e979da3c46aee9cea4c9536a7a1",
+      "size_bytes": 191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_AB_pca32_f100/validation_results.json",
+      "sha256": "31ff7ba96361d557f8b01d0f0e362a777f0fb12a4a0ff2e7585d0102f149a111",
+      "size_bytes": 72576
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_AB_pca48_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "0b6178dee342b0493660a8ce499b4df919c112b2c006d04c56118ceec920158d",
+      "size_bytes": 1530671
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_AB_pca48_f100/config.json",
+      "sha256": "53469fa10c1a8f2df5da970e4f25765994768774d1ab92c7a5ef0a30b0edbea3",
+      "size_bytes": 1612
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_AB_pca48_f100/experiment_metadata.json",
+      "sha256": "55bceb52fdd4ed25b7a882090e6b02eec4229a8e5e9f48ef5026b741f27d7025",
+      "size_bytes": 2043
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_AB_pca48_f100/training_history.json",
+      "sha256": "f565151f09999c1788c1ad2294303054d7badc2298d36d49fd0805b4ef01c25f",
+      "size_bytes": 190
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_AB_pca48_f100/validation_results.json",
+      "sha256": "139ce1fc3c5adc67ae16ddb653ecd9531d9d80fa019ad43f9a1653f6a6e99017",
+      "size_bytes": 72780
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_A_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "df483f5131821c615529e8c530b2d2473e8bf1f1f1f91d9d6d108e179fa97414",
+      "size_bytes": 1483439
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_A_f100/config.json",
+      "sha256": "0b3a6dcd6c4ab28e36af426fd92fe87506267f94c52cdcb6ec9c292fcbe85585",
+      "size_bytes": 1521
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_A_f100/experiment_metadata.json",
+      "sha256": "3d018a5368ecae60ce1813d7a51ff99885085c2905e659b84a7de79fc9f7b3fd",
+      "size_bytes": 1999
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_A_f100/training_history.json",
+      "sha256": "f8e3278ea6c900d10f3718ef57ad62c07098a7c764317be2a3be1a82aac0c540",
+      "size_bytes": 191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_A_f100/validation_results.json",
+      "sha256": "f03221186726581658e0dde4e0d241d1f26562e90a7209edf862d2c551f6985a",
+      "size_bytes": 72914
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_A_pca17_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "d5e0b9693d2eac123954987cb46c3015f148eccc43cb5c102a0091604df3637b",
+      "size_bytes": 1449967
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_A_pca17_f100/config.json",
+      "sha256": "95169df1550805a9cab5c964994916560b909e132d93625012212078fe06e411",
+      "size_bytes": 1597
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_A_pca17_f100/experiment_metadata.json",
+      "sha256": "216a8ead48d0c71604214ab68100bc9653e0d41f0917bb90b5be7510436651a4",
+      "size_bytes": 2035
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_A_pca17_f100/training_history.json",
+      "sha256": "2dfd94cd237f0a254819603924d728cf6d45a67bd34b24af45fb23f527508e35",
+      "size_bytes": 190
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_A_pca17_f100/validation_results.json",
+      "sha256": "0a7bd8b44b8f81ec87c2f32aa92d1e90bfa6543e515f581de916e3754b10be8d",
+      "size_bytes": 72364
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_A_pca25_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "138ed2ccc09a7098cf16b413672c0e069edf135c6af8da8c53cb3f8beb85a66d",
+      "size_bytes": 1430575
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_A_pca25_f100/config.json",
+      "sha256": "49100a1505e348576858f5118ac2231aadf613f0d47bc715b282872feb820027",
+      "size_bytes": 1597
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_A_pca25_f100/experiment_metadata.json",
+      "sha256": "bbb6dc1619fd17254f9103b3fc1d307e9187165fec742f6752f70bf684509283",
+      "size_bytes": 2036
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_A_pca25_f100/training_history.json",
+      "sha256": "3bddfbf41991d5ac851b2508437de896e6e6910fe89b739d8d70f5b955dbdc2e",
+      "size_bytes": 191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_A_pca25_f100/validation_results.json",
+      "sha256": "b1aa5891f587551ca394dc1d279e7588b080b06e0adc1ff7f2b3c83fd9ae8468",
+      "size_bytes": 72464
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_B_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "31912a1275125e5c7849f2205a4bf37176d510beef80bf979582f8fdcf487a49",
+      "size_bytes": 1553263
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_B_f100/config.json",
+      "sha256": "2672b61a4c8aa5bed9be9cb9e47567dcf34984b98c916b33b99b1548493ff7b5",
+      "size_bytes": 1518
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_B_f100/experiment_metadata.json",
+      "sha256": "a28a3204924212f58fff813e707de7c49e08bed87ea0cbe393dd5751759a19c0",
+      "size_bytes": 1999
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_B_f100/training_history.json",
+      "sha256": "bc87b65a43c68ce578000228c4defab2e7fd6b41a2ddc91ec3e0f45947b0efef",
+      "size_bytes": 191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_B_f100/validation_results.json",
+      "sha256": "c2f36f6a6c5270e73d4929897ff8c234b11ec8e7ebb94b44571f0652b2e09950",
+      "size_bytes": 72474
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_B_pca15_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "ab5659007160b3cb61b636ab95ef0816c6a82f99760f57d2ebf9da0f4c45daa1",
+      "size_bytes": 1619695
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_B_pca15_f100/config.json",
+      "sha256": "a5ff48bbaa8c26e518a54feb2105c22f743a2ed327cb943ce68b153f7ab9bd30",
+      "size_bytes": 1597
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_B_pca15_f100/experiment_metadata.json",
+      "sha256": "d8b12734f8fc3edff98b716ae540cb10dbe236298751d088145da3f29c684dd7",
+      "size_bytes": 2036
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_B_pca15_f100/training_history.json",
+      "sha256": "13a52ee7eb9dc6799b63dfac9ae4f0566e04782c903f84ea6d4f07df319b9e8e",
+      "size_bytes": 189
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_B_pca15_f100/validation_results.json",
+      "sha256": "c84eb2734f5461a2559b462423188b6cc5d7e375f4102f6d9e8eef9c6a94d71f",
+      "size_bytes": 72289
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_B_pca22_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "94157941514e9e298943eeda1183ae1a9eb35c63d7cd75d041b69fb09c65a061",
+      "size_bytes": 1635311
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_B_pca22_f100/config.json",
+      "sha256": "590a78579eea2a4e4a979632e59fa5a517c5005b7240e315a1d27075dac6d607",
+      "size_bytes": 1597
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_B_pca22_f100/experiment_metadata.json",
+      "sha256": "ad4347403ef8ae5d8caaa532497a98beba016756fa143a7d54c027cd5721f6d4",
+      "size_bytes": 2035
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_B_pca22_f100/training_history.json",
+      "sha256": "b1121674a93fff9281aca2a59ebb3a66785e7f34a136d79329a4ce2e57ad3599",
+      "size_bytes": 190
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_B_pca22_f100/validation_results.json",
+      "sha256": "7593fd264e0c80ddf199d696778fec77177dfae61f6fb66eb1d1614c5d0999ee",
+      "size_bytes": 72247
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_C_LBP_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "2f27d8e7b86b9baf620562875a2ce9b3fa32b1b668474550d7734fceda1b9501",
+      "size_bytes": 1558575
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_C_LBP_f100/config.json",
+      "sha256": "3c6c4d8b7ac5f8d3456e0475e60d5f23bd0f1474ffb9295384e52954051cb8e7",
+      "size_bytes": 1537
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_C_LBP_f100/experiment_metadata.json",
+      "sha256": "7ce06a932869da8d48ddbdf1e9aa523e93bacb336a2fdae2fecb566690b28256",
+      "size_bytes": 2028
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_C_LBP_f100/training_history.json",
+      "sha256": "fa83d4367a9269c16c82e1e79345847262a0f4f3a46414c2bc4625941931cd78",
+      "size_bytes": 191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_C_LBP_f100/validation_results.json",
+      "sha256": "fed5b05074f2c40618bf4d030090fdbddf1caaa6dac1ed3a3766d366f38704b4",
+      "size_bytes": 72372
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_C_LBP_pca12_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "d2badbef22678492fec8bd23fda1200fe41e477dcd6ead131443bafe0ce6c7e5",
+      "size_bytes": 1612783
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_C_LBP_pca12_f100/config.json",
+      "sha256": "941fb82d23562a82875252af3ed31e57afd43c23340f98dd4045a09dc8f85870",
+      "size_bytes": 1617
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_C_LBP_pca12_f100/experiment_metadata.json",
+      "sha256": "954c0af475688b4c8814962cafe1543d3f005f0e844e0d69edcdd2902ec6988f",
+      "size_bytes": 2065
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_C_LBP_pca12_f100/training_history.json",
+      "sha256": "dbb4b17e07ddb43e7293f5c6b52e443887fd66c0181f8557a86a1641526d42ea",
+      "size_bytes": 191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_C_LBP_pca12_f100/validation_results.json",
+      "sha256": "d884e25307120e3df95b1e68f599b7f7ed19364c1d35d01c3bad5c1c52c93e58",
+      "size_bytes": 72215
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_C_LBP_pca8_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "97befc893d5f45456ae70caa74cf1e7912e4f7428d0cd5ae307bad21e47cc817",
+      "size_bytes": 1581103
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_C_LBP_pca8_f100/config.json",
+      "sha256": "b64dc02b8a1e01eb66891e87e6a5449e739fcade763bb53ae229cc064b39f9bc",
+      "size_bytes": 1612
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_C_LBP_pca8_f100/experiment_metadata.json",
+      "sha256": "9da3a0ae12c89acd974e03d204c2f5c8ca764b4237bb3365a9a9b119b3668e35",
+      "size_bytes": 2058
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_C_LBP_pca8_f100/training_history.json",
+      "sha256": "493398f41f108cfc335b422c5367def439265e752775617884052901b52529bd",
+      "size_bytes": 191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_C_LBP_pca8_f100/validation_results.json",
+      "sha256": "2fb33b8343b0cc01086e21a14580f3f70cddc6dcf287f393c28cf6427bb2a6af",
+      "size_bytes": 72089
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_D_MFR_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "b9fcd5c14f31251f85944c53d67fa5d6f52a2644e60ef740176d6a6448f0e000",
+      "size_bytes": 956911
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_D_MFR_f100/config.json",
+      "sha256": "841db4352642627736a6ed03a68a3a8f2036e8520e64aa1d87550e8d605f0fec",
+      "size_bytes": 1539
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_D_MFR_f100/experiment_metadata.json",
+      "sha256": "34886b0592e9358329009975968c1af58e065f460197169a74b8cc063fe65c88",
+      "size_bytes": 2028
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_D_MFR_f100/training_history.json",
+      "sha256": "9e6972328a8ea51d698f421e39c5cbf69f94493269e337b3b9377de6bf8f79ce",
+      "size_bytes": 191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_D_MFR_f100/validation_results.json",
+      "sha256": "934235eff65fdc4d0e2793d8e4a8cceec4110b26e7afb17ea2490785cdda0cfb",
+      "size_bytes": 72107
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_D_MFR_pca2_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "07c9f4db1e9b4bdb499b521fd304a6664d66888d18185f000874477686e43bdc",
+      "size_bytes": 554479
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_D_MFR_pca2_f100/config.json",
+      "sha256": "2fe821a586d38eb77ed0f8a20f8771d6d7c8fe1b0544f7b4711f0793b81db81b",
+      "size_bytes": 1611
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_D_MFR_pca2_f100/experiment_metadata.json",
+      "sha256": "7668acf93edf12ea262d728cec8d324881d6fc8078d93cf3faeafe6f24d60736",
+      "size_bytes": 2042
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_D_MFR_pca2_f100/training_history.json",
+      "sha256": "f54abf2b7d35186b5b8df27b178971ac2ca4eea555f4d231c002369ec9b21591",
+      "size_bytes": 189
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_D_MFR_pca2_f100/validation_results.json",
+      "sha256": "7c7291f3e2f105036489c2067fa9970dbba1e1c3e6eb6d7e8aaee285925e026b",
+      "size_bytes": 71982
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_D_MFR_pca3_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "890577fe3c97dac703054fbba775a0a645e3654c3f66205c2766352c6eddd0f8",
+      "size_bytes": 1085615
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_D_MFR_pca3_f100/config.json",
+      "sha256": "6229d1e0a6b96f0d205784543930ab3c1a70988f0968493f368a35ea0a17225c",
+      "size_bytes": 1611
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_D_MFR_pca3_f100/experiment_metadata.json",
+      "sha256": "258ecc4f05481b28972e92d0cc1141975a15dcc864538a6a644a0c70de1ead6b",
+      "size_bytes": 2058
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_D_MFR_pca3_f100/training_history.json",
+      "sha256": "76621d767d700319a3c566e9e58b7c23c551d164d444bdcb1b0b819a0bcb4673",
+      "size_bytes": 191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_D_MFR_pca3_f100/validation_results.json",
+      "sha256": "af0413e635547ba5045f125748d4dc04dce1d888bee85495eb472f6be91fdee7",
+      "size_bytes": 71963
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_E_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "89d2d00057da9c3338b509d708f340451b68f0c5e50df0b874fc78fe629ea885",
+      "size_bytes": 1625327
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_E_f100/config.json",
+      "sha256": "b9071b4e192616d011ca7fc4f302a90a23cf0f44eed5f38bdcf4dfc4315b6712",
+      "size_bytes": 1517
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_E_f100/experiment_metadata.json",
+      "sha256": "e58a9fa8c4f0af8d2a591530eff32aa8dc388fce0945b639d666d9d90a52ddac",
+      "size_bytes": 1998
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_E_f100/training_history.json",
+      "sha256": "c032323c33fc0769c633b1c2db1b629861eee5646ab8286e408dfc302aca0fcf",
+      "size_bytes": 188
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_E_f100/validation_results.json",
+      "sha256": "9564c645c94f4dd21839ad523be1c418d3800da057d74d4a639bf184f63d66ad",
+      "size_bytes": 72627
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_E_pca13_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "132a77e3167f9ca82ca1976fd8f2d3d54e65fd80ead8cdc757f871284a71799c",
+      "size_bytes": 1640175
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_E_pca13_f100/config.json",
+      "sha256": "2803e706a3d608992a0925015e8c4ae9e47085b6ecb90bdb37a65855ed0848b1",
+      "size_bytes": 1597
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_E_pca13_f100/experiment_metadata.json",
+      "sha256": "b9190911402d61c6579ae0a6652036c1093a953e4817f6c7a42a5c3f15d9265c",
+      "size_bytes": 2036
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_E_pca13_f100/training_history.json",
+      "sha256": "7000537f2740eaca148a1de7b15fa081a33e03353cf22d7b7a3c2afea1f42387",
+      "size_bytes": 191
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_E_pca13_f100/validation_results.json",
+      "sha256": "6b781535c4a6e1f31da9da376f96ab3e23da029c491580779f529180555d6e37",
+      "size_bytes": 72170
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_E_pca19_f100/checkpoints/best_checkpoint.pt",
+      "sha256": "4f86cdb32f0678e72e41df377393a15d5b4ab6c6c2572becea5ff96ab053dc98",
+      "size_bytes": 1663087
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_E_pca19_f100/config.json",
+      "sha256": "0beb66808bf88c76e57d4ab0c866f4ee5e20b5011212b47a3f237063697a17ad",
+      "size_bytes": 1597
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_E_pca19_f100/experiment_metadata.json",
+      "sha256": "0d833651fa5bc8223044cf0bfa2df3b2445cf8bc7a75969c0e2e84dc4572ed0f",
+      "size_bytes": 2037
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_E_pca19_f100/training_history.json",
+      "sha256": "f7bc3718d6d5fc9af5b79fdb0739b29f676dce7023da8dab86a9741418359ea4",
+      "size_bytes": 190
+    },
+    {
+      "path": "outputs/forensic_matrix_phase6_v1/forensic_xgb_default_branch_E_pca19_f100/validation_results.json",
+      "sha256": "53f7b2f9cd8f86ee9ebfa3d75619efbf9a861c32bea297e6e52ccfdf25757702",
+      "size_bytes": 72266
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_catboost_default_b111_r256_f100/metrics.json",
+      "sha256": "12ad7890ef9249e3bcc8749840a5133cb70bc915fe4d5b48fd11ff009710ee87",
+      "size_bytes": 8134
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_catboost_default_b111_r256_f50/metrics.json",
+      "sha256": "c709ec8c33f8f8469b6e5e286b7b655fb1cdb8bc01f3f276e44b68ae899edf0f",
+      "size_bytes": 7818
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_catboost_default_b111_r256_f75/metrics.json",
+      "sha256": "3fb78c2209f3536e956d2c6bc496860baac4ddf840006046b8d9a6e6977ff031",
+      "size_bytes": 8071
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_catboost_default_b16_r256_f100/metrics.json",
+      "sha256": "f7eb0b55fc39fb2695ea05fbf5f2fd3829abeed6b2a0e4c883e054da3c7eaf43",
+      "size_bytes": 8081
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_catboost_default_b32_r256_f100/metrics.json",
+      "sha256": "b1abd3a0b9ba1f6b9ca4c064f9ceb61a28297f08cb3ace6c56db6117192cf683",
+      "size_bytes": 8075
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_catboost_default_b64_r256_f100/metrics.json",
+      "sha256": "5ef6dadcaf46bc65f6a0e469b0885f0af3945dab2f42db6fa021cb9cd93c2612",
+      "size_bytes": 7891
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_catboost_default_b8_r256_f100/metrics.json",
+      "sha256": "44d09d3bbf29b76b96ba0b3abb3a04b3ee0067e4fec0504293e4c76e3047e28a",
+      "size_bytes": 8034
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_b111_pca55_r256_f100/metrics.json",
+      "sha256": "da4ce7a6b69b6bbe8df63f99393143bc0785a263946d7faa15e76c07269f370b",
+      "size_bytes": 8169
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_b111_pca83_r256_f100/metrics.json",
+      "sha256": "80b77324022b1604a37bc4f54a518df93e67ac5490c4a2f74d4f4f16b3ec7474",
+      "size_bytes": 8043
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_b111_r256_f100/metrics.json",
+      "sha256": "dd4b19eaa3cc37246d67c5297998a6201b1964ec36cc8a5dadd8c17646772dae",
+      "size_bytes": 8077
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_b111_r256_f50/metrics.json",
+      "sha256": "27025477d7b592675f663aa7c22e24cecf4aac191b12a8547f13530872e569d2",
+      "size_bytes": 8146
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_b111_r256_f75/metrics.json",
+      "sha256": "1b9600f89cf2e2b6892841046bf1e9d756cfe63d94b9dbf08ce33023cac34b31",
+      "size_bytes": 8065
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_b16_r256_f100/metrics.json",
+      "sha256": "efc01ad789692d3057917870524ae865c6e047d55bb0c2a9dbecc6fb4b747b43",
+      "size_bytes": 7924
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_b32_r256_f100/metrics.json",
+      "sha256": "40fdb5bc710f59fdfefabe61a2d4cc4eb497f025c12222f284e9e170ae732fe7",
+      "size_bytes": 8036
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_b64_r256_f100/metrics.json",
+      "sha256": "f39ae95bc34053464b4b07420f05b973e878ff9f048e224ced05c2b21ff39ec1",
+      "size_bytes": 8106
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_b8_r256_f100/metrics.json",
+      "sha256": "a4467922256c592efbe81b81dde910bbd9304b3cf5795270f96e198d757d1ee6",
+      "size_bytes": 8092
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_ABCD_f100/metrics.json",
+      "sha256": "1f0ce0e066dee0740a1e1014c341443293950a4bc3f7635d8292cd8adf7560fa",
+      "size_bytes": 8166
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_ABCD_pca42_f100/metrics.json",
+      "sha256": "5770c241cbd682ddb03d3ca5e97c86bafcdd4082dd25608540090a704beaac32",
+      "size_bytes": 8201
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_ABCD_pca63_f100/metrics.json",
+      "sha256": "fcb958742396b02874c50db2ae7df463881e28aaaeacfc410492dcea66d2fb8c",
+      "size_bytes": 8190
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_ABE_f100/metrics.json",
+      "sha256": "d13f33e0251a0c4a133b773e5caf84311c9138f2907db943a5df957d1415b2e9",
+      "size_bytes": 8144
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_ABE_pca45_f100/metrics.json",
+      "sha256": "518a5ef568ff27fe9b0da51005ce370d7de8bb3cb59faae54e6feba6bbd68398",
+      "size_bytes": 8184
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_ABE_pca67_f100/metrics.json",
+      "sha256": "81a93e6217f796c3f4086cce269394311f4f186a5517995f9fd65d222843764b",
+      "size_bytes": 8247
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_AB_f100/metrics.json",
+      "sha256": "fa609db9c581d20b9dcf8f36f052cd653f91f27b6d291a28d154e6b1bee2aae8",
+      "size_bytes": 8078
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_AB_pca32_f100/metrics.json",
+      "sha256": "8c186b43350920f131041a1cbef82db65bad90333adfc89706e4c27601e111e9",
+      "size_bytes": 8183
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_AB_pca48_f100/metrics.json",
+      "sha256": "274150ead0cb5f511da9d56564670707a0edc21e9de62ad81c5f98fa07ddbc09",
+      "size_bytes": 7905
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_A_f100/metrics.json",
+      "sha256": "08de175d6329cc7a26842bee7416966bbc2626a90f0d6260f8527614f84d258d",
+      "size_bytes": 7999
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_A_pca17_f100/metrics.json",
+      "sha256": "db0761ef54a76a6fb181f51a6a01ae5744dcdd2b22bb89bdaa67c87116807a68",
+      "size_bytes": 8185
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_A_pca25_f100/metrics.json",
+      "sha256": "bb98b25dd487a2b43133b450b8545754badadea37243cdb4a51fb45a2b995f83",
+      "size_bytes": 7991
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_B_f100/metrics.json",
+      "sha256": "377d9fd4186785af8b765c852edfe64182a971af1c2713dfb7c0b308cee395d9",
+      "size_bytes": 8152
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_B_pca15_f100/metrics.json",
+      "sha256": "5e7015e614c65a6a1d0f15b1128e4832e548de0f2b49eebe06a8dc4f495cdbb5",
+      "size_bytes": 8231
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_B_pca22_f100/metrics.json",
+      "sha256": "8c3316ed9c0ca8ae1e97d141cdbae480c94aa73ca441fa7c51aafc4cfec9400c",
+      "size_bytes": 8095
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_C_LBP_f100/metrics.json",
+      "sha256": "e40620480e5884ea468f6690894fbcca7ef1658866fa5f3b2f253560514e53d8",
+      "size_bytes": 8156
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_C_LBP_pca12_f100/metrics.json",
+      "sha256": "1aa5b1920f09f072043dd707ec37561257c615c430386eeda250a2154c6ef6d6",
+      "size_bytes": 8162
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_C_LBP_pca8_f100/metrics.json",
+      "sha256": "643a41549363eb9412966fe87826a86f46a067cc55aa3d957a363a5d4329c7da",
+      "size_bytes": 7930
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_D_MFR_f100/metrics.json",
+      "sha256": "2bd8fdac69112e580819c4f22e4cd29730c417c75151d4eea93191e7c4e7bf2f",
+      "size_bytes": 8177
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_D_MFR_pca2_f100/metrics.json",
+      "sha256": "9e2029bef37b7732570e675959add620721e792388471a677976d1a89c8d37db",
+      "size_bytes": 8048
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_D_MFR_pca3_f100/metrics.json",
+      "sha256": "6b97e44a89ca0c22eee17f121a525a0a493cfc1f289663fa50c0875180c53bc5",
+      "size_bytes": 8002
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_E_f100/metrics.json",
+      "sha256": "2534a512d364ffe0d48b26d5e8ec76cd08071b9e02db6f76a7078b03a13cde37",
+      "size_bytes": 8192
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_E_pca13_f100/metrics.json",
+      "sha256": "25f1127decb9b71b79ee6a866bbcfdadd2012f628a16bf7d7c544895515f4d6a",
+      "size_bytes": 8085
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_logreg_default_branch_E_pca19_f100/metrics.json",
+      "sha256": "817ddf54dff3b39deca70f78f6379db31d9d52187eb7481c9f4dad639ed5be70",
+      "size_bytes": 7936
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_mlp_large_b111_r256_f100/metrics.json",
+      "sha256": "fbfd548690170faa13c625859787209fc6de06efe93887f61791be7b4eefa71c",
+      "size_bytes": 7826
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_mlp_small_b111_r256_f100/metrics.json",
+      "sha256": "d9b070248a6185fa8f502939cf2a733980c4552467a2502744729be145b6b0c8",
+      "size_bytes": 7949
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_b111_pca55_r256_f100/metrics.json",
+      "sha256": "efcb33a6e47298a45e89b3f5eae3bb195bd393aed543a3d506b63442fea0fb9c",
+      "size_bytes": 7980
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_b111_pca83_r256_f100/metrics.json",
+      "sha256": "e3b28b44bd84d45f0d1400ce28c6f53733d364d89a43aeed5995596d1a5981f8",
+      "size_bytes": 8082
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_b111_r256_f100/metrics.json",
+      "sha256": "35ff3b157c5909a5ae2504cc09593f4b318a81b1774f5cb044f1cad7825aea02",
+      "size_bytes": 7677
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_b111_r256_f50/metrics.json",
+      "sha256": "05e9e4baef9583778ef8f2e10533403d7c2e54cad4ed555cc11eea7544941b10",
+      "size_bytes": 7813
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_b111_r256_f75/metrics.json",
+      "sha256": "3aaf59a0fc9894a8bd3b2d05268aba302e97da1a34b1740566ab884ae5a36ffb",
+      "size_bytes": 7793
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_b16_r256_f100/metrics.json",
+      "sha256": "3648d8f7609105bd70f444e142c210c6cdaba99a588c79170b92c52ef14b46a0",
+      "size_bytes": 7955
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_b32_r256_f100/metrics.json",
+      "sha256": "1ec2aa1058190dc8a415e1e1bc2de86b2773c0234434b67717214c89d3c1a372",
+      "size_bytes": 7939
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_b64_r256_f100/metrics.json",
+      "sha256": "b88e90b225c2bbf25673bd7a1ef70f50dc0347eba19e41ce75dde4393b89721e",
+      "size_bytes": 7834
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_b8_r256_f100/metrics.json",
+      "sha256": "42aecbbcc900adff66cebc07d336ae565081193a46e5665ef6629e18f5a4aee4",
+      "size_bytes": 7699
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_ABCD_f100/metrics.json",
+      "sha256": "99d3cf6867af8ab2e6bf77a99e0766f22f021456406c7c4f777a882f75ec37fa",
+      "size_bytes": 7859
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_ABCD_pca42_f100/metrics.json",
+      "sha256": "d9c51ccfa3060694817ce54e41ef0efb4bc692a521242e2f29555f60bff24038",
+      "size_bytes": 8048
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_ABCD_pca63_f100/metrics.json",
+      "sha256": "b67492ec1692a6b1eb1705e68055a1f5708badacfe6ec7656435374f98b1f776",
+      "size_bytes": 8002
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_ABE_f100/metrics.json",
+      "sha256": "1452cfec63ab5dea91cc43a4d64904a5341a5dda7f9b78360e477d4891e76cf3",
+      "size_bytes": 7943
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_ABE_pca45_f100/metrics.json",
+      "sha256": "0d48ab5c5b2d046b15e762e25120a2c4dcfbad2aae9739a0fb3d116fa448d294",
+      "size_bytes": 7737
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_ABE_pca67_f100/metrics.json",
+      "sha256": "99aae7d630adfc5b93143bcd4c739b971870cdd19a1df8c81aae74d01716f434",
+      "size_bytes": 7939
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_AB_f100/metrics.json",
+      "sha256": "fa11dd0e9e156a0363c2bdb54f9c49a0e6887dc5fa3540a91c5ef1e7605d0548",
+      "size_bytes": 8015
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_AB_pca32_f100/metrics.json",
+      "sha256": "8cecf5b929111d589d28db08e44801a098dea7d57b158be988a4fc50703da934",
+      "size_bytes": 7996
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_AB_pca48_f100/metrics.json",
+      "sha256": "ff63b22d1ca2395d63873ca1069a274aa33f9098dbd0b160306958803b200af6",
+      "size_bytes": 8023
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_A_f100/metrics.json",
+      "sha256": "d807281407e2bfeca3134ae72ae37d25d8cefc806070d30cb033714159e97291",
+      "size_bytes": 7883
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_A_pca17_f100/metrics.json",
+      "sha256": "6185d1b6b29d0d7f4d3b26e2e20c94422c6d9aeea041dbd3570acb8e78523ca4",
+      "size_bytes": 7961
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_A_pca25_f100/metrics.json",
+      "sha256": "8fce853a2a1ff74283eebde04491c663e7397323d1a0357af0894cfe8793e1b7",
+      "size_bytes": 8044
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_B_f100/metrics.json",
+      "sha256": "48a38f5782331795ebc5ee8bdf3b1b69fb2aef43be88ba494d4674aed83afd23",
+      "size_bytes": 8022
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_B_pca15_f100/metrics.json",
+      "sha256": "494c3764054011159e4c64460a53fb24a755d51f45a26bfee0a02fedb51ce4c1",
+      "size_bytes": 8073
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_B_pca22_f100/metrics.json",
+      "sha256": "3ba57dba516eb4dcfcea54391863da331bb16f157898640429a11d3bc956ce9e",
+      "size_bytes": 8017
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_C_LBP_f100/metrics.json",
+      "sha256": "661f83c9a806bcfb102ab0572a3ef7d77513cf90c3e3031996d8b3ee4c520855",
+      "size_bytes": 7879
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_C_LBP_pca12_f100/metrics.json",
+      "sha256": "6a2b6f9d172857e85469cbcce995c2b840f9d082c5ad9e487c9545b3974bb2ec",
+      "size_bytes": 7951
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_C_LBP_pca8_f100/metrics.json",
+      "sha256": "9b7c9a94d34fa2c9bdc95be22923bc8d80f85fda3d127d619fd1d0737cb17914",
+      "size_bytes": 8115
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_D_MFR_f100/metrics.json",
+      "sha256": "189cb8a7569f86a7905c7a421fd65c9aea0bb9faf4f94703f485c3d01029cff6",
+      "size_bytes": 8043
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_D_MFR_pca2_f100/metrics.json",
+      "sha256": "63dfcb2888c4f98a3389e8a2ea54e94f4972203fdc11d04752fe199fc2e79f37",
+      "size_bytes": 8056
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_D_MFR_pca3_f100/metrics.json",
+      "sha256": "b4950285352a5d225eb13224fa8831762cb7874dcb6d9cd6c3b68143db5eb4d5",
+      "size_bytes": 8006
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_E_f100/metrics.json",
+      "sha256": "ecf52fa0f22a8bb7bc2be6ac6920f26d9549b052ecd9111411f995afba0c5284",
+      "size_bytes": 7980
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_E_pca13_f100/metrics.json",
+      "sha256": "8cde84d3332c7ab41868e804e6939228b79e628fe671da3eb2f5265c27ab8275",
+      "size_bytes": 7982
+    },
+    {
+      "path": "outputs/phase7_test_evaluation_v1/per_experiment/forensic_xgb_default_branch_E_pca19_f100/metrics.json",
+      "sha256": "a307a88141a9379efc77b65a75b199662b186fbe6ac1ea51e912e42cc9488810",
+      "size_bytes": 7917
+    },
+    {
+      "path": "outputs/phase8_train_performance_v1/train_results.csv",
+      "sha256": "f08bfb9ae5dfbdd22d091b8eb188f462d3617364efa131ecd051191f5bb29915",
+      "size_bytes": 1318
+    }
+  ]
+}

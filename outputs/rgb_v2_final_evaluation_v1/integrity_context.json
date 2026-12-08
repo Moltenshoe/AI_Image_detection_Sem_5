@@ -1,0 +1,91 @@
+{
+  "manifest": {
+    "dir": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/data_integrity/deduplicated_split_v1",
+    "paths": {
+      "train": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/data_integrity/deduplicated_split_v1/train_retained.parquet",
+      "test": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/data_integrity/deduplicated_split_v1/test_retained.parquet"
+    },
+    "manifest_checksums_sha256": {
+      "all_samples.parquet": "d837b7e401e3446355cbf2185b0c2f649ebffbb4727f0aa83118abe83910e8d9",
+      "retained_samples.parquet": "26ad0b6c05ecd6807c0f8bfcdf9d8ef9720a3e5d40477976a0faaa4b98aaae21",
+      "excluded_samples.parquet": "64bea7ddb8a80ef44522922be99c841d1544e3d07bba7d094d8b045364cbd373",
+      "train_retained.parquet": "89543e78890034774d65329388b8d2ee71d64de0a2964fe4dcfad4307a8e7e37",
+      "train_excluded.parquet": "c5f48705dffe1da0d985c5bdcca61213b00961be1f034503acc52d4c205751a7",
+      "validation_retained.parquet": "22c7133ffc02d5e402f9521e0d4f88431a8f92fdd62894e6103f19686d0bcfdd",
+      "validation_excluded.parquet": "4b7428648300054a6908b8030f31ea3348f070731e77d2a343c1f330e8414be4",
+      "test_retained.parquet": "fa85e215e2b64325836777ef8b0dd9f3b683c675fa0f1aff2341b9e66a838a89",
+      "test_excluded.parquet": "02c3119f1923e27931b4a8b678cd85d1b0e73eb16f9397b7784e9405e7c83626",
+      "duplicate_groups.json": "be3210db6f71ae979525679a7b7cd0f496f757cf9edd765f24d680f1f8615c55",
+      "INTEGRITY_REPORT.md": "a7ffdc56f62babedbe6a39b957c2161c51665a81e9dab74780c905aa29a4f208"
+    },
+    "expected_counts": {
+      "train": 41969,
+      "test": 44988
+    }
+  },
+  "raw_source": {
+    "raw_dir": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/data/defactify/data",
+    "files_read": [
+      "train-00000-of-00007.parquet",
+      "train-00001-of-00007.parquet",
+      "train-00002-of-00007.parquet",
+      "train-00003-of-00007.parquet",
+      "train-00004-of-00007.parquet",
+      "train-00005-of-00007.parquet",
+      "train-00006-of-00007.parquet",
+      "test-00000-of-00008.parquet",
+      "test-00001-of-00008.parquet",
+      "test-00002-of-00008.parquet",
+      "test-00003-of-00008.parquet",
+      "test-00004-of-00008.parquet",
+      "test-00005-of-00008.parquet",
+      "test-00006-of-00008.parquet",
+      "test-00007-of-00008.parquet"
+    ],
+    "columns_read": [
+      "Label_A",
+      "Label_B",
+      "Caption"
+    ],
+    "access_mode": "read-only audit of immutable raw Parquet"
+  },
+  "id_overlap": {
+    "image_id_overlap_count": 0,
+    "image_id_overlap_examples": [],
+    "note": "sample_idx is split-local by design and overlaps numerically between splits; image_id is the stable global identity and must not overlap."
+  },
+  "exact_hash_overlap": {
+    "original_bytes_sha256": {
+      "shared_hash_count": 0,
+      "examples": []
+    },
+    "decoded_rgb_sha256": {
+      "shared_hash_count": 0,
+      "examples": []
+    },
+    "canonical_rgb256_sha256": {
+      "shared_hash_count": 0,
+      "examples": []
+    }
+  },
+  "duplicate_group_split_spanning": {
+    "count": 0,
+    "groups": []
+  },
+  "label_verification": {
+    "rows_checked": 86957,
+    "mismatch_count": 0,
+    "mismatches": []
+  },
+  "source_family_overlap": {
+    "family_definition": "exact Caption string from the original dataset metadata (Image.path is a non-informative row-index name; captions are the available original grouping metadata; duplicate_group_id covers exact-hash families)",
+    "train_unique_families": 6948,
+    "test_unique_families": 1500,
+    "shared_family_count": 31,
+    "train_rows_in_shared_families": 240,
+    "test_rows_in_shared_families": 930,
+    "train_rows_in_shared_families_pct": 0.57,
+    "test_rows_in_shared_families_pct": 2.07,
+    "interpretation": "Exact-duplicate removal does NOT separate source-image families: captions (source/prompt families) are shared across the deduplicated train and test manifests. Train/test results are therefore NOT proof of source-family-independent generalization."
+  }
+}

@@ -1,0 +1,302 @@
+[FORENSICS] Preflight OK: device=cpu | threads=4 | avail_ram=9416MB | free_disk=24.4GB | experiments=75
+[1/75] Forensics: forensic_xgb_default_b111_r256_f100
+2026-12-06 22:07:29,543 [INFO] Starting Forensics experiment 'forensic_xgb_default_b111_r256_f100' | arch=xgboost | rep=Full_111 | budget=111 | frac=1.00 | seed=42 | RAM=1043.3 MB
+2026-12-06 22:07:29,859 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=111 | RAM=1193.9 MB
+2026-12-06 22:07:34,220 [INFO] Completed 'forensic_xgb_default_b111_r256_f100' in 4.67s | val_roc_auc=0.9698 | thr=0.8387 | RAM=1342.9 MB
+[2/75] Forensics: forensic_xgb_default_b64_r256_f100
+2026-12-06 22:07:34,371 [INFO] Starting Forensics experiment 'forensic_xgb_default_b64_r256_f100' | arch=xgboost | rep=Full_111 | budget=64 | frac=1.00 | seed=42 | RAM=1329.2 MB
+2026-12-06 22:07:34,649 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=64 | RAM=1393.7 MB
+2026-12-06 22:07:37,840 [INFO] Completed 'forensic_xgb_default_b64_r256_f100' in 3.46s | val_roc_auc=0.9656 | thr=0.8872 | RAM=1370.3 MB
+[3/75] Forensics: forensic_xgb_default_b32_r256_f100
+2026-12-06 22:07:37,990 [INFO] Starting Forensics experiment 'forensic_xgb_default_b32_r256_f100' | arch=xgboost | rep=Full_111 | budget=32 | frac=1.00 | seed=42 | RAM=1370.3 MB
+2026-12-06 22:07:38,267 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=32 | RAM=1410.6 MB
+2026-12-06 22:07:40,766 [INFO] Completed 'forensic_xgb_default_b32_r256_f100' in 2.76s | val_roc_auc=0.9455 | thr=0.8756 | RAM=1376.9 MB
+[4/75] Forensics: forensic_xgb_default_b16_r256_f100
+2026-12-06 22:07:40,914 [INFO] Starting Forensics experiment 'forensic_xgb_default_b16_r256_f100' | arch=xgboost | rep=Full_111 | budget=16 | frac=1.00 | seed=42 | RAM=1376.9 MB
+2026-12-06 22:07:41,187 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=16 | RAM=1418.3 MB
+2026-12-06 22:07:43,434 [INFO] Completed 'forensic_xgb_default_b16_r256_f100' in 2.51s | val_roc_auc=0.8772 | thr=0.8610 | RAM=1384.6 MB
+[5/75] Forensics: forensic_xgb_default_b8_r256_f100
+2026-12-06 22:07:43,581 [INFO] Starting Forensics experiment 'forensic_xgb_default_b8_r256_f100' | arch=xgboost | rep=Full_111 | budget=8 | frac=1.00 | seed=42 | RAM=1384.6 MB
+2026-12-06 22:07:43,854 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=8 | RAM=1427.6 MB
+2026-12-06 22:07:45,977 [INFO] Completed 'forensic_xgb_default_b8_r256_f100' in 2.38s | val_roc_auc=0.7618 | thr=0.7713 | RAM=1385.8 MB
+[6/75] Forensics: forensic_catboost_default_b111_r256_f100
+2026-12-06 22:07:46,139 [INFO] Starting Forensics experiment 'forensic_catboost_default_b111_r256_f100' | arch=catboost | rep=Full_111 | budget=111 | frac=1.00 | seed=42 | RAM=1385.8 MB
+2026-12-06 22:07:46,416 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=111 | RAM=1425.8 MB
+2026-12-06 22:07:52,853 [INFO] Completed 'forensic_catboost_default_b111_r256_f100' in 6.70s | val_roc_auc=0.9668 | thr=0.8247 | RAM=1455.2 MB
+[7/75] Forensics: forensic_catboost_default_b64_r256_f100
+2026-12-06 22:07:53,002 [INFO] Starting Forensics experiment 'forensic_catboost_default_b64_r256_f100' | arch=catboost | rep=Full_111 | budget=64 | frac=1.00 | seed=42 | RAM=1454.8 MB
+2026-12-06 22:07:53,282 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=64 | RAM=1497.8 MB
+2026-12-06 22:07:58,233 [INFO] Completed 'forensic_catboost_default_b64_r256_f100' in 5.22s | val_roc_auc=0.9609 | thr=0.8058 | RAM=1489.4 MB
+[8/75] Forensics: forensic_catboost_default_b32_r256_f100
+2026-12-06 22:07:58,381 [INFO] Starting Forensics experiment 'forensic_catboost_default_b32_r256_f100' | arch=catboost | rep=Full_111 | budget=32 | frac=1.00 | seed=42 | RAM=1486.9 MB
+2026-12-06 22:07:58,655 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=32 | RAM=1527.9 MB
+2026-12-06 22:08:02,749 [INFO] Completed 'forensic_catboost_default_b32_r256_f100' in 4.35s | val_roc_auc=0.9415 | thr=0.8515 | RAM=1498.6 MB
+[9/75] Forensics: forensic_catboost_default_b16_r256_f100
+2026-12-06 22:08:02,903 [INFO] Starting Forensics experiment 'forensic_catboost_default_b16_r256_f100' | arch=catboost | rep=Full_111 | budget=16 | frac=1.00 | seed=42 | RAM=1498.0 MB
+2026-12-06 22:08:03,167 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=16 | RAM=1541.2 MB
+2026-12-06 22:08:06,796 [INFO] Completed 'forensic_catboost_default_b16_r256_f100' in 3.88s | val_roc_auc=0.8755 | thr=0.8175 | RAM=1502.0 MB
+[10/75] Forensics: forensic_catboost_default_b8_r256_f100
+2026-12-06 22:08:06,947 [INFO] Starting Forensics experiment 'forensic_catboost_default_b8_r256_f100' | arch=catboost | rep=Full_111 | budget=8 | frac=1.00 | seed=42 | RAM=1501.1 MB
+2026-12-06 22:08:07,222 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=8 | RAM=1545.0 MB
+2026-12-06 22:08:10,331 [INFO] Completed 'forensic_catboost_default_b8_r256_f100' in 3.38s | val_roc_auc=0.7730 | thr=0.8092 | RAM=1511.9 MB
+[11/75] Forensics: forensic_logreg_default_b111_r256_f100
+2026-12-06 22:08:10,490 [INFO] Starting Forensics experiment 'forensic_logreg_default_b111_r256_f100' | arch=logistic_regression | rep=Full_111 | budget=111 | frac=1.00 | seed=42 | RAM=1511.4 MB
+2026-12-06 22:08:10,774 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=111 | RAM=1544.1 MB
+2026-12-06 22:08:16,050 [INFO] Completed 'forensic_logreg_default_b111_r256_f100' in 5.55s | val_roc_auc=0.9541 | thr=0.8554 | RAM=1502.3 MB
+[12/75] Forensics: forensic_logreg_default_b64_r256_f100
+2026-12-06 22:08:16,202 [INFO] Starting Forensics experiment 'forensic_logreg_default_b64_r256_f100' | arch=logistic_regression | rep=Full_111 | budget=64 | frac=1.00 | seed=42 | RAM=1502.3 MB
+2026-12-06 22:08:16,480 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=64 | RAM=1551.1 MB
+2026-12-06 22:08:19,255 [INFO] Completed 'forensic_logreg_default_b64_r256_f100' in 3.04s | val_roc_auc=0.9240 | thr=0.7606 | RAM=1534.3 MB
+[13/75] Forensics: forensic_logreg_default_b32_r256_f100
+2026-12-06 22:08:19,409 [INFO] Starting Forensics experiment 'forensic_logreg_default_b32_r256_f100' | arch=logistic_regression | rep=Full_111 | budget=32 | frac=1.00 | seed=42 | RAM=1469.2 MB
+2026-12-06 22:08:19,686 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=32 | RAM=1551.3 MB
+2026-12-06 22:08:22,074 [INFO] Completed 'forensic_logreg_default_b32_r256_f100' in 2.65s | val_roc_auc=0.8735 | thr=0.8007 | RAM=1501.9 MB
+[14/75] Forensics: forensic_logreg_default_b16_r256_f100
+2026-12-06 22:08:22,225 [INFO] Starting Forensics experiment 'forensic_logreg_default_b16_r256_f100' | arch=logistic_regression | rep=Full_111 | budget=16 | frac=1.00 | seed=42 | RAM=1501.9 MB
+2026-12-06 22:08:22,490 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=16 | RAM=1544.1 MB
+2026-12-06 22:08:24,528 [INFO] Completed 'forensic_logreg_default_b16_r256_f100' in 2.29s | val_roc_auc=0.8026 | thr=0.8825 | RAM=1502.3 MB
+[15/75] Forensics: forensic_logreg_default_b8_r256_f100
+2026-12-06 22:08:24,673 [INFO] Starting Forensics experiment 'forensic_logreg_default_b8_r256_f100' | arch=logistic_regression | rep=Full_111 | budget=8 | frac=1.00 | seed=42 | RAM=1502.3 MB
+2026-12-06 22:08:24,950 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=8 | RAM=1541.4 MB
+2026-12-06 22:08:26,919 [INFO] Completed 'forensic_logreg_default_b8_r256_f100' in 2.23s | val_roc_auc=0.7217 | thr=0.8090 | RAM=1496.7 MB
+[16/75] Forensics: forensic_mlp_small_b111_r256_f100
+2026-12-06 22:08:27,078 [INFO] Starting Forensics experiment 'forensic_mlp_small_b111_r256_f100' | arch=tiny_mlp | rep=Full_111 | budget=111 | frac=1.00 | seed=42 | RAM=1496.7 MB
+2026-12-06 22:08:27,368 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=111 | RAM=1555.6 MB
+2026-12-06 22:08:47,809 [INFO] Completed 'forensic_mlp_small_b111_r256_f100' in 20.72s | val_roc_auc=0.9910 | thr=0.7945 | RAM=1519.1 MB
+[17/75] Forensics: forensic_mlp_large_b111_r256_f100
+2026-12-06 22:08:47,977 [INFO] Starting Forensics experiment 'forensic_mlp_large_b111_r256_f100' | arch=tiny_mlp | rep=Full_111 | budget=111 | frac=1.00 | seed=42 | RAM=1519.1 MB
+2026-12-06 22:08:48,283 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=111 | RAM=1580.2 MB
+2026-12-06 22:09:17,255 [INFO] Completed 'forensic_mlp_large_b111_r256_f100' in 29.27s | val_roc_auc=0.9940 | thr=0.9156 | RAM=1519.3 MB
+[18/75] Forensics: forensic_xgb_default_branch_A_f100
+2026-12-06 22:09:17,404 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_A_f100' | arch=xgboost | rep=A | budget=None | frac=1.00 | seed=42 | RAM=1519.3 MB
+2026-12-06 22:09:17,642 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=34 | RAM=1545.2 MB
+2026-12-06 22:09:20,343 [INFO] Completed 'forensic_xgb_default_branch_A_f100' in 2.92s | val_roc_auc=0.9068 | thr=0.8046 | RAM=1543.2 MB
+[19/75] Forensics: forensic_logreg_default_branch_A_f100
+2026-12-06 22:09:20,496 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_A_f100' | arch=logistic_regression | rep=A | budget=None | frac=1.00 | seed=42 | RAM=1543.2 MB
+2026-12-06 22:09:20,725 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=34 | RAM=1555.7 MB
+2026-12-06 22:09:22,897 [INFO] Completed 'forensic_logreg_default_branch_A_f100' in 2.39s | val_roc_auc=0.8546 | thr=0.8033 | RAM=1542.2 MB
+[20/75] Forensics: forensic_xgb_default_branch_B_f100
+2026-12-06 22:09:23,059 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_B_f100' | arch=xgboost | rep=B | budget=None | frac=1.00 | seed=42 | RAM=1542.2 MB
+2026-12-06 22:09:23,290 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=30 | RAM=1556.4 MB
+2026-12-06 22:09:25,861 [INFO] Completed 'forensic_xgb_default_branch_B_f100' in 2.79s | val_roc_auc=0.8513 | thr=0.7763 | RAM=1544.4 MB
+[21/75] Forensics: forensic_logreg_default_branch_B_f100
+2026-12-06 22:09:26,025 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_B_f100' | arch=logistic_regression | rep=B | budget=None | frac=1.00 | seed=42 | RAM=1544.4 MB
+2026-12-06 22:09:26,256 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=30 | RAM=1557.1 MB
+2026-12-06 22:09:29,215 [INFO] Completed 'forensic_logreg_default_branch_B_f100' in 3.18s | val_roc_auc=0.7569 | thr=0.8563 | RAM=1543.3 MB
+[22/75] Forensics: forensic_xgb_default_branch_C_LBP_f100
+2026-12-06 22:09:29,362 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_C_LBP_f100' | arch=xgboost | rep=C_LBP | budget=None | frac=1.00 | seed=42 | RAM=1543.3 MB
+2026-12-06 22:09:29,583 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=16 | RAM=1552.2 MB
+2026-12-06 22:09:31,931 [INFO] Completed 'forensic_xgb_default_branch_C_LBP_f100' in 2.55s | val_roc_auc=0.8518 | thr=0.8529 | RAM=1546.4 MB
+[23/75] Forensics: forensic_logreg_default_branch_C_LBP_f100
+2026-12-06 22:09:32,091 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_C_LBP_f100' | arch=logistic_regression | rep=C_LBP | budget=None | frac=1.00 | seed=42 | RAM=1546.4 MB
+2026-12-06 22:09:32,314 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=16 | RAM=1558.4 MB
+2026-12-06 22:09:34,467 [INFO] Completed 'forensic_logreg_default_branch_C_LBP_f100' in 2.36s | val_roc_auc=0.7788 | thr=0.8184 | RAM=1554.2 MB
+[24/75] Forensics: forensic_xgb_default_branch_D_MFR_f100
+2026-12-06 22:09:34,624 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_D_MFR_f100' | arch=xgboost | rep=D_MFR | budget=None | frac=1.00 | seed=42 | RAM=1554.2 MB
+2026-12-06 22:09:34,837 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=5 | RAM=1561.5 MB
+2026-12-06 22:09:36,931 [INFO] Completed 'forensic_xgb_default_branch_D_MFR_f100' in 2.29s | val_roc_auc=0.7079 | thr=0.8579 | RAM=1556.5 MB
+[25/75] Forensics: forensic_logreg_default_branch_D_MFR_f100
+2026-12-06 22:09:37,088 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_D_MFR_f100' | arch=logistic_regression | rep=D_MFR | budget=None | frac=1.00 | seed=42 | RAM=1556.5 MB
+2026-12-06 22:09:37,302 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=5 | RAM=1560.9 MB
+2026-12-06 22:09:39,302 [INFO] Completed 'forensic_logreg_default_branch_D_MFR_f100' in 2.20s | val_roc_auc=0.6156 | thr=0.7841 | RAM=1564.0 MB
+[26/75] Forensics: forensic_xgb_default_branch_E_f100
+2026-12-06 22:09:39,454 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_E_f100' | arch=xgboost | rep=E | budget=None | frac=1.00 | seed=42 | RAM=1564.0 MB
+2026-12-06 22:09:39,683 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=26 | RAM=1584.8 MB
+2026-12-06 22:09:42,244 [INFO] Completed 'forensic_xgb_default_branch_E_f100' in 2.77s | val_roc_auc=0.8954 | thr=0.8145 | RAM=1573.5 MB
+[27/75] Forensics: forensic_logreg_default_branch_E_f100
+2026-12-06 22:09:42,397 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_E_f100' | arch=logistic_regression | rep=E | budget=None | frac=1.00 | seed=42 | RAM=1574.7 MB
+2026-12-06 22:09:42,622 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=26 | RAM=1583.8 MB
+2026-12-06 22:09:44,997 [INFO] Completed 'forensic_logreg_default_branch_E_f100' in 2.58s | val_roc_auc=0.8122 | thr=0.7862 | RAM=1570.6 MB
+[28/75] Forensics: forensic_xgb_default_branch_AB_f100
+2026-12-06 22:09:45,147 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_AB_f100' | arch=xgboost | rep=A+B | budget=None | frac=1.00 | seed=42 | RAM=1570.6 MB
+2026-12-06 22:09:45,400 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=64 | RAM=1610.6 MB
+2026-12-06 22:09:49,167 [INFO] Completed 'forensic_xgb_default_branch_AB_f100' in 4.00s | val_roc_auc=0.9372 | thr=0.8211 | RAM=1602.5 MB
+[29/75] Forensics: forensic_logreg_default_branch_AB_f100
+2026-12-06 22:09:49,321 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_AB_f100' | arch=logistic_regression | rep=A+B | budget=None | frac=1.00 | seed=42 | RAM=1602.5 MB
+2026-12-06 22:09:49,574 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=64 | RAM=1627.8 MB
+2026-12-06 22:09:52,422 [INFO] Completed 'forensic_logreg_default_branch_AB_f100' in 3.09s | val_roc_auc=0.8842 | thr=0.8011 | RAM=1618.0 MB
+[30/75] Forensics: forensic_xgb_default_branch_ABE_f100
+2026-12-06 22:09:52,580 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_ABE_f100' | arch=xgboost | rep=A+B+E | budget=None | frac=1.00 | seed=42 | RAM=1618.0 MB
+2026-12-06 22:09:52,846 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=90 | RAM=1676.0 MB
+2026-12-06 22:09:57,140 [INFO] Completed 'forensic_xgb_default_branch_ABE_f100' in 4.55s | val_roc_auc=0.9619 | thr=0.8639 | RAM=1651.7 MB
+[31/75] Forensics: forensic_logreg_default_branch_ABE_f100
+2026-12-06 22:09:57,290 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_ABE_f100' | arch=logistic_regression | rep=A+B+E | budget=None | frac=1.00 | seed=42 | RAM=1651.7 MB
+2026-12-06 22:09:57,564 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=90 | RAM=1687.5 MB
+2026-12-06 22:10:02,108 [INFO] Completed 'forensic_logreg_default_branch_ABE_f100' in 4.80s | val_roc_auc=0.9369 | thr=0.8057 | RAM=1632.0 MB
+[32/75] Forensics: forensic_xgb_default_branch_ABCD_f100
+2026-12-06 22:10:02,263 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_ABCD_f100' | arch=xgboost | rep=A+B+C_LBP+D_MFR | budget=None | frac=1.00 | seed=42 | RAM=1632.0 MB
+2026-12-06 22:10:02,529 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=85 | RAM=1661.2 MB
+2026-12-06 22:10:06,364 [INFO] Completed 'forensic_xgb_default_branch_ABCD_f100' in 4.09s | val_roc_auc=0.9585 | thr=0.8772 | RAM=1646.8 MB
+[33/75] Forensics: forensic_logreg_default_branch_ABCD_f100
+2026-12-06 22:10:06,513 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_ABCD_f100' | arch=logistic_regression | rep=A+B+C_LBP+D_MFR | budget=None | frac=1.00 | seed=42 | RAM=1646.8 MB
+2026-12-06 22:10:06,783 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=85 | RAM=1675.1 MB
+2026-12-06 22:10:11,007 [INFO] Completed 'forensic_logreg_default_branch_ABCD_f100' in 4.48s | val_roc_auc=0.9212 | thr=0.7951 | RAM=1675.2 MB
+[34/75] Forensics: forensic_xgb_default_branch_A_pca17_f100
+2026-12-06 22:10:11,169 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_A_pca17_f100' | arch=xgboost | rep=A | budget=None | frac=1.00 | seed=42 | RAM=1615.1 MB
+2026-12-06 22:10:11,589 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=17 | RAM=1667.4 MB
+2026-12-06 22:10:13,992 [INFO] Completed 'forensic_xgb_default_branch_A_pca17_f100' in 2.81s | val_roc_auc=0.9097 | thr=0.8432 | RAM=1659.8 MB
+[35/75] Forensics: forensic_logreg_default_branch_A_pca17_f100
+2026-12-06 22:10:14,141 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_A_pca17_f100' | arch=logistic_regression | rep=A | budget=None | frac=1.00 | seed=42 | RAM=1659.8 MB
+2026-12-06 22:10:14,405 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=17 | RAM=1670.6 MB
+2026-12-06 22:10:16,428 [INFO] Completed 'forensic_logreg_default_branch_A_pca17_f100' in 2.27s | val_roc_auc=0.8464 | thr=0.8425 | RAM=1663.8 MB
+[36/75] Forensics: forensic_xgb_default_branch_A_pca25_f100
+2026-12-06 22:10:16,577 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_A_pca25_f100' | arch=xgboost | rep=A | budget=None | frac=1.00 | seed=42 | RAM=1663.8 MB
+2026-12-06 22:10:17,026 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=25 | RAM=1678.9 MB
+2026-12-06 22:10:19,620 [INFO] Completed 'forensic_xgb_default_branch_A_pca25_f100' in 3.03s | val_roc_auc=0.9150 | thr=0.7435 | RAM=1665.5 MB
+[37/75] Forensics: forensic_logreg_default_branch_A_pca25_f100
+2026-12-06 22:10:19,775 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_A_pca25_f100' | arch=logistic_regression | rep=A | budget=None | frac=1.00 | seed=42 | RAM=1665.5 MB
+2026-12-06 22:10:20,030 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=25 | RAM=1679.0 MB
+2026-12-06 22:10:22,056 [INFO] Completed 'forensic_logreg_default_branch_A_pca25_f100' in 2.27s | val_roc_auc=0.8496 | thr=0.8429 | RAM=1660.5 MB
+[38/75] Forensics: forensic_xgb_default_branch_B_pca15_f100
+2026-12-06 22:10:22,212 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_B_pca15_f100' | arch=xgboost | rep=B | budget=None | frac=1.00 | seed=42 | RAM=1660.5 MB
+2026-12-06 22:10:22,585 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=15 | RAM=1661.8 MB
+2026-12-06 22:10:24,950 [INFO] Completed 'forensic_xgb_default_branch_B_pca15_f100' in 2.72s | val_roc_auc=0.8397 | thr=0.8402 | RAM=1654.1 MB
+[39/75] Forensics: forensic_logreg_default_branch_B_pca15_f100
+2026-12-06 22:10:25,107 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_B_pca15_f100' | arch=logistic_regression | rep=B | budget=None | frac=1.00 | seed=42 | RAM=1654.1 MB
+2026-12-06 22:10:25,354 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=15 | RAM=1664.1 MB
+2026-12-06 22:10:27,331 [INFO] Completed 'forensic_logreg_default_branch_B_pca15_f100' in 2.21s | val_roc_auc=0.7529 | thr=0.8548 | RAM=1652.2 MB
+[40/75] Forensics: forensic_xgb_default_branch_B_pca22_f100
+2026-12-06 22:10:27,481 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_B_pca22_f100' | arch=xgboost | rep=B | budget=None | frac=1.00 | seed=42 | RAM=1652.2 MB
+2026-12-06 22:10:27,912 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=22 | RAM=1665.2 MB
+2026-12-06 22:10:30,452 [INFO] Completed 'forensic_xgb_default_branch_B_pca22_f100' in 2.96s | val_roc_auc=0.8399 | thr=0.8320 | RAM=1650.7 MB
+[41/75] Forensics: forensic_logreg_default_branch_B_pca22_f100
+2026-12-06 22:10:30,605 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_B_pca22_f100' | arch=logistic_regression | rep=B | budget=None | frac=1.00 | seed=42 | RAM=1650.7 MB
+2026-12-06 22:10:30,853 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=22 | RAM=1664.6 MB
+2026-12-06 22:10:32,860 [INFO] Completed 'forensic_logreg_default_branch_B_pca22_f100' in 2.24s | val_roc_auc=0.7539 | thr=0.8549 | RAM=1650.5 MB
+[42/75] Forensics: forensic_xgb_default_branch_C_LBP_pca8_f100
+2026-12-06 22:10:33,016 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_C_LBP_pca8_f100' | arch=xgboost | rep=C_LBP | budget=None | frac=1.00 | seed=42 | RAM=1650.5 MB
+2026-12-06 22:10:33,334 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=8 | RAM=1664.0 MB
+2026-12-06 22:10:35,621 [INFO] Completed 'forensic_xgb_default_branch_C_LBP_pca8_f100' in 2.59s | val_roc_auc=0.8359 | thr=0.8743 | RAM=1657.8 MB
+[43/75] Forensics: forensic_logreg_default_branch_C_LBP_pca8_f100
+2026-12-06 22:10:35,770 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_C_LBP_pca8_f100' | arch=logistic_regression | rep=C_LBP | budget=None | frac=1.00 | seed=42 | RAM=1657.8 MB
+2026-12-06 22:10:35,995 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=8 | RAM=1666.6 MB
+2026-12-06 22:10:37,983 [INFO] Completed 'forensic_logreg_default_branch_C_LBP_pca8_f100' in 2.20s | val_roc_auc=0.7406 | thr=0.8456 | RAM=1655.1 MB
+[44/75] Forensics: forensic_xgb_default_branch_C_LBP_pca12_f100
+2026-12-06 22:10:38,131 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_C_LBP_pca12_f100' | arch=xgboost | rep=C_LBP | budget=None | frac=1.00 | seed=42 | RAM=1655.1 MB
+2026-12-06 22:10:38,455 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=12 | RAM=1661.7 MB
+2026-12-06 22:10:40,774 [INFO] Completed 'forensic_xgb_default_branch_C_LBP_pca12_f100' in 2.63s | val_roc_auc=0.8711 | thr=0.8422 | RAM=1656.5 MB
+[45/75] Forensics: forensic_logreg_default_branch_C_LBP_pca12_f100
+2026-12-06 22:10:40,931 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_C_LBP_pca12_f100' | arch=logistic_regression | rep=C_LBP | budget=None | frac=1.00 | seed=42 | RAM=1656.5 MB
+2026-12-06 22:10:41,168 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=12 | RAM=1664.0 MB
+2026-12-06 22:10:43,141 [INFO] Completed 'forensic_logreg_default_branch_C_LBP_pca12_f100' in 2.20s | val_roc_auc=0.7757 | thr=0.8268 | RAM=1658.1 MB
+[46/75] Forensics: forensic_xgb_default_branch_D_MFR_pca2_f100
+2026-12-06 22:10:43,299 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_D_MFR_pca2_f100' | arch=xgboost | rep=D_MFR | budget=None | frac=1.00 | seed=42 | RAM=1658.1 MB
+2026-12-06 22:10:43,553 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=2 | RAM=1662.2 MB
+2026-12-06 22:10:45,599 [INFO] Completed 'forensic_xgb_default_branch_D_MFR_pca2_f100' in 2.29s | val_roc_auc=0.6290 | thr=0.8229 | RAM=1662.7 MB
+[47/75] Forensics: forensic_logreg_default_branch_D_MFR_pca2_f100
+2026-12-06 22:10:45,752 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_D_MFR_pca2_f100' | arch=logistic_regression | rep=D_MFR | budget=None | frac=1.00 | seed=42 | RAM=1662.7 MB
+2026-12-06 22:10:45,968 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=2 | RAM=1664.7 MB
+2026-12-06 22:10:47,956 [INFO] Completed 'forensic_logreg_default_branch_D_MFR_pca2_f100' in 2.19s | val_roc_auc=0.6132 | thr=0.8321 | RAM=1662.5 MB
+[48/75] Forensics: forensic_xgb_default_branch_D_MFR_pca3_f100
+2026-12-06 22:10:48,148 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_D_MFR_pca3_f100' | arch=xgboost | rep=D_MFR | budget=None | frac=1.00 | seed=42 | RAM=1662.5 MB
+2026-12-06 22:10:48,406 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=3 | RAM=1666.3 MB
+2026-12-06 22:10:50,536 [INFO] Completed 'forensic_xgb_default_branch_D_MFR_pca3_f100' in 2.37s | val_roc_auc=0.6739 | thr=0.8257 | RAM=1662.8 MB
+[49/75] Forensics: forensic_logreg_default_branch_D_MFR_pca3_f100
+2026-12-06 22:10:50,689 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_D_MFR_pca3_f100' | arch=logistic_regression | rep=D_MFR | budget=None | frac=1.00 | seed=42 | RAM=1662.8 MB
+2026-12-06 22:10:50,907 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=3 | RAM=1666.4 MB
+2026-12-06 22:10:52,914 [INFO] Completed 'forensic_logreg_default_branch_D_MFR_pca3_f100' in 2.22s | val_roc_auc=0.6180 | thr=0.7988 | RAM=1667.3 MB
+[50/75] Forensics: forensic_xgb_default_branch_E_pca13_f100
+2026-12-06 22:10:53,080 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_E_pca13_f100' | arch=xgboost | rep=E | budget=None | frac=1.00 | seed=42 | RAM=1667.3 MB
+2026-12-06 22:10:53,454 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=13 | RAM=1692.4 MB
+2026-12-06 22:10:55,852 [INFO] Completed 'forensic_xgb_default_branch_E_pca13_f100' in 2.76s | val_roc_auc=0.8601 | thr=0.8611 | RAM=1680.4 MB
+[51/75] Forensics: forensic_logreg_default_branch_E_pca13_f100
+2026-12-06 22:10:56,015 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_E_pca13_f100' | arch=logistic_regression | rep=E | budget=None | frac=1.00 | seed=42 | RAM=1680.4 MB
+2026-12-06 22:10:56,262 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=13 | RAM=1690.1 MB
+2026-12-06 22:10:58,289 [INFO] Completed 'forensic_logreg_default_branch_E_pca13_f100' in 2.26s | val_roc_auc=0.7796 | thr=0.8277 | RAM=1682.4 MB
+[52/75] Forensics: forensic_xgb_default_branch_E_pca19_f100
+2026-12-06 22:10:58,452 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_E_pca19_f100' | arch=xgboost | rep=E | budget=None | frac=1.00 | seed=42 | RAM=1682.4 MB
+2026-12-06 22:10:58,855 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=19 | RAM=1692.0 MB
+2026-12-06 22:11:01,344 [INFO] Completed 'forensic_xgb_default_branch_E_pca19_f100' in 2.88s | val_roc_auc=0.8910 | thr=0.8344 | RAM=1678.6 MB
+[53/75] Forensics: forensic_logreg_default_branch_E_pca19_f100
+2026-12-06 22:11:01,504 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_E_pca19_f100' | arch=logistic_regression | rep=E | budget=None | frac=1.00 | seed=42 | RAM=1678.6 MB
+2026-12-06 22:11:01,750 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=19 | RAM=1689.8 MB
+2026-12-06 22:11:03,781 [INFO] Completed 'forensic_logreg_default_branch_E_pca19_f100' in 2.26s | val_roc_auc=0.7906 | thr=0.7929 | RAM=1681.3 MB
+[54/75] Forensics: forensic_xgb_default_branch_AB_pca32_f100
+2026-12-06 22:11:03,935 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_AB_pca32_f100' | arch=xgboost | rep=A+B | budget=None | frac=1.00 | seed=42 | RAM=1681.3 MB
+2026-12-06 22:11:04,500 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=32 | RAM=1724.7 MB
+2026-12-06 22:11:07,194 [INFO] Completed 'forensic_xgb_default_branch_AB_pca32_f100' in 3.24s | val_roc_auc=0.9351 | thr=0.8367 | RAM=1705.4 MB
+[55/75] Forensics: forensic_logreg_default_branch_AB_pca32_f100
+2026-12-06 22:11:07,355 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_AB_pca32_f100' | arch=logistic_regression | rep=A+B | budget=None | frac=1.00 | seed=42 | RAM=1651.9 MB
+2026-12-06 22:11:07,638 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=32 | RAM=1687.3 MB
+2026-12-06 22:11:09,681 [INFO] Completed 'forensic_logreg_default_branch_AB_pca32_f100' in 2.31s | val_roc_auc=0.8668 | thr=0.8481 | RAM=1671.4 MB
+[56/75] Forensics: forensic_xgb_default_branch_AB_pca48_f100
+2026-12-06 22:11:09,835 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_AB_pca48_f100' | arch=xgboost | rep=A+B | budget=None | frac=1.00 | seed=42 | RAM=1671.4 MB
+2026-12-06 22:11:10,492 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=48 | RAM=1729.0 MB
+2026-12-06 22:11:13,490 [INFO] Completed 'forensic_xgb_default_branch_AB_pca48_f100' in 3.65s | val_roc_auc=0.9377 | thr=0.8249 | RAM=1711.6 MB
+[57/75] Forensics: forensic_logreg_default_branch_AB_pca48_f100
+2026-12-06 22:11:13,650 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_AB_pca48_f100' | arch=logistic_regression | rep=A+B | budget=None | frac=1.00 | seed=42 | RAM=1652.9 MB
+2026-12-06 22:11:13,948 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=48 | RAM=1692.9 MB
+2026-12-06 22:11:16,011 [INFO] Completed 'forensic_logreg_default_branch_AB_pca48_f100' in 2.35s | val_roc_auc=0.8757 | thr=0.7629 | RAM=1687.7 MB
+[58/75] Forensics: forensic_xgb_default_branch_ABE_pca45_f100
+2026-12-06 22:11:16,170 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_ABE_pca45_f100' | arch=xgboost | rep=A+B+E | budget=None | frac=1.00 | seed=42 | RAM=1687.7 MB
+2026-12-06 22:11:16,904 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=45 | RAM=1763.0 MB
+2026-12-06 22:11:20,321 [INFO] Completed 'forensic_xgb_default_branch_ABE_pca45_f100' in 4.14s | val_roc_auc=0.9529 | thr=0.7973 | RAM=1734.0 MB
+[59/75] Forensics: forensic_logreg_default_branch_ABE_pca45_f100
+2026-12-06 22:11:20,475 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_ABE_pca45_f100' | arch=logistic_regression | rep=A+B+E | budget=None | frac=1.00 | seed=42 | RAM=1655.5 MB
+2026-12-06 22:11:20,787 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=45 | RAM=1705.5 MB
+2026-12-06 22:11:22,889 [INFO] Completed 'forensic_logreg_default_branch_ABE_pca45_f100' in 2.41s | val_roc_auc=0.8903 | thr=0.7585 | RAM=1686.3 MB
+[60/75] Forensics: forensic_xgb_default_branch_ABE_pca67_f100
+2026-12-06 22:11:23,041 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_ABE_pca67_f100' | arch=xgboost | rep=A+B+E | budget=None | frac=1.00 | seed=42 | RAM=1686.3 MB
+2026-12-06 22:11:23,881 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=67 | RAM=1764.5 MB
+2026-12-06 22:11:27,405 [INFO] Completed 'forensic_xgb_default_branch_ABE_pca67_f100' in 4.35s | val_roc_auc=0.9589 | thr=0.7784 | RAM=1740.4 MB
+[61/75] Forensics: forensic_logreg_default_branch_ABE_pca67_f100
+2026-12-06 22:11:27,566 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_ABE_pca67_f100' | arch=logistic_regression | rep=A+B+E | budget=None | frac=1.00 | seed=42 | RAM=1654.8 MB
+2026-12-06 22:11:27,895 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=67 | RAM=1708.7 MB
+2026-12-06 22:11:29,979 [INFO] Completed 'forensic_logreg_default_branch_ABE_pca67_f100' in 2.41s | val_roc_auc=0.9068 | thr=0.7771 | RAM=1702.5 MB
+[62/75] Forensics: forensic_xgb_default_branch_ABCD_pca42_f100
+2026-12-06 22:11:30,146 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_ABCD_pca42_f100' | arch=xgboost | rep=A+B+C_LBP+D_MFR | budget=None | frac=1.00 | seed=42 | RAM=1702.5 MB
+2026-12-06 22:11:30,837 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=42 | RAM=1753.2 MB
+2026-12-06 22:11:34,236 [INFO] Completed 'forensic_xgb_default_branch_ABCD_pca42_f100' in 4.08s | val_roc_auc=0.9578 | thr=0.8050 | RAM=1728.5 MB
+[63/75] Forensics: forensic_logreg_default_branch_ABCD_pca42_f100
+2026-12-06 22:11:34,398 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_ABCD_pca42_f100' | arch=logistic_regression | rep=A+B+C_LBP+D_MFR | budget=None | frac=1.00 | seed=42 | RAM=1654.9 MB
+2026-12-06 22:11:34,696 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=42 | RAM=1704.3 MB
+2026-12-06 22:11:36,768 [INFO] Completed 'forensic_logreg_default_branch_ABCD_pca42_f100' in 2.36s | val_roc_auc=0.8934 | thr=0.7650 | RAM=1693.9 MB
+[64/75] Forensics: forensic_xgb_default_branch_ABCD_pca63_f100
+2026-12-06 22:11:36,930 [INFO] Starting Forensics experiment 'forensic_xgb_default_branch_ABCD_pca63_f100' | arch=xgboost | rep=A+B+C_LBP+D_MFR | budget=None | frac=1.00 | seed=42 | RAM=1693.9 MB
+2026-12-06 22:11:37,731 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=63 | RAM=1762.9 MB
+2026-12-06 22:11:41,101 [INFO] Completed 'forensic_xgb_default_branch_ABCD_pca63_f100' in 4.16s | val_roc_auc=0.9593 | thr=0.8163 | RAM=1738.4 MB
+[65/75] Forensics: forensic_logreg_default_branch_ABCD_pca63_f100
+2026-12-06 22:11:41,257 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_ABCD_pca63_f100' | arch=logistic_regression | rep=A+B+C_LBP+D_MFR | budget=None | frac=1.00 | seed=42 | RAM=1658.1 MB
+2026-12-06 22:11:41,578 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=63 | RAM=1710.6 MB
+2026-12-06 22:11:43,661 [INFO] Completed 'forensic_logreg_default_branch_ABCD_pca63_f100' in 2.39s | val_roc_auc=0.9088 | thr=0.7642 | RAM=1700.4 MB
+[66/75] Forensics: forensic_xgb_default_b111_pca55_r256_f100
+2026-12-06 22:11:43,808 [INFO] Starting Forensics experiment 'forensic_xgb_default_b111_pca55_r256_f100' | arch=xgboost | rep=Full_111 | budget=111 | frac=1.00 | seed=42 | RAM=1700.4 MB
+2026-12-06 22:11:44,692 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=55 | RAM=1776.0 MB
+2026-12-06 22:11:48,541 [INFO] Completed 'forensic_xgb_default_b111_pca55_r256_f100' in 4.72s | val_roc_auc=0.9654 | thr=0.8403 | RAM=1736.5 MB
+[67/75] Forensics: forensic_logreg_default_b111_pca55_r256_f100
+2026-12-06 22:11:48,699 [INFO] Starting Forensics experiment 'forensic_logreg_default_b111_pca55_r256_f100' | arch=logistic_regression | rep=Full_111 | budget=111 | frac=1.00 | seed=42 | RAM=1664.8 MB
+2026-12-06 22:11:49,024 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=55 | RAM=1731.5 MB
+2026-12-06 22:11:51,084 [INFO] Completed 'forensic_logreg_default_b111_pca55_r256_f100' in 2.37s | val_roc_auc=0.9070 | thr=0.8078 | RAM=1712.9 MB
+[68/75] Forensics: forensic_xgb_default_b111_pca83_r256_f100
+2026-12-06 22:11:51,230 [INFO] Starting Forensics experiment 'forensic_xgb_default_b111_pca83_r256_f100' | arch=xgboost | rep=Full_111 | budget=111 | frac=1.00 | seed=42 | RAM=1712.9 MB
+2026-12-06 22:11:51,566 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=83 | RAM=1756.8 MB
+2026-12-06 22:11:56,008 [INFO] Completed 'forensic_xgb_default_b111_pca83_r256_f100' in 4.76s | val_roc_auc=0.9672 | thr=0.8845 | RAM=1717.8 MB
+[69/75] Forensics: forensic_logreg_default_b111_pca83_r256_f100
+2026-12-06 22:11:56,164 [INFO] Starting Forensics experiment 'forensic_logreg_default_b111_pca83_r256_f100' | arch=logistic_regression | rep=Full_111 | budget=111 | frac=1.00 | seed=42 | RAM=1717.8 MB
+2026-12-06 22:11:56,504 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=83 | RAM=1758.9 MB
+2026-12-06 22:11:58,643 [INFO] Completed 'forensic_logreg_default_b111_pca83_r256_f100' in 2.46s | val_roc_auc=0.9286 | thr=0.8418 | RAM=1730.8 MB
+[70/75] Forensics: forensic_xgb_default_b111_r256_f50
+2026-12-06 22:11:58,805 [INFO] Starting Forensics experiment 'forensic_xgb_default_b111_r256_f50' | arch=xgboost | rep=Full_111 | budget=111 | frac=0.50 | seed=42 | RAM=1667.9 MB
+2026-12-06 22:11:59,091 [INFO] Data verified: train=21000 (real=3500, ai=17500) | val=9000 (real=1500, ai=7500) | features=111 | RAM=1732.1 MB
+2026-12-06 22:12:02,948 [INFO] Completed 'forensic_xgb_default_b111_r256_f50' in 4.13s | val_roc_auc=0.9670 | thr=0.8417 | RAM=1715.5 MB
+[71/75] Forensics: forensic_xgb_default_b111_r256_f75
+2026-12-06 22:12:03,097 [INFO] Starting Forensics experiment 'forensic_xgb_default_b111_r256_f75' | arch=xgboost | rep=Full_111 | budget=111 | frac=0.75 | seed=42 | RAM=1669.5 MB
+2026-12-06 22:12:03,385 [INFO] Data verified: train=31500 (real=5250, ai=26250) | val=9000 (real=1500, ai=7500) | features=111 | RAM=1744.8 MB
+2026-12-06 22:12:07,897 [INFO] Completed 'forensic_xgb_default_b111_r256_f75' in 4.79s | val_roc_auc=0.9705 | thr=0.9121 | RAM=1721.3 MB
+[72/75] Forensics: forensic_catboost_default_b111_r256_f50
+2026-12-06 22:12:08,044 [INFO] Starting Forensics experiment 'forensic_catboost_default_b111_r256_f50' | arch=catboost | rep=Full_111 | budget=111 | frac=0.50 | seed=42 | RAM=1670.8 MB
+2026-12-06 22:12:08,320 [INFO] Data verified: train=21000 (real=3500, ai=17500) | val=9000 (real=1500, ai=7500) | features=111 | RAM=1740.2 MB
+2026-12-06 22:12:13,859 [INFO] Completed 'forensic_catboost_default_b111_r256_f50' in 5.80s | val_roc_auc=0.9627 | thr=0.8277 | RAM=1688.4 MB
+[73/75] Forensics: forensic_catboost_default_b111_r256_f75
+2026-12-06 22:12:14,016 [INFO] Starting Forensics experiment 'forensic_catboost_default_b111_r256_f75' | arch=catboost | rep=Full_111 | budget=111 | frac=0.75 | seed=42 | RAM=1688.0 MB
+2026-12-06 22:12:14,314 [INFO] Data verified: train=31500 (real=5250, ai=26250) | val=9000 (real=1500, ai=7500) | features=111 | RAM=1738.8 MB
+2026-12-06 22:12:20,577 [INFO] Completed 'forensic_catboost_default_b111_r256_f75' in 6.55s | val_roc_auc=0.9651 | thr=0.8216 | RAM=1709.2 MB
+[74/75] Forensics: forensic_logreg_default_b111_r256_f50
+2026-12-06 22:12:20,734 [INFO] Starting Forensics experiment 'forensic_logreg_default_b111_r256_f50' | arch=logistic_regression | rep=Full_111 | budget=111 | frac=0.50 | seed=42 | RAM=1708.8 MB
+2026-12-06 22:12:21,008 [INFO] Data verified: train=21000 (real=3500, ai=17500) | val=9000 (real=1500, ai=7500) | features=111 | RAM=1753.5 MB
+2026-12-06 22:12:24,406 [INFO] Completed 'forensic_logreg_default_b111_r256_f50' in 3.66s | val_roc_auc=0.9529 | thr=0.8407 | RAM=1717.8 MB
+[75/75] Forensics: forensic_logreg_default_b111_r256_f75
+2026-12-06 22:12:24,566 [INFO] Starting Forensics experiment 'forensic_logreg_default_b111_r256_f75' | arch=logistic_regression | rep=Full_111 | budget=111 | frac=0.75 | seed=42 | RAM=1717.8 MB
+2026-12-06 22:12:24,857 [INFO] Data verified: train=31500 (real=5250, ai=26250) | val=9000 (real=1500, ai=7500) | features=111 | RAM=1769.7 MB
+2026-12-06 22:12:29,980 [INFO] Completed 'forensic_logreg_default_b111_r256_f75' in 5.40s | val_roc_auc=0.9541 | thr=0.8560 | RAM=1757.8 MB
+[FORENSICS SUMMARY] {'completed': 75, 'skipped': 0, 'failed': 0, 'interrupted': 0}

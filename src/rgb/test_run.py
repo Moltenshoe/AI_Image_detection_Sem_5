@@ -15,6 +15,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import time
 from typing import Any, Dict, Optional
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -33,9 +34,11 @@ for _env_var in (
 import torch
 
 from src.evaluation.evaluator import ModelEvaluator
+from src.data.deduplicated_manifest import expected_retained_count, retained_sample_idxs, DATASET_VERSION, manifest_dir
 from src.evaluation.test_artifacts import prepare_evaluation_dir, save_standard_test_outputs
 from src.training.resource_safety import (
     PREDICTION_COLUMNS,
+    validate_prediction_dataframe,
     MemoryGuard,
     ResourceSafetyPolicy,
     check_disk_space,
@@ -44,11 +47,12 @@ from src.training.resource_safety import (
     resolve_repo_path,
 )
 from src.training.trainer import resolve_device
+from src.rgb.input_contract import resolve_input_kind
 
 # ==============================================================================
 # USER CONFIGURATION (VS Code "Run Python File" One-Click Defaults)
 # ==============================================================================
-EXPERIMENT_DIR: str = "outputs/experiments/rgb_mobilenet_v3_small_mode_D_r256_f100"
+EXPERIMENT_DIR: str = "outputs/experiments/rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100"
 CHECKPOINT_NAME: str = "best_checkpoint.pt"
 OUTPUT_ROOT: str = "outputs/evaluation/rgb"
 OVERWRITE_EXISTING: bool = False
@@ -116,6 +120,8 @@ def run_rgb_test_evaluation(
         raise ValueError(
             f"Expected pipeline='rgb', got '{evaluator.config.pipeline}' at '{exp_dir}'."
         )
+    if manifest_dir() is None or evaluator.config.dataset_version != DATASET_VERSION:
+        raise ValueError("RGB test evaluation requires the verified deduplicated manifest and matching dataset_version.")
     evaluator.config.batch_size = min(int(batch_size), int(evaluator.config.batch_size))
 
     out_dir = os.path.join(resolve_repo_path(output_root), evaluator.config.experiment_id)
@@ -126,29 +132,48 @@ def run_rgb_test_evaluation(
     if resolved_dev.type == "cuda":
         torch.cuda.reset_peak_memory_stats(resolved_dev)
 
+    rgb_input = resolve_input_kind(evaluator.config.feature_representation)
     print(
         f"[RGB TEST] Experiment={evaluator.config.experiment_id} | "
         f"arch={evaluator.config.model_architecture}-{evaluator.config.model_variant} | "
-        f"mode={evaluator.config.feature_representation.get('mode')} | "
+        f"input={rgb_input} | "
         f"r={evaluator.config.resolution} | thr={frozen_threshold:.6f} | device={resolved_dev}"
     )
 
     nw = max(0, min(int(num_workers), 2))
+    inference_started = time.perf_counter()
     df_raw, _ = evaluator._predict_split(
         "test",
         max_samples=max_samples,
         num_workers=nw,
     )
+    if resolved_dev.type == "cuda":
+        torch.cuda.synchronize(resolved_dev)
+    inference_seconds = time.perf_counter() - inference_started
     pred_df = df_raw.rename(columns={"score": "raw_score"})[list(PREDICTION_COLUMNS)]
+    pred_df = validate_prediction_dataframe(
+        pred_df,
+        expected_split="test",
+        expected_count=(expected_retained_count("test") or 45000) if max_samples is None else len(pred_df),
+    )
+    expected_retained_ids = retained_sample_idxs("test") if max_samples is None else None
+    if expected_retained_ids is not None and set(pred_df["sample_idx"].astype(int)) != expected_retained_ids:
+        raise ValueError("RGB test predictions do not match the duplicate-filtered test manifest exactly.")
+    if expected_retained_ids is None and max_samples is None and set(pred_df["sample_idx"].astype(int)) != set(range(45000)):
+        raise ValueError("RGB test predictions do not cover every official test sample_idx exactly once.")
 
     ckpt_identity = {
         "checkpoint_path": evaluator.checkpoint_path,
         "checkpoint_compatibility_key": evaluator.config.checkpoint_compatibility_key(),
         "model_architecture": evaluator.config.model_architecture,
         "model_variant": evaluator.config.model_variant,
-        "rgb_mode": evaluator.config.feature_representation.get("mode"),
+        "rgb_input": rgb_input,
         "resolution": evaluator.config.resolution,
         "preprocessing_version": evaluator.config.preprocessing_version,
+        "dataset_version": evaluator.config.dataset_version,
+        "checkpoint_size_bytes": os.path.getsize(evaluator.checkpoint_path),
+        "model_parameter_count": sum(parameter.numel() for parameter in evaluator.model.parameters()),
+        "training_duration_sec": json.load(open(os.path.join(exp_dir, "experiment_metadata.json"), encoding="utf-8")).get("duration_sec") if os.path.isfile(os.path.join(exp_dir, "experiment_metadata.json")) else None,
     }
 
     result = save_standard_test_outputs(
@@ -161,7 +186,16 @@ def run_rgb_test_evaluation(
         config_dict=evaluator.config.to_dict(),
         seed=evaluator.config.seed,
         split="test",
-        extra_sections={"resource_snapshot": guard.snapshot(device=resolved_dev)},
+        extra_sections={
+            "resource_snapshot": guard.snapshot(device=resolved_dev),
+            "inference_performance": {
+                "num_samples": len(pred_df),
+                "total_seconds": inference_seconds,
+                "seconds_per_image": inference_seconds / max(len(pred_df), 1),
+            },
+            "evaluation_population": "duplicate-filtered official test subset — v1" if expected_retained_ids is not None else "official test split",
+            "dataset_version": evaluator.config.dataset_version,
+        },
     )
     del evaluator
     MemoryGuard.release(resolved_dev)

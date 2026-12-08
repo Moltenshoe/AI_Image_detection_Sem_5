@@ -16,7 +16,7 @@ flowchart TD
     subgraph B2["Block 2: Image Analysis (3 Independent Pathways)"]
         direction LR
         B2_F["Forensic Pipeline<br/>Branches A-E (111 features) + Branch F (mRMR)<br/>Persisted: data/forensic_dataset/"]
-        B2_R["RGB Pipeline<br/>Branch A (Lab 7x7 corr) + Branch B (PiD YCbCr s=0.2)<br/>On-the-fly via RGBSplitDataset (Modes A-D)<br/>No duplicate image dataset"]
+        B2_R["RGB Pipeline<br/>RGB or RGB+PiD (approved s=0.2)<br/>RGBSplitDataset; optional train/validation PiD cache<br/>No duplicate image dataset"]
         B2_A["AE Data Interface<br/>RealAEDataset (label_a=0), AIAEDataset (label_a=1),<br/>Shared Eval AEDataset (class_filter=None)<br/>Reads Block 1 directly (zero duplication)"]
     end
 
@@ -26,8 +26,8 @@ flowchart TD
 
     subgraph B3["Block 3: Independent Model Training"]
         direction LR
-        M_F["Forensic Models<br/>LightGBM, XGBoost, CatBoost,<br/>LogisticRegression, TinyMLP"]
-        M_R["RGB CNN Models<br/>MobileNetV3-Small, ShuffleNetV2<br/>(MobileNetV3-Large removed by decision)"]
+        M_F["Forensic Models<br/>XGBoost, CatBoost,<br/>LogisticRegression, TinyMLP"]
+        M_R["RGB CNN Models<br/>MobileNetV3-Small/Large, ShuffleNetV2-Small/Large<br/>RGB (3ch) or RGB+PiD (6ch), 11 configs"]
         M_A["Dual AE & Hybrid AE v2<br/>Pixel CAE (Real/AI) + Frozen MobileNetV3<br/>Feature AE (Real/AI) + Hybrid Fusion"]
     end
 
@@ -61,15 +61,15 @@ Block 2 provides three independent pathways with distinct output contracts:
 1. **Forensic Pipeline (`src/forensics/`):**
    - Extracts **111 canonical scalar float32 features** across Branches A–E (`A=34, B=30, C_LBP=16, D_MFR=5, E=26`), performs train-only analysis and mRMR selection (Branch F, budgets `111, 64, 32, 16, 8`), and persists the training feature bank under `data/forensic_dataset/` (`ForensicDataset` reader). Validation/test forensic features are extracted and cached on demand under `outputs/feature_cache/`.
 2. **RGB Pipeline (`src/rgb/`):**
-   - Computes Branch A (CIE Lab `7x7` local correlation maps, `[3, R, R]`) and Branch B (PiD BT.601 YCbCr `s=0.2` signed residuals, `[3, R, R]`; DEC-015) **on the fly** from Block 1 images via `RGBDataset` / `RGBSplitDataset` across Modes A (3ch), B (6ch), C (6ch), and D (9ch). Branch C validates shapes, ranges, and 1:1 ID alignment. **No duplicate RGB image dataset is created.**
+   - Active inputs are RGB `[3,R,R]` and RGB+PiD `[6,R,R]` (RGB then PiD channels). The approved PiD BT.601 `s=0.2` residual is computed after target-resolution resizing; optional lossless cache is limited to deduplicated train/validation and gated by integrity checks plus a 5 GiB reserve. Historical Lab code/artifacts are retained but inactive. **No duplicate RGB image dataset is created.**
 3. **Autoencoder (AE) Data Interface (`src/ae/dataset.py`, `src/ae/loader.py`):**
    - Provides class-filtered training datasets (`RealAEDataset` for `label_a == 0`, `AIAEDataset` for `label_a == 1`) and shared unfiltered evaluation datasets (`AEDataset` / `AEDictAdapter` with `class_filter=None`) reading directly from Block 1 images with zero duplication.
 
 ### Block 3 — Independent Model Training & Post-Hoc Fusion
 Block 3 trains three independent model families (`src/forensics/train_run.py`, `src/rgb/train_run.py`, `src/ae/train_run.py`) using `ExperimentConfig` (`src/experiments/config.py`) and `build_default_registry()` (`src/experiments/registry.py`):
 
-- **Forensic Models:** LightGBM (small/large), XGBoost, CatBoost, Logistic Regression, TinyMLP (small/large).
-- **RGB CNN Models:** MobileNetV3-Small, ShuffleNetV2 (small `x0_5` / large `x1_5`). *Note: MobileNetV3-Large is removed from the RGB experiment matrix by finalized decision (DEC-016).*
+- **Forensic Models:** the active registry uses XGBoost, CatBoost, Logistic Regression and TinyMLP (small/large); the retained LightGBM wrapper is for historical checkpoint compatibility and has no active registry entries.
+- **RGB CNN Models:** active registry has exactly 11 configurations: RGB-only and RGB+PiD MobileNetV3-Small baselines; MobileNetV3-Large and ShuffleNetV2 small/large RGB+PiD backbone variants; three resolutions; and three training fractions. Six-channel stems preserve RGB weights and zero-initialize PiD weights. Five AE/hybrid registrations are unchanged.
 - **Dual AE & Hybrid AE v2 Models (`src/ae/`):** Independent Real & AI Pixel CAEs (`ConvolutionalAutoencoder`), optional frozen MobileNetV3 feature extractor (`mobilenet_v3_large` 960-d / `mobilenet_v3_small` 576-d) + Real & AI Feature AEs (`FeatureAutoencoder`), and Hybrid AE v2 `FusionClassifier`.
 - **Late Fusion (`src/fusion/`):** Operates **after** independent model predictions are available, combining standardized `PREDICTION_COLUMNS` (`sample_idx, image_id, split, label_a, label_b, generator_name, raw_score`) using `ScoreCalibrator` + `EqualWeightFusion`, `LearnedWeightedFusion`, or `LogisticStackingFusion`.
 
@@ -86,9 +86,10 @@ Implemented in `src/evaluation/`, `src/fusion/`, `src/ae/evaluation.py`, and sta
 |---|---|---|
 | **Block 1** | Complete (`src/data/`) | 42,000 train materialized; 23/23 data tests passed |
 | **Block 2 — Forensics** | Complete (`src/forensics/`) | 42k × 111 materialized; 89/89 forensic tests passed |
-| **Block 2 — RGB** | Complete (`src/rgb/`) | On-the-fly Modes A–D verified; 30/30 RGB tests passed |
+| **Block 2 — RGB** | Active RGB/RGB+PiD input contract and optional guarded cache implemented (`src/rgb/`) | Lightweight verification complete (contracts, backbones, cache guards, runner wiring); full training pending |
 | **Block 2 — AE Interface** | Complete (`src/ae/dataset.py`, `loader.py`) | Unit-tested in `src/ae/tests/` |
-| **Block 3 — Forensics** | Complete (`src/forensics/train_run.py`) | **44/44 registered experiments completed** (validation) |
+| **Block 3 — Forensics** | Complete (`src/forensics/train_run.py`) | **75/75 registered experiments completed** (validation), including 75 `best_checkpoint.pt` artifacts |
 | **Block 3 — RGB** | Implemented (`src/rgb/train_run.py`) | **Not completed** (1st run `rgb_mobilenet_v3_small_mode_A_r256_f100` interrupted) |
 | **Block 3 — AE / Hybrid AE v2** | Implemented (`src/ae/train_run.py`) | **Not executed at full scale** (unit/smoke-tested only) |
-| **Block 4 & Late Fusion** | Implemented (`src/evaluation/`, `src/fusion/`, `*/test_run.py`) | **Not executed at full scale** (unit-tested only; no full 45k test evaluations completed) |
+| **Block 4 — Forensic test** | Complete (`src/forensics/test_run.py`) | **75/75 experiments evaluated on all 45,000 test images** with frozen `threshold_sel_2700` thresholds; Phase 8 reproduced train metrics; Phase 9 audited the three leaders |
+| **Block 4 — RGB/AE/Fusion** | Implemented (`src/evaluation/`, `src/fusion/`, `*/test_run.py`) | **Not executed at full scale** (unit-tested only) |

@@ -1,0 +1,15 @@
+{
+  "method": "full_representation",
+  "fit_split": "train",
+  "train_samples_used": 42000,
+  "candidate_count": 5,
+  "selected_count": 5,
+  "representation": "D_MFR",
+  "selected_features": [
+    "mfr_absmean",
+    "mfr_std",
+    "mfr_energy",
+    "mfr_kurtosis",
+    "mfr_entropy"
+  ]
+}

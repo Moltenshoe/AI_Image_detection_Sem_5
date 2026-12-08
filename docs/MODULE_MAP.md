@@ -591,28 +591,10 @@ This document defines the responsibility, inputs, outputs, public interfaces, de
 
 ## Block 2: RGB Representation Pipeline
 
-### `src/rgb/branch_a_lab/color_conversion.py`
-- **Responsibility:** Canonical RGB -> CIE Lab color space conversion.
-- **Block:** Block 2 (RGB Branch A).
-- **Input:** Canonical RGB image (`[3, H, W]` float32 in $[0, 1]$ or `[H, W, 3]` uint8 in $[0, 255]$).
-- **Output:** CIE Lab float32 tensor of shape `[3, H, W]` ($L \in [0, 100]$, $a, b \in [-128, 127]$).
-- **Public Interface:** `rgb_to_cielab(image: Union[torch.Tensor, np.ndarray]) -> torch.Tensor`.
-- **Dependencies:** `cv2`, `numpy`, `torch`.
-- **Tests:** `src/rgb/tests/test_branch_a_lab.py` (Test 1).
-
-### `src/rgb/branch_a_lab/correlation.py`
-- **Responsibility:** Sliding 7x7 window Pearson correlation maps for $(L, a)$, $(L, b)$, $(a, b)$.
-- **Block:** Block 2 (RGB Branch A).
-- **Input:** CIE Lab tensor `[3, H, W]` or `[B, 3, H, W]`.
-- **Output:** Tensor of shape `[3, H, W]` in $[-1.0, 1.0]$.
-- **Public Interface:** `compute_local_correlation_maps(lab_tensor, window_size=7, min_var=1e-8, eps=1e-12) -> torch.Tensor`.
-- **Dependencies:** `torch`, `torch.nn.functional`.
-- **Tests:** `src/rgb/tests/test_branch_a_lab.py` (Tests 2, 3, 4, 5, 6).
-
-### `src/rgb/branch_a_lab/features.py` & `src/rgb/branch_a_lab/__init__.py`
-- **Responsibility:** Branch A composition layer.
-- **Public Interface:** `extract_branch_a_lab_maps(image, window_size=7) -> torch.Tensor`.
-- **Tests:** `src/rgb/tests/test_branch_a_lab.py` (Tests 2, 7).
+### `src/rgb/branch_a_lab/` (historical, inactive)
+- **Responsibility:** Preserved historical RGB-to-Lab local-correlation implementation.
+- **Active status:** Not imported by active RGB datasets, training/evaluation runners, model input contracts, cache paths, or registry. The active input resolver rejects Lab-dependent modes. Historical files are preserved; do not delete them as part of active RGB changes.
+- **Tests:** Historical `src/rgb/tests/test_branch_a_lab.py` remains available for historical reproducibility; active contract/cache tests are in `src/rgb/tests/test_pid_cache.py`.
 
 ### `src/rgb/branch_b_nqp/pid.py`
 - **Responsibility:** Active Branch B Projected Inversion Dynamics (PiD) YUV residual extraction ($s=0.2$, DEC-015).
@@ -649,37 +631,37 @@ This document defines the responsibility, inputs, outputs, public interfaces, de
 - **Public Interface:** `generate_validation_report(results, output_path, dataset_summary) -> Dict[str, Any]`.
 - **Tests:** `src/rgb/tests/test_branch_c_validation.py` (Test 5).
 
+### `src/rgb/input_contract.py`
+- **Responsibility:** Active RGB model-input contract: input-kind resolution (`rgb` = 3ch R,G,B; `rgb_pid` = 6ch R,G,B,PiD_R,PiD_G,PiD_B), channel order/count validation, and shape/dtype checks. Legacy Lab-dependent modes are rejected.
+
+### `src/rgb/pid_cache.py`
+- **Responsibility:** Optional lossless Zarr v2 train/validation PiD cache with manifest/preprocessing metadata, stable identity/label validation, per-map SHA-256, bounded-memory chunked construction, atomic publication, stale/incomplete/corrupt rejection, 5 GiB storage gate with temporary-overhead accounting, and `preflight`/`build`/`benchmark` CLI. Test-split access is forbidden.
+
 ### `src/rgb/pipeline.py`
-- **Responsibility:** RGBPipeline unified multi-branch orchestrator (dispatches Branch B to active PiD YUV $s=0.2$).
-- **Public Interface:** `RGBPipeline(branches=["A", "B"], branch_b_scale=0.2)`, `pipeline.extract(image, sample_id) -> Dict[str, torch.Tensor]`.
+- **Responsibility:** Active PiD extractor facade only (`compute_pid_residual`, approved $s=0.2$).
 
 ### `src/rgb/dataset.py`
-- **Responsibility:** PyTorch Dataset reader joining Block 1 images with derived spatial maps for Block 3 ablations (A: RGB, B: RGB+Lab, C: RGB+PiD/NQP, D: RGB+Lab+PiD/NQP).
-- **Public Interface:** `RGBDataset(mode="A"|"B"|"C"|"D", processed_train_dir, rgb_dir, transform, stack_channels)`.
+- **Responsibility:** Train-only compatibility adapter exposing RGB and RGB+PiD aliases (historical A/C); Lab-dependent aliases (B/D) are rejected.
 
 ### `src/rgb/materializer.py`
-- **Responsibility:** Optional offline caching utility (`data/rgb_cache/`) generating Branch A Lab and Branch B PiD ($s=0.2$) maps; not invoked by the normal on-the-fly training path.
-- **Public Interface:** `materialize_rgb_representations(branches, processed_train_dir, output_base_dir, max_samples, dtype, overwrite)`.
+- **Responsibility:** Deprecated PiD-only cache compatibility facade; no Lab/NQP feature-selection path remains.
 
 ### `src/rgb/split_dataset.py`
-- **Responsibility:** Split-aware (`train`, `validation`, `test`) and resolution-aware (`128, 192, 224, 256`) on-the-fly RGB dataset wrapping `SplitImageDataset` for Modes A–D (`3/6/6/9` channels).
-- **Public Interface:** `RGBSplitDataset`, `MODE_CHANNELS`.
+- **Responsibility:** Split-aware (`train`, `validation`, `test`) and resolution-aware (`128, 192, 224, 256`) RGB/RGB+PiD dataset wrapping `SplitImageDataset`. Canonical RGB is resized to the target resolution **before** PiD extraction. Optional cache injection is train/validation only.
+- **Public Interface:** `RGBSplitDataset`, `MODE_CHANNELS` (`rgb`/`rgb_pid`).
 
 ### `src/rgb/train_run.py` & `src/rgb/test_run.py`
 - **Responsibility:** Standalone one-click training and test evaluation runners for RGB CNN experiments.
 
 ### `src/rgb/__init__.py`
-- **Responsibility:** Package entrypoint exposing `RGBPipeline`, `RGBDataset`, `extract_branch_a_lab_maps`, `compute_branch_b_residual`, `compute_pid_residual`, `validate_branch_b_map`, `validate_pid_map`, `materialize_rgb_representations`, etc.
+- **Responsibility:** Active package entrypoint exposing RGB/RGB+PiD contracts, datasets, the approved PiD function, and optional cache interfaces. Historical Lab modules remain reachable only from their explicit subpackage.
 
 ---
 
 ## Block 2 RGB Tests
 
-- `src/rgb/tests/test_branch_a_lab.py`: 7 tests verifying CIE Lab conversion, 7x7 Pearson sliding window correlation, constant/zero window handling, $[-1, 1]$ bounds, determinism, batching, and real Defactify sample extraction.
-- `src/rgb/tests/test_branch_b_nqp.py`: 10 tests verifying seed derivation, probe contract, determinism, integer degeneracy verification, fractional input behavior, FP16 vs FP32 storage fidelity, PiD residual contract and shapes, PiD determinism, PiD non-degeneracy/density, and pipeline active Branch B integration.
-- `src/rgb/tests/test_branch_c_validation.py`: 5 tests verifying Lab maps validation, Branch B / PiD / NQP map validation, 1:1 ID alignment, read-after-write checks, and validation report generation.
-- `src/rgb/tests/test_dataset.py`: 8 tests verifying on-the-fly `RGBDataset` integration across Modes A–D.
-- `src/rgb/tests/run_tests.py`: Master test runner executing all **30 RGB tests**. Exit code 0.
+- `src/rgb/tests/test_pid_cache.py`: active synthetic suite (9 tests) covering input channel count/order/shape, resize-before-PiD ordering, PiD parity with the approved implementation, pretrained-stem weight transfer with zero-initialized PiD channels, per-backbone constructor stem checks, initial output parity for every registered backbone (MobileNetV3-Small/Large, ShuffleNetV2-Small/Large), no-Lab import guard for active modules, exact 11-configuration registry with no Lab and 5 unchanged AE entries, train/validation cache round-trip with identity/label/manifest checks, stale/incomplete/corrupt-cache rejection, and test-split build prohibition. It accesses no project images or test data.
+- Historical `test_branch_a_lab.py`, `test_branch_b_nqp.py`, `test_branch_c_validation.py`, and `test_dataset.py` are preserved but exercise intentionally inactive Lab/mode paths and are not part of active verification.
 
 ---
 
@@ -699,7 +681,7 @@ This document defines the responsibility, inputs, outputs, public interfaces, de
 ## Block 3–4: Experiments, Training, Fusion & Evaluation
 
 - `src/data/split_dataset.py`: `SplitImageDataset` unified split/resolution/subset dataset (`128, 192, 224, 256`; `0.1, 0.25, 0.5, 0.75, 1.0`).
-- `src/experiments/config.py`, `src/experiments/registry.py`: `ExperimentConfig` and `build_default_registry()` (44 forensic, 13 RGB [12 active + 1 deprecated MobileNetV3-Large], 5 AE/Hybrid).
+- `src/experiments/config.py`, `src/experiments/registry.py`: `ExperimentConfig` and `build_default_registry()` (75 forensic, exactly **11 active RGB**, 5 AE/Hybrid).
 - `src/training/models.py`, `src/training/trainer.py`, `src/training/runner.py`, `src/training/forensic_features.py`, `src/training/resource_safety.py`: Forensic (`LightGBMClassifierWrapper`, `XGBoostClassifierWrapper`, `CatBoostClassifierWrapper`, `LogisticRegressionWrapper`, `TinyMLP`) and RGB (`MobileNetV3Classifier`, `ShuffleNetV2Classifier`) models, trainers, feature cache, RAM/VRAM guards, and `PREDICTION_COLUMNS` contract.
 - `src/forensics/train_run.py`, `src/forensics/test_run.py`: Standalone Forensics training and test evaluation runners.
 - `src/fusion/predictors.py`, `src/fusion/late_fusion.py`, `src/fusion/evaluation.py`, `src/fusion/cli.py`, `src/fusion/test_run.py`: Standardized prediction alignment, `ScoreCalibrator`, `EqualWeightFusion`, `LearnedWeightedFusion`, `LogisticStackingFusion`, `UnifiedLateFusionEnsemble`.

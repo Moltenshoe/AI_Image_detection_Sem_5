@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-07T23:34:48+0530",
+  "completed": [
+    "rgb_v2_mobilenet_v3_small_rgb_r256_f100",
+    "rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100",
+    "rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100",
+    "rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100",
+    "rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100",
+    "rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100",
+    "rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100",
+    "rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100",
+    "rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10",
+    "rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25",
+    "rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50"
+  ],
+  "failed": [],
+  "total": 11,
+  "finished_at": "2026-12-08T00:40:24+0530"
+}

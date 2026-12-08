@@ -1,0 +1,520 @@
+{
+  "exact_dup_sets": 19,
+  "rows_in_exact_dup_sets": 71,
+  "exact_dup_sets_crossing_splits": 12,
+  "dhash_exact_dup_sets": 8462,
+  "dhash_exact_rows": 24541,
+  "dhash_exact_crossing_splits": 15,
+  "near_dup_pairs_hamming_1_4": 6432,
+  "near_dup_pairs_crossing_splits": 1,
+  "near_dup_pairs_by_split_combo": {
+    "('test', 'test')": 6410,
+    "('train', 'train')": 19,
+    "('validation', 'validation')": 2,
+    "('test', 'train')": 1
+  },
+  "cross_split_captions": 55,
+  "cross_split_captions_identical_real_bytes": 0,
+  "cross_split_captions_distinct_reals": 55,
+  "cross_caption_details": [
+    {
+      "caption": "A airplane that is flying in the sky.",
+      "n_rows": 12,
+      "n_reals_per_split": {
+        "train": 1,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A bathroom sink sitting under a large mirror.",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A bathroom with a white toilet next to a walk in shower.",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A bird perched on top of a tree branch.",
+      "n_rows": 42,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A bus that is sitting in the street.",
+      "n_rows": 12,
+      "n_reals_per_split": {
+        "train": 1,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A cat laying on top of a wooden bench.",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A city street at night filled with lots of traffic.",
+      "n_rows": 12,
+      "n_reals_per_split": {
+        "train": 1,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A clean bathroom is seen in this image.",
+      "n_rows": 42,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 2
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A clock that is on the side of a tower.",
+      "n_rows": 12,
+      "n_reals_per_split": {
+        "train": 1,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A crowded city street filled with traffic at night.",
+      "n_rows": 12,
+      "n_reals_per_split": {
+        "train": 1,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A flock of birds sitting on top of a large rock.",
+      "n_rows": 12,
+      "n_reals_per_split": {
+        "train": 1,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A giraffe standing next to a tall tree.",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A giraffe walking across a lush green field.",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A group of giraffe standing next to each other.",
+      "n_rows": 54,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 2,
+        "validation": 2
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A group of people enjoying a day at the beach.",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A group of people standing around a kitchen preparing food.",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A group of people standing outside of a bus.",
+      "n_rows": 12,
+      "n_reals_per_split": {
+        "train": 1,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A herd of sheep grazing on a lush green hillside.",
+      "n_rows": 12,
+      "n_reals_per_split": {
+        "train": 1,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A kitchen with a black stove top oven.",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A large commercial airplane parked on the runway",
+      "n_rows": 12,
+      "n_reals_per_split": {
+        "train": 1,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A large jet sitting on top of an airport tarmac.",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A large jetliner sitting on top of an airport runway.",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A large jetliner sitting on top of an airport tarmac.",
+      "n_rows": 60,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 5
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A large passenger jet flying through a blue sky.",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A man riding on the back of a blue motorcycle.",
+      "n_rows": 18,
+      "n_reals_per_split": {
+        "train": 2,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A man riding on the back of a motorcycle down a street.",
+      "n_rows": 48,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 2,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A man standing next to a parked motorcycle.",
+      "n_rows": 42,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 2
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A man that is sitting on a motorcycle.",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A man walking down a street holding an umbrella.",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A motorcycle parked on the side of a road.",
+      "n_rows": 18,
+      "n_reals_per_split": {
+        "train": 1,
+        "validation": 2
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A plane that is flying in the air.",
+      "n_rows": 12,
+      "n_reals_per_split": {
+        "train": 1,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A red double decker bus driving down a street.",
+      "n_rows": 18,
+      "n_reals_per_split": {
+        "train": 2,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A red fire hydrant sitting on the side of a road.",
+      "n_rows": 12,
+      "n_reals_per_split": {
+        "train": 1,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A red stop sign sitting on the side of a road.",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A street sign hanging from the side of a metal pole.",
+      "n_rows": 12,
+      "n_reals_per_split": {
+        "train": 1,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A table and some chairs in a room.",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A train engine carrying carts down a track.",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A white refrigerator freezer sitting inside of a kitchen.",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A white stove top oven sitting inside of a kitchen.",
+      "n_rows": 42,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A white toilet sitting in a bathroom next to a sink.",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A white toilet sitting in a bathroom next to a wall.",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A white toilet sitting inside of a bathroom.",
+      "n_rows": 24,
+      "n_reals_per_split": {
+        "train": 1,
+        "validation": 3
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A white toilet sitting next to a white bath tub.",
+      "n_rows": 42,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 2
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A white toilet sitting next to a window in a bathroom.",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "A zebra and giraffe that is in the dirt.",
+      "n_rows": 12,
+      "n_reals_per_split": {
+        "train": 1,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "I am unable to see the image above.",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "Two giraffe standing next to each other on a lush green fiel",
+      "n_rows": 12,
+      "n_reals_per_split": {
+        "train": 1,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "Two giraffes that are standing in the grass.",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "a bathroom that has a sink and a toilet in it",
+      "n_rows": 12,
+      "n_reals_per_split": {
+        "train": 1,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "a bathroom with a toilet and a bath tub",
+      "n_rows": 12,
+      "n_reals_per_split": {
+        "train": 1,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "a close up of a street sign with buildings in the background",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "a couple of giraffes are standing in a pin",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "a large air plane flying in the air",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "a train on a train track at a train station",
+      "n_rows": 12,
+      "n_reals_per_split": {
+        "train": 1,
+        "validation": 1
+      },
+      "real_hash_overlap_across_splits": false
+    },
+    {
+      "caption": "cars that are stopped at a traffic light",
+      "n_rows": 36,
+      "n_reals_per_split": {
+        "test": 5,
+        "train": 1
+      },
+      "real_hash_overlap_across_splits": false
+    }
+  ]
+}

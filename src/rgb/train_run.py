@@ -38,17 +38,19 @@ import pandas as pd
 import torch
 from torch.utils.data import DataLoader
 
+from src.data.deduplicated_manifest import DATASET_VERSION, manifest_dir
 from src.data.split_dataset import (
     SUPPORTED_RESOLUTIONS,
     SUPPORTED_TRAIN_FRACTIONS,
     SplitImageDataset,
 )
 from src.evaluation.evaluator import ModelEvaluator
-from src.evaluation.metrics import compute_binary_metrics, select_threshold_on_validation
 from src.experiments.config import ExperimentConfig
 from src.experiments.registry import ExperimentRegistry, build_default_registry
 from src.fusion.late_fusion import get_fusion_validation_partitions
 from src.rgb.split_dataset import MODE_CHANNELS, RGBSplitDataset
+from src.rgb.input_contract import resolve_input_kind
+from src.rgb.pid_cache import configured_pid_cache
 from src.training.models import build_model
 from src.training.resource_safety import (
     PREDICTION_COLUMNS,
@@ -65,6 +67,7 @@ from src.training.resource_safety import (
     resolve_repo_path,
     validate_prediction_dataframe,
 )
+from src.data.parquet_rows import group_shuffled_sampler
 from src.training.trainer import PyTorchTrainer, resolve_device
 
 # ==============================================================================
@@ -147,20 +150,23 @@ def _make_bounded_loader(
     pin_memory: bool,
 ) -> DataLoader:
     nw = max(0, min(int(num_workers), 2))
+    sampler = group_shuffled_sampler(dataset) if shuffle else None
     generator = None
-    if shuffle:
+    if shuffle and sampler is None:
         generator = torch.Generator()
         generator.manual_seed(int(seed))
     kwargs: Dict[str, Any] = {
         "batch_size": int(batch_size),
-        "shuffle": shuffle,
+        "shuffle": bool(shuffle and sampler is None),
         "num_workers": nw,
         "pin_memory": pin_memory,
         "drop_last": False,
         "generator": generator,
     }
+    if sampler is not None:
+        kwargs["sampler"] = sampler
     if nw > 0:
-        kwargs["persistent_workers"] = False
+        kwargs["persistent_workers"] = True
         kwargs["prefetch_factor"] = 2
     return DataLoader(dataset, **kwargs)
 
@@ -234,10 +240,8 @@ def validate_rgb_experiment_config(config: ExperimentConfig) -> Dict[str, Any]:
         raise ValueError(f"Unsupported resolution {config.resolution}.")
     if float(config.train_fraction) not in SUPPORTED_TRAIN_FRACTIONS:
         raise ValueError(f"Unsupported train_fraction {config.train_fraction}.")
-    mode = config.feature_representation.get("mode")
-    if mode not in MODE_CHANNELS:
-        raise ValueError(f"Unsupported RGB mode {mode!r}. Expected one of {tuple(MODE_CHANNELS.keys())}.")
-    return {"mode": mode, "in_channels": MODE_CHANNELS[mode]}
+    input_kind = resolve_input_kind(config.feature_representation)
+    return {"input_kind": input_kind, "in_channels": MODE_CHANNELS[input_kind]}
 
 
 def _is_experiment_completed(
@@ -308,6 +312,9 @@ def run_rgb_experiment(
     guard.check_vram(resolved_dev, stage=f"before_{config.experiment_id}")
 
     cfg = ExperimentConfig.from_dict(config.to_dict())
+    if manifest_dir() is None:
+        raise RuntimeError("Set MINOR_DEDUP_MANIFEST_DIR to the verified deduplicated manifest before RGB training.")
+    cfg.dataset_version = DATASET_VERSION
     cfg.output_dir = resolve_repo_path(cfg.output_dir)
     cfg.checkpoint_dir = resolve_repo_path(cfg.checkpoint_dir)
     cfg.use_amp = bool(USE_AMP and resolved_dev.type == "cuda")
@@ -320,7 +327,7 @@ def run_rgb_experiment(
     cfg.batch_size = max(1, effective_bs)
 
     rgb_info = validate_rgb_experiment_config(cfg)
-    mode = rgb_info["mode"]
+    input_kind = rgb_info["input_kind"]
 
     exp_dir = cfg.output_dir
     os.makedirs(exp_dir, exist_ok=True)
@@ -352,11 +359,11 @@ def run_rgb_experiment(
 
     try:
         logger.info(
-            "Starting RGB '%s' | arch=%s-%s | mode=%s (%dch) | r=%d | frac=%.2f | bs=%d (req=%d) | dev=%s | RAM=%.1fMB",
+            "Starting RGB '%s' | arch=%s-%s | input=%s (%dch) | r=%d | frac=%.2f | bs=%d (req=%d) | dev=%s | RAM=%.1fMB",
             cfg.experiment_id,
             cfg.model_architecture,
             cfg.model_variant,
-            mode,
+            input_kind,
             rgb_info["in_channels"],
             cfg.resolution,
             cfg.train_fraction,
@@ -382,7 +389,8 @@ def run_rgb_experiment(
 
         tr_ds = RGBSplitDataset(
             split="train",
-            mode=mode,
+            input_kind=input_kind,
+            pid_cache=configured_pid_cache(cfg.resolution, "train") if input_kind == "rgb_pid" else None,
             resolution=cfg.resolution,
             train_fraction=cfg.train_fraction,
             subset_seed=cfg.seed,
@@ -402,17 +410,19 @@ def run_rgb_experiment(
             thr_allowed_set = set(val_parts["threshold_sel"])
             va_es_ds = RGBSplitDataset(
                 split="validation",
-                mode=mode,
+                input_kind=input_kind,
+                pid_cache=configured_pid_cache(cfg.resolution, "validation") if input_kind == "rgb_pid" else None,
                 resolution=cfg.resolution,
                 train_fraction=1.0,
                 return_metadata=False,
                 allowed_sample_idxs=es_idxs,
             )
-            val_protocol_mode = "three_way_3600_2700_2700"
+            val_protocol_mode = f"three_way_{len(val_parts['ae_val'])}_{len(val_parts['fusion_cal'])}_{len(val_parts['threshold_sel'])}_deduplicated"
         else:
             va_es_base = RGBSplitDataset(
                 split="validation",
-                mode=mode,
+                input_kind=input_kind,
+                pid_cache=configured_pid_cache(cfg.resolution, "validation") if input_kind == "rgb_pid" else None,
                 resolution=cfg.resolution,
                 train_fraction=1.0,
                 return_metadata=False,
@@ -429,15 +439,48 @@ def run_rgb_experiment(
 
         model = build_model(cfg)
         extra_meta = {
-            "rgb_mode": mode,
+            "rgb_input": input_kind,
             "requested_batch_size": requested_bs,
             "actual_batch_size": cfg.batch_size,
             "train_sample_count": len(tr_records),
             "train_identity_hash": _hash_records(tr_records),
             "validation_partition_mode": val_protocol_mode,
         }
+        def _log_epoch_progress(event: Dict[str, Any]) -> None:
+            resources = event.get("resources", {})
+            logger.info(
+                "stage=train config=%s epoch=%d/%d train_loss=%.6f val_loss=%.6f lr=%.3g "
+                "best_epoch=%d early_stop_wait=%d/%d elapsed_epoch=%.1fs eta=%.1fh "
+                "samples=%d/%d rss=%.0fMB ram_available=%.0fMB vram=%.0f/%.0fMB checkpoint=%s",
+                cfg.experiment_id,
+                event["epoch_number"],
+                event["total_epochs"],
+                event["train_loss"],
+                event["val_loss"],
+                event["lr"],
+                event["best_epoch"] + 1,
+                event["epochs_without_improvement"],
+                event["early_stopping_patience"],
+                event["epoch_duration_sec"],
+                event["estimated_remaining_sec"] / 3600.0,
+                event["samples_seen"],
+                event["train_samples_per_epoch"] * event["epoch_number"],
+                resources.get("process_rss_mb", 0.0),
+                resources.get("sys_available_ram_mb", 0.0),
+                resources.get("cuda_allocated_mb", 0.0),
+                resources.get("cuda_total_vram_mb", 0.0),
+                event["checkpoint_status"],
+            )
+            for handler in logger.handlers:
+                handler.flush()
+
         trainer = PyTorchTrainer(
-            model, cfg, device=str(resolved_dev), extra_metadata=extra_meta, memory_guard=guard
+            model,
+            cfg,
+            device=str(resolved_dev),
+            extra_metadata=extra_meta,
+            memory_guard=guard,
+            progress_callback=_log_epoch_progress,
         )
         train_summary = trainer.fit(tr_loader, va_es_loader, resume=resume)
 
@@ -446,35 +489,24 @@ def run_rgb_experiment(
         tr_loader = va_es_loader = tr_ds = va_es_ds = trainer = model = None
         MemoryGuard.release(resolved_dev)
 
-        # Evaluate on validation using best checkpoint (never touches test)
+        # Canonical validation prediction table — single inference pass (P1/P4)
         evaluator = ModelEvaluator(experiment_dir=exp_dir, device=str(resolved_dev))
-        val_results = evaluator.evaluate_validation(
-            threshold_criterion="balanced_accuracy",
-            max_samples=max_val_samples,
-            num_workers=num_workers,
-            run_robustness=False,
-        )
-
-        # Re-predict full validation (or capped) to save standardized validation_predictions.parquet
-        # and freeze threshold strictly on threshold_sel (2,700) when full 9,000 validation is used
         pred_raw_df, _ = evaluator._predict_split(
             "validation", max_samples=max_val_samples, num_workers=num_workers
         )
         pred_df = pred_raw_df.rename(columns={"score": "raw_score"})[list(PREDICTION_COLUMNS)]
         pred_df = validate_prediction_dataframe(pred_df, expected_split="validation")
 
-        if val_protocol_mode == "three_way_3600_2700_2700" and thr_allowed_set is not None:
-            thr_mask = pred_df["sample_idx"].isin(thr_allowed_set).to_numpy()
-            y_thr = pred_df.loc[thr_mask, "label_a"].to_numpy(dtype=np.int64)
-            s_thr = pred_df.loc[thr_mask, "raw_score"].to_numpy(dtype=np.float64)
-            thr_info = select_threshold_on_validation(
-                y_thr, s_thr, split="validation", criterion="balanced_accuracy"
-            )
-            val_results["frozen_threshold"] = float(thr_info["threshold"])
-            val_results["threshold_selection"] = thr_info
-            val_results["threshold_selection_partition"] = "threshold_sel_2700"
-            val_results["metrics"] = compute_binary_metrics(y_thr, s_thr, threshold=float(thr_info["threshold"]))
-            atomic_write_json(val_results, os.path.join(exp_dir, "validation_results.json"))
+        # Consistent validation results built from the canonical table above.
+        # Frozen threshold selected exclusively on threshold_sel sample IDs (never touches test).
+        val_results = evaluator.evaluate_validation(
+            threshold_criterion="balanced_accuracy",
+            max_samples=max_val_samples,
+            num_workers=num_workers,
+            run_robustness=False,
+            pred_df=pred_df,
+            threshold_sel_ids=sorted(thr_allowed_set) if thr_allowed_set is not None else None,
+        )
 
         val_pred_path = os.path.join(exp_dir, "validation_predictions.parquet")
         atomic_write_parquet(pred_df, val_pred_path)
@@ -607,6 +639,9 @@ def main() -> None:
     adjusted_configs: List[ExperimentConfig] = []
     for cfg in configs:
         c = ExperimentConfig.from_dict(cfg.to_dict())
+        if manifest_dir() is None:
+            raise RuntimeError("Set MINOR_DEDUP_MANIFEST_DIR to the verified deduplicated manifest before RGB training.")
+        c.dataset_version = DATASET_VERSION
         c.output_dir = os.path.join(out_root, c.experiment_id)
         c.checkpoint_dir = os.path.join(c.output_dir, "checkpoints")
         if args.max_epochs is not None:
@@ -619,7 +654,7 @@ def main() -> None:
                 "experiment_id": c.experiment_id,
                 "group": c.group,
                 "arch": f"{c.model_architecture}-{c.model_variant}",
-                "mode": c.feature_representation.get("mode"),
+                "input": resolve_input_kind(c.feature_representation),
                 "resolution": c.resolution,
                 "train_fraction": c.train_fraction,
                 "batch_size": min(c.batch_size, args.batch_size or c.batch_size, MAX_BATCH_SIZE),

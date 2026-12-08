@@ -14,6 +14,7 @@ import torch
 from torch.utils.data import DataLoader, Dataset, Subset
 
 from src.data.materializer import PREPROCESSING_VERSION
+from src.data.deduplicated_manifest import retained_sample_idxs, validate_identity_records
 
 from .dataset import AEDictAdapter
 from .feature_extractor import FeatureExtractorConfig, MobileNetV3FeatureExtractor
@@ -165,6 +166,8 @@ def load_feature_cache(
             f"expected {expected_num_samples}, got {features.size(0)}."
         )
 
+    validate_identity_records(expected_split, sample_idxs, image_ids, labels)
+
     return InMemoryFeatureDataset(
         features=features,
         labels=labels,
@@ -213,6 +216,12 @@ def extract_features_from_dataset(
 
     if partial_path is not None and os.path.isfile(partial_path) and not overwrite:
         partial = torch.load(partial_path, map_location="cpu", weights_only=False)
+        expected_ids = retained_sample_idxs(split_name)
+        if expected_ids is not None:
+            expected_order = sorted(expected_ids)
+            partial_ids = [int(x) for x in partial.get("sample_idxs", [])]
+            if partial_ids != expected_order[:len(partial_ids)]:
+                raise ValueError(f"Partial feature cache IDs do not match active deduplicated {split_name} manifest: {partial_path}")
         if (
             partial.get("split") == split_name
             and partial.get("backbone_name") == extractor.config.backbone_name
@@ -287,6 +296,7 @@ def extract_features_from_dataset(
         l2_normalize=extractor.config.l2_normalize,
         class_filter=None,
     )
+    validate_identity_records(split_name, ds.sample_idxs, ds.image_ids, ds.labels)
     if cache_path is not None:
         save_feature_cache(ds, cache_path)
         if partial_path is not None and os.path.isfile(partial_path):

@@ -1,0 +1,186 @@
+{
+  "total_rows": 96000,
+  "groups_total": 16000,
+  "groups_complete": 16000,
+  "groups_incomplete": 0,
+  "bad_caption_chunks": 9000,
+  "bad_label_a_chunks": 8433,
+  "bad_label_b_chunks": 9000,
+  "unique_captions": 8913,
+  "captions_in_multiple_groups": 1436,
+  "captions_crossing_splits": 37,
+  "groups_in_crossing_captions": 212,
+  "groups_per_split": {
+    "test": 7500,
+    "train": 7000,
+    "validation": 1500
+  },
+  "crossing_samples": [
+    {
+      "caption": "A cat laying on top of a wooden bench.",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "gids": [
+        "test#g81",
+        "test#g1276",
+        "test#g1581",
+        "test#g2776",
+        "test#g3081",
+        "test#g4276",
+        "test#g4581",
+        "test#g5776",
+        "test#g6081",
+        "test#g7276",
+        "train#g6313"
+      ]
+    },
+    {
+      "caption": "A red stop sign sitting on the side of a road.",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "gids": [
+        "test#g156",
+        "test#g1656",
+        "test#g3156",
+        "test#g4656",
+        "test#g6156",
+        "train#g4562"
+      ]
+    },
+    {
+      "caption": "A group of people enjoying a day at the beach.",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "gids": [
+        "test#g195",
+        "test#g1695",
+        "test#g3195",
+        "test#g4695",
+        "test#g6195",
+        "train#g2346"
+      ]
+    },
+    {
+      "caption": "A group of people standing around a kitchen preparing food.",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "gids": [
+        "test#g202",
+        "test#g1012",
+        "test#g1702",
+        "test#g2512",
+        "test#g3202",
+        "test#g4012",
+        "test#g4702",
+        "test#g5512",
+        "test#g6202",
+        "test#g7012",
+        "train#g3642"
+      ]
+    },
+    {
+      "caption": "A kitchen with a black stove top oven.",
+      "splits": [
+        "test",
+        "validation"
+      ],
+      "gids": [
+        "test#g206",
+        "test#g1458",
+        "test#g1706",
+        "test#g2958",
+        "test#g3206",
+        "test#g4458",
+        "test#g4706",
+        "test#g5958",
+        "test#g6206",
+        "test#g7458",
+        "validation#g541"
+      ]
+    },
+    {
+      "caption": "A clean bathroom is seen in this image.",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "gids": [
+        "test#g215",
+        "test#g1715",
+        "test#g3215",
+        "test#g4715",
+        "test#g6215",
+        "train#g4445",
+        "train#g5682"
+      ]
+    },
+    {
+      "caption": "A bathroom with a white toilet next to a walk in shower.",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "gids": [
+        "test#g238",
+        "test#g1738",
+        "test#g3238",
+        "test#g4738",
+        "test#g6238",
+        "train#g2850"
+      ]
+    },
+    {
+      "caption": "I am unable to see the image above.",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "gids": [
+        "test#g283",
+        "test#g1783",
+        "test#g3283",
+        "test#g4783",
+        "test#g6283",
+        "train#g1271"
+      ]
+    },
+    {
+      "caption": "Two giraffes that are standing in the grass.",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "gids": [
+        "test#g427",
+        "test#g1927",
+        "test#g3427",
+        "test#g4927",
+        "test#g6427",
+        "train#g4279"
+      ]
+    },
+    {
+      "caption": "A white toilet sitting in a bathroom next to a wall.",
+      "splits": [
+        "test",
+        "train"
+      ],
+      "gids": [
+        "test#g484",
+        "test#g1984",
+        "test#g3484",
+        "test#g4984",
+        "test#g6484",
+        "train#g11"
+      ]
+    }
+  ]
+}

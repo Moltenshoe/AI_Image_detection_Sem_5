@@ -1,0 +1,11 @@
+{
+  "experiment_id": "forensic_xgb_default_branch_D_MFR_f100",
+  "feature_count": 5,
+  "features": [
+    "mfr_absmean",
+    "mfr_std",
+    "mfr_energy",
+    "mfr_kurtosis",
+    "mfr_entropy"
+  ]
+}

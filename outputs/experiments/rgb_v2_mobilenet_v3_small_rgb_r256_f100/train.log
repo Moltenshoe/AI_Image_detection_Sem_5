@@ -1,0 +1,42 @@
+2026-12-07 15:31:23,725 [INFO] Starting RGB 'rgb_v2_mobilenet_v3_small_rgb_r256_f100' | arch=mobilenet_v3-small | input=rgb (3ch) | r=256 | frac=1.00 | bs=16 (req=32) | dev=cuda | RAM=1151.5MB
+2026-12-07 15:32:58,011 [INFO] stage=train config=rgb_v2_mobilenet_v3_small_rgb_r256_f100 epoch=1/20 train_loss=0.369825 val_loss=0.311201 lr=0.0003 best_epoch=1 early_stop_wait=0/8 elapsed_epoch=93.6s eta=0.5h samples=41969/41969 rss=604MB ram_available=1559MB vram=40/3787MB checkpoint=best_and_last_saved
+2026-12-07 15:32:58,012 [ERROR] RGB experiment 'rgb_v2_mobilenet_v3_small_rgb_r256_f100' failed: System available RAM (1.52 GB) fell below safety threshold (3.81 GB) during 'pytorch_epoch_1_start'.
+Traceback (most recent call last):
+  File "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/src/rgb/train_run.py", line 485, in run_rgb_experiment
+    train_summary = trainer.fit(tr_loader, va_es_loader, resume=resume)
+  File "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/src/training/trainer.py", line 275, in fit
+    self.memory_guard.check_ram(stage=f"pytorch_epoch_{epoch}_start")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/src/training/resource_safety.py", line 198, in check_ram
+    raise ResourceLimitError(
+    ...<2 lines>...
+    )
+src.training.resource_safety.ResourceLimitError: System available RAM (1.52 GB) fell below safety threshold (3.81 GB) during 'pytorch_epoch_1_start'.
+2026-12-07 15:45:32,610 [INFO] Starting RGB 'rgb_v2_mobilenet_v3_small_rgb_r256_f100' | arch=mobilenet_v3-small | input=rgb (3ch) | r=256 | frac=1.00 | bs=16 (req=32) | dev=cuda | RAM=1150.2MB
+2026-12-07 15:47:13,504 [INFO] stage=train config=rgb_v2_mobilenet_v3_small_rgb_r256_f100 epoch=2/20 train_loss=0.307798 val_loss=0.313034 lr=0.0003 best_epoch=1 early_stop_wait=1/8 elapsed_epoch=100.1s eta=0.5h samples=83938/83938 rss=957MB ram_available=1412MB vram=40/3787MB checkpoint=last_saved
+2026-12-07 15:47:13,505 [ERROR] RGB experiment 'rgb_v2_mobilenet_v3_small_rgb_r256_f100' failed: System available RAM (1.38 GB) fell below safety threshold (3.81 GB) during 'pytorch_epoch_2_start'.
+Traceback (most recent call last):
+  File "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/src/rgb/train_run.py", line 485, in run_rgb_experiment
+    train_summary = trainer.fit(tr_loader, va_es_loader, resume=resume)
+  File "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/src/training/trainer.py", line 275, in fit
+    self.memory_guard.check_ram(stage=f"pytorch_epoch_{epoch}_start")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/src/training/resource_safety.py", line 198, in check_ram
+    raise ResourceLimitError(
+    ...<2 lines>...
+    )
+src.training.resource_safety.ResourceLimitError: System available RAM (1.38 GB) fell below safety threshold (3.81 GB) during 'pytorch_epoch_2_start'.
+2026-12-07 16:01:15,892 [INFO] Starting RGB 'rgb_v2_mobilenet_v3_small_rgb_r256_f100' | arch=mobilenet_v3-small | input=rgb (3ch) | r=256 | frac=1.00 | bs=16 (req=32) | dev=cuda | RAM=1151.6MB
+2026-12-07 16:03:06,353 [INFO] stage=train config=rgb_v2_mobilenet_v3_small_rgb_r256_f100 epoch=3/20 train_loss=0.282804 val_loss=0.267856 lr=0.0003 best_epoch=3 early_stop_wait=0/8 elapsed_epoch=109.7s eta=0.5h samples=125907/125907 rss=6261MB ram_available=5484MB vram=40/3787MB checkpoint=best_and_last_saved
+2026-12-07 16:04:52,699 [INFO] stage=train config=rgb_v2_mobilenet_v3_small_rgb_r256_f100 epoch=4/20 train_loss=0.259153 val_loss=0.286595 lr=0.0003 best_epoch=3 early_stop_wait=1/8 elapsed_epoch=106.2s eta=0.5h samples=167876/167876 rss=6265MB ram_available=5481MB vram=40/3787MB checkpoint=last_saved
+2026-12-07 16:06:38,682 [INFO] stage=train config=rgb_v2_mobilenet_v3_small_rgb_r256_f100 epoch=5/20 train_loss=0.245509 val_loss=0.292927 lr=0.0003 best_epoch=3 early_stop_wait=2/8 elapsed_epoch=105.9s eta=0.4h samples=209845/209845 rss=6277MB ram_available=5304MB vram=40/3787MB checkpoint=last_saved
+2026-12-07 16:08:24,993 [INFO] stage=train config=rgb_v2_mobilenet_v3_small_rgb_r256_f100 epoch=6/20 train_loss=0.228920 val_loss=0.258965 lr=0.0003 best_epoch=6 early_stop_wait=0/8 elapsed_epoch=106.2s eta=0.4h samples=251814/251814 rss=6313MB ram_available=5322MB vram=40/3787MB checkpoint=best_and_last_saved
+2026-12-07 16:10:10,848 [INFO] stage=train config=rgb_v2_mobilenet_v3_small_rgb_r256_f100 epoch=7/20 train_loss=0.216911 val_loss=0.281211 lr=0.0003 best_epoch=6 early_stop_wait=1/8 elapsed_epoch=105.7s eta=0.4h samples=293783/293783 rss=6305MB ram_available=5324MB vram=40/3787MB checkpoint=last_saved
+2026-12-07 16:11:57,466 [INFO] stage=train config=rgb_v2_mobilenet_v3_small_rgb_r256_f100 epoch=8/20 train_loss=0.203477 val_loss=0.308609 lr=0.0003 best_epoch=6 early_stop_wait=2/8 elapsed_epoch=106.5s eta=0.3h samples=335752/335752 rss=6320MB ram_available=5339MB vram=40/3787MB checkpoint=last_saved
+2026-12-07 16:13:44,095 [INFO] stage=train config=rgb_v2_mobilenet_v3_small_rgb_r256_f100 epoch=9/20 train_loss=0.192893 val_loss=0.324344 lr=0.0003 best_epoch=6 early_stop_wait=3/8 elapsed_epoch=106.5s eta=0.3h samples=377721/377721 rss=6341MB ram_available=5290MB vram=40/3787MB checkpoint=last_saved
+2026-12-07 16:15:30,124 [INFO] stage=train config=rgb_v2_mobilenet_v3_small_rgb_r256_f100 epoch=10/20 train_loss=0.181415 val_loss=0.334671 lr=0.0003 best_epoch=6 early_stop_wait=4/8 elapsed_epoch=105.9s eta=0.3h samples=419690/419690 rss=6338MB ram_available=5324MB vram=40/3787MB checkpoint=last_saved
+2026-12-07 16:17:15,921 [INFO] stage=train config=rgb_v2_mobilenet_v3_small_rgb_r256_f100 epoch=11/20 train_loss=0.169792 val_loss=0.311289 lr=0.00015 best_epoch=6 early_stop_wait=5/8 elapsed_epoch=105.7s eta=0.3h samples=461659/461659 rss=6331MB ram_available=5405MB vram=40/3787MB checkpoint=last_saved
+2026-12-07 16:19:01,436 [INFO] stage=train config=rgb_v2_mobilenet_v3_small_rgb_r256_f100 epoch=12/20 train_loss=0.131015 val_loss=0.454041 lr=0.00015 best_epoch=6 early_stop_wait=6/8 elapsed_epoch=105.4s eta=0.2h samples=503628/503628 rss=6328MB ram_available=5372MB vram=40/3787MB checkpoint=last_saved
+2026-12-07 16:20:48,242 [INFO] stage=train config=rgb_v2_mobilenet_v3_small_rgb_r256_f100 epoch=13/20 train_loss=0.116666 val_loss=0.435927 lr=0.00015 best_epoch=6 early_stop_wait=7/8 elapsed_epoch=106.7s eta=0.2h samples=545597/545597 rss=6319MB ram_available=5371MB vram=40/3787MB checkpoint=last_saved
+2026-12-07 16:22:34,863 [INFO] stage=train config=rgb_v2_mobilenet_v3_small_rgb_r256_f100 epoch=14/20 train_loss=0.109210 val_loss=0.447694 lr=0.00015 best_epoch=6 early_stop_wait=8/8 elapsed_epoch=106.5s eta=0.2h samples=587566/587566 rss=5610MB ram_available=5793MB vram=40/3787MB checkpoint=last_saved
+2026-12-07 16:23:16,120 [INFO] Completed RGB 'rgb_v2_mobilenet_v3_small_rgb_r256_f100' in 1320.22s | val_roc_auc=0.9168 | thr=0.9327 | RSS=2357.3MB

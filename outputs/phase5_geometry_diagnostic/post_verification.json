@@ -1,0 +1,32 @@
+{
+  "n_samples_processed": 100,
+  "both_conditions_same_ids": true,
+  "identical_ids_to_manifest": true,
+  "all_prediction_files_complete_and_aligned": true,
+  "per_file": {
+    "forensic_logreg_default_b111_pca83_r256_f100_predictions.csv": {
+      "rows": 100,
+      "complete": true
+    },
+    "forensic_mlp_small_b111_r256_f100_predictions.csv": {
+      "rows": 100,
+      "complete": true
+    },
+    "forensic_xgb_default_b111_pca83_r256_f100_predictions.csv": {
+      "rows": 100,
+      "complete": true
+    },
+    "rgb_mobilenet_v3_small_mode_A_r256_f100_predictions.csv": {
+      "rows": 100,
+      "complete": true
+    }
+  },
+  "no_test_samples_accessed": "only data/defactify/data/validation-*.parquet opened",
+  "no_model_retrained_or_refit": true,
+  "reproducible_from": [
+    "config.json",
+    "sample_manifest.csv",
+    "run_geometry_diagnostic.py"
+  ],
+  "partial_reason": null
+}

@@ -21,7 +21,7 @@
 
 ## RGB pipeline
 
-- `RGB_PIPELINE.md` — RGB spatial representations (Lab, PiD) and Block 3/4 integration
+- `RGB_PIPELINE.md` — active RGB/RGB+PiD inputs, optional cache, experiment matrix and Block 3/4 integration (historical Lab retained but inactive)
 
 ## Autoencoder (AE) pipeline
 
@@ -41,6 +41,10 @@
 - `PROJECT_STATUS.md` — high-level project status and completed/pending tracker
 - `BRANCH_E_AUDIT_STATE.MD` — Branch E scientific and code audit checkpoint
 - `MODULE_MAP.md` — comprehensive module inventory and architectural registry
+- [`../outputs/phase7_test_evaluation_v1/final_report.md`](../outputs/phase7_test_evaluation_v1/final_report.md) — full 75-experiment forensic test evaluation
+- [`../outputs/phase9_training_dynamics_audit_v1/PHASE9_REPORT.md`](../outputs/phase9_training_dynamics_audit_v1/PHASE9_REPORT.md) — training dynamics, generalisation, error complementarity and documentation audit
+- [`../outputs/phase10_training_history_audit_v1/training_dynamics_analysis.md`](../outputs/phase10_training_history_audit_v1/training_dynamics_analysis.md) — root-qualified saved histories, configurations, and split/per-generator metric audit across 123 runs
+- [`../outputs/phase10_training_history_audit_v1/missing_data_report.md`](../outputs/phase10_training_history_audit_v1/missing_data_report.md) — coverage gaps, unreliable records, and unavailable training dynamics
 
 ## Research & Verification Reports
 

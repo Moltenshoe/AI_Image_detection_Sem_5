@@ -1,0 +1,14 @@
+{
+  "experiment_id": "forensic_logreg_default_branch_C_LBP_pca8_f100",
+  "feature_count": 8,
+  "features": [
+    "pca_000",
+    "pca_001",
+    "pca_002",
+    "pca_003",
+    "pca_004",
+    "pca_005",
+    "pca_006",
+    "pca_007"
+  ]
+}

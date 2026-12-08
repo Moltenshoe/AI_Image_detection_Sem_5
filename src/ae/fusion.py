@@ -48,6 +48,10 @@ def transform_fusion_features(
     missing = [c for c in FUSION_FEATURE_COLUMNS if c not in df.columns]
     if missing:
         raise ValueError(f"Missing required fusion feature columns: {missing}")
+    # Pixel-only contract: fusion inputs are model-derived pixel scores only.
+    from src.data.pixel_input_contract import assert_pixel_only_feature_names
+
+    assert_pixel_only_feature_names(FUSION_FEATURE_COLUMNS, context="AE fusion feature matrix")
 
     e_pr = np.log(np.clip(df["error_pixel_real"].to_numpy(dtype=np.float64), 0.0, None) + epsilon)
     e_pa = np.log(np.clip(df["error_pixel_ai"].to_numpy(dtype=np.float64), 0.0, None) + epsilon)

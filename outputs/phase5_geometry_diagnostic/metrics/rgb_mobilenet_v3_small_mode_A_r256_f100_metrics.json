@@ -1,0 +1,149 @@
+{
+  "experiment_id": "rgb_mobilenet_v3_small_mode_A_r256_f100",
+  "pipeline": "rgb",
+  "checkpoint_path": "outputs/experiments/rgb_mobilenet_v3_small_mode_A_r256_f100/checkpoints/best_checkpoint.pt",
+  "threshold": 0.5,
+  "threshold_source": "default_0.5_no_frozen_threshold_available",
+  "condition_A": {
+    "n_samples": 100,
+    "n_real": 50,
+    "n_ai": 50,
+    "roc_auc": 0.9152,
+    "pr_auc": 0.9074611705913511,
+    "accuracy": 0.82,
+    "balanced_accuracy": 0.8200000000000001,
+    "threshold": 0.5,
+    "confusion_matrix": {
+      "tn": 36,
+      "fp": 14,
+      "fn": 4,
+      "tp": 46
+    },
+    "mean_score_real": 0.33622709032148124,
+    "mean_score_ai": 0.873609102666378,
+    "precision_real": 0.9,
+    "recall_real": 0.72,
+    "f1_real": 0.7999999999999999,
+    "precision_ai": 0.7666666666666667,
+    "recall_ai": 0.92,
+    "f1_ai": 0.8363636363636363
+  },
+  "condition_B": {
+    "n_samples": 100,
+    "n_real": 50,
+    "n_ai": 50,
+    "roc_auc": 0.7244,
+    "pr_auc": 0.721176460182631,
+    "accuracy": 0.62,
+    "balanced_accuracy": 0.62,
+    "threshold": 0.5,
+    "confusion_matrix": {
+      "tn": 16,
+      "fp": 34,
+      "fn": 4,
+      "tp": 46
+    },
+    "mean_score_real": 0.65412249494344,
+    "mean_score_ai": 0.873609102666378,
+    "precision_real": 0.8,
+    "recall_real": 0.32,
+    "f1_real": 0.45714285714285713,
+    "precision_ai": 0.575,
+    "recall_ai": 0.92,
+    "f1_ai": 0.7076923076923077
+  },
+  "delta_B_minus_A": {
+    "roc_auc": -0.19079999999999997,
+    "pr_auc": -0.18628471040872008,
+    "accuracy": -0.19999999999999996,
+    "balanced_accuracy": -0.20000000000000007
+  },
+  "per_generator_A": {
+    "DALL-E3": {
+      "n": 10,
+      "label_a": 1,
+      "mean_score": 0.9699087977409363,
+      "std_score": 0.030571107209537113,
+      "accuracy_at_threshold": 1.0
+    },
+    "Midjourney": {
+      "n": 10,
+      "label_a": 1,
+      "mean_score": 0.7653722986578941,
+      "std_score": 0.27034864531635855,
+      "accuracy_at_threshold": 0.8
+    },
+    "Real": {
+      "n": 50,
+      "label_a": 0,
+      "mean_score": 0.33622709032148124,
+      "std_score": 0.3090423711165543,
+      "accuracy_at_threshold": 0.72
+    },
+    "SD2.1": {
+      "n": 10,
+      "label_a": 1,
+      "mean_score": 0.9479116797447205,
+      "std_score": 0.034478267422694525,
+      "accuracy_at_threshold": 1.0
+    },
+    "SD3": {
+      "n": 10,
+      "label_a": 1,
+      "mean_score": 0.8175132095813751,
+      "std_score": 0.20311583623560103,
+      "accuracy_at_threshold": 0.9
+    },
+    "SDXL": {
+      "n": 10,
+      "label_a": 1,
+      "mean_score": 0.8673395276069641,
+      "std_score": 0.2094686522730989,
+      "accuracy_at_threshold": 0.9
+    }
+  },
+  "per_generator_B": {
+    "DALL-E3": {
+      "n": 10,
+      "label_a": 1,
+      "mean_score": 0.9699087977409363,
+      "std_score": 0.030571107209537113,
+      "accuracy_at_threshold": 1.0
+    },
+    "Midjourney": {
+      "n": 10,
+      "label_a": 1,
+      "mean_score": 0.7653722986578941,
+      "std_score": 0.27034864531635855,
+      "accuracy_at_threshold": 0.8
+    },
+    "Real": {
+      "n": 50,
+      "label_a": 0,
+      "mean_score": 0.65412249494344,
+      "std_score": 0.32143752157780237,
+      "accuracy_at_threshold": 0.32
+    },
+    "SD2.1": {
+      "n": 10,
+      "label_a": 1,
+      "mean_score": 0.9479116797447205,
+      "std_score": 0.034478267422694525,
+      "accuracy_at_threshold": 1.0
+    },
+    "SD3": {
+      "n": 10,
+      "label_a": 1,
+      "mean_score": 0.8175132095813751,
+      "std_score": 0.20311583623560103,
+      "accuracy_at_threshold": 0.9
+    },
+    "SDXL": {
+      "n": 10,
+      "label_a": 1,
+      "mean_score": 0.8673395276069641,
+      "std_score": 0.2094686522730989,
+      "accuracy_at_threshold": 0.9
+    }
+  }
+}

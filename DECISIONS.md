@@ -360,3 +360,82 @@ The following remain open decisions:
 
 
 
+
+---
+
+## DEC-017 — Active RGB Inputs Are RGB and RGB+PiD; Lab Removed from Active Matrix
+
+**Status:** FINAL
+
+**Rationale:** The Lab local-correlation representation is removed from the active RGB pipeline because its cache storage requirements were impractical for the available hardware and storage (measured lossless cache needs exceeded the safe disk budget by a wide margin), and its on-the-fly computation dominated epoch time. Lab source modules, historical tests and historical results are preserved unchanged; they simply leave the active registry, datasets, runners, cache paths and current documentation. The active pipeline consists of RGB-only and RGB+PiD.
+
+**Scope note (supersedes DEC-016 matrix scope):** The revised user-directed matrix re-includes `MobileNetV3-Large` as one of the three RGB+PiD backbone variants. DEC-016's removal of MobileNetV3-Large from the old mode-based matrix is therefore superseded for the redesigned classification matrix; DEC-016 remains valid history and its clarification that the AE frozen feature-extraction use of MobileNetV3-Large is separate remains in force.
+
+The active Block 3 RGB classification matrix uses exactly two input kinds:
+`rgb` (three-channel RGB baseline) and `rgb_pid` (RGB followed by the approved
+PiD residual channels, DEC-015 implementation unchanged). PiD is computed after
+the canonical RGB image is resized to the experiment's target resolution.
+
+The active registry contains exactly 11 distinct configurations (RGB-only
+MobileNetV3-Small baseline; RGB+PiD MobileNetV3-Small baseline; three RGB+PiD
+backbone variants MobileNetV3-Large and ShuffleNetV2-Small/Large; three RGB+PiD
+resolution variants 128/192/224px sharing the 256px baseline; three RGB+PiD
+training-fraction variants 10/25/50% sharing the 100% baseline). The five
+AE/hybrid registrations are unchanged.
+
+Six-channel model stems preserve pretrained RGB weights and zero-initialize the
+added PiD channels; initial outputs with zero PiD channels match the RGB model.
+
+Optional PiD caching is restricted to complete deduplicated train/validation
+splits, keys entries by stable sample ID with image-ID/label verification, records
+resolution/PiD parameters/preprocessing version/manifest checksum/dtype/layout,
+uses bounded-memory atomic construction, rejects stale/incomplete/corrupt caches,
+falls back to exact on-the-fly PiD when no cache is configured, and requires a
+storage gate of estimated size plus temporary overhead plus at least 5 GiB free.
+
+Lab implementation modules, historical tests, and all historical results and
+checkpoints are preserved for auditability but are not part of active datasets,
+runners, cache paths, or the registry. Historical mode-based experiment IDs are
+never reused; revised experiments use distinct `rgb_v2_*` output identifiers.
+
+Operating constraints recorded with this decision:
+
+- Original Parquet data and official split membership remain unchanged; the
+deduplicated train/validation manifests are used for model development without
+renumbering sample IDs.
+- Historical checkpoints and results (including the completed Mode A run and the
+partial Lab-dependent Mode B run) must not be treated as results of the
+redesigned pipeline, and the Mode B run must not be resumed.
+- Test data must remain untouched until the evaluation stage.
+- Training has not yet started for the redesigned experiment matrix.
+
+---
+
+## DEC-018 — Generalization and Shortcut-Controlled Evaluation Take Priority Over Further Architecture Development
+
+**Status:** FINAL
+
+**Rationale:** The Phase 2 leakage investigation (2026-12-08,
+`outputs/rgb_v2_final_evaluation_v1/audit/phase2/phase2_leakage_investigation.md`)
+established that the Defactify dataset contains a perfect class-separating
+structural shortcut (original image dimensions/aspect ratio: every AI image is
+square at generator-specific native resolutions, every real photo is
+non-square), that canonical preprocessing makes related class-correlated
+differences visible in pixel statistics, and that the PiD models' performance
+depends on fine residual statistics that are fragile to Gaussian noise. The
+measured 0.9995 test ROC-AUC is valid for the existing Defactify test
+distribution but does not establish generalization.
+
+**Decision:** The project's next objective is a detector that generalizes
+beyond Defactify and does not depend on dataset-specific processing artifacts.
+Shortcut-controlled evaluation (and, in parallel, source-family-disjoint
+hardening) must be executed before further architecture development, and no
+model may be described as "generalizing" until evaluated under shortcut
+control, unseen-generator, and cross-dataset protocols. The prioritized plan is
+documented in `docs/GENERALIZATION_ROADMAP.md`; future experiments use the
+versioned `outputs/generalization_v1/` storage convention defined there and
+never overwrite historical results.
+
+**Scope note:** This decision does not change any finalized preprocessing,
+PiD (DEC-015), input-contract (DEC-003/DEC-017), or evaluation-metric
+decisions. It sets research priority and evidence standards only.

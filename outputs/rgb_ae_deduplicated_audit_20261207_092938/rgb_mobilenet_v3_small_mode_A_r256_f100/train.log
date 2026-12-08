@@ -1,0 +1,14 @@
+2026-12-07 09:32:07,208 [INFO] Starting RGB 'rgb_mobilenet_v3_small_mode_A_r256_f100' | arch=mobilenet_v3-small | mode=A (3ch) | r=256 | frac=1.00 | bs=16 (req=32) | dev=cuda | RAM=1141.7MB
+2026-12-07 09:33:44,569 [INFO] stage=train config=rgb_mobilenet_v3_small_mode_A_r256_f100 epoch=1/20 train_loss=0.365943 val_loss=0.335353 lr=0.0003 best_epoch=1 early_stop_wait=0/8 elapsed_epoch=96.8s eta=0.5h samples=41969/41969 rss=732MB ram_available=1058MB vram=40/3787MB checkpoint=best_and_last_saved
+2026-12-07 09:33:44,570 [ERROR] RGB experiment 'rgb_mobilenet_v3_small_mode_A_r256_f100' failed: System available RAM (1.03 GB) fell below safety threshold (3.81 GB) during 'pytorch_epoch_1_start'.
+Traceback (most recent call last):
+  File "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/src/rgb/train_run.py", line 482, in run_rgb_experiment
+    train_summary = trainer.fit(tr_loader, va_es_loader, resume=resume)
+  File "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/src/training/trainer.py", line 268, in fit
+    self.memory_guard.check_ram(stage=f"pytorch_epoch_{epoch}_start")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/src/training/resource_safety.py", line 181, in check_ram
+    raise ResourceLimitError(
+    ...<2 lines>...
+    )
+src.training.resource_safety.ResourceLimitError: System available RAM (1.03 GB) fell below safety threshold (3.81 GB) during 'pytorch_epoch_1_start'.

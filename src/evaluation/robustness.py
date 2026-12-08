@@ -12,8 +12,8 @@ from src.ae.robustness import apply_jpeg_compression
 from src.data.split_dataset import SplitImageDataset
 from src.experiments.config import ExperimentConfig
 from src.forensics.pipeline import ForensicPipeline
-from src.rgb.branch_a_lab import extract_branch_a_lab_maps
 from src.rgb.branch_b_nqp import compute_pid_residual
+from src.rgb.input_contract import resolve_input_kind
 from src.training.forensic_features import (
     CANONICAL_FORENSIC_BRANCHES,
     resolve_forensic_feature_names,
@@ -58,7 +58,7 @@ def evaluate_compression_robustness(
         if config.pipeline == "forensic"
         else None
     )
-    rgb_mode = config.feature_representation.get("mode", "A")
+    rgb_input = resolve_input_kind(config.feature_representation)
     dev = device or (
         next(model.parameters()).device if isinstance(model, nn.Module) else torch.device("cpu")
     )
@@ -87,9 +87,7 @@ def evaluate_compression_robustness(
                         score = float(torch.sigmoid(logit).item())
             else:
                 tensors = [rgb]
-                if rgb_mode in ("B", "D"):
-                    tensors.append(extract_branch_a_lab_maps(rgb))
-                if rgb_mode in ("C", "D"):
+                if rgb_input == "rgb_pid":
                     tensors.append(compute_pid_residual(rgb, s=0.2, sample_id=meta["image_id"]))
                 inp = torch.cat(tensors, dim=0).unsqueeze(0).to(dev)
                 assert isinstance(model, nn.Module)

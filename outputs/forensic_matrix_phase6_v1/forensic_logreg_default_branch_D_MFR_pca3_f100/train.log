@@ -1,0 +1,3 @@
+2026-12-06 22:10:50,689 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_D_MFR_pca3_f100' | arch=logistic_regression | rep=D_MFR | budget=None | frac=1.00 | seed=42 | RAM=1662.8 MB
+2026-12-06 22:10:50,907 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=3 | RAM=1666.4 MB
+2026-12-06 22:10:52,914 [INFO] Completed 'forensic_logreg_default_branch_D_MFR_pca3_f100' in 2.22s | val_roc_auc=0.6180 | thr=0.7988 | RAM=1667.3 MB

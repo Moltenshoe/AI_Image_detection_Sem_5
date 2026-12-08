@@ -1,0 +1,6 @@
+/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/phase8_train_performance_v1/phase8_evaluate.py:100: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  logits=m(torch.from_numpy(X[st:st+bs]).to(ev.device)); chunks.append(torch.sigmoid(logits).squeeze(-1).cpu().numpy())
+DONE forensic_mlp_small_b111_r256_f100 AUC=0.996134 PR=0.999181 BA=0.970886
+DONE forensic_mlp_large_b111_r256_f100 AUC=0.999023 PR=0.999803 BA=0.983186
+DONE forensic_xgb_default_b111_pca83_r256_f100 AUC=0.997372 PR=0.999455 BA=0.953643
+COMPLETE {"models": 3, "runtime_sec": 1.8057873249053955, "peak_rss_gb": 1.4614524841308594, "avail_gb": 8.573005676269531}

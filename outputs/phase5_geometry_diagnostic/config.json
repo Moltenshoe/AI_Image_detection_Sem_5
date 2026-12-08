@@ -1,0 +1,49 @@
+{
+  "purpose": "Phase 5 pixel-shortcut geometry sensitivity diagnostic",
+  "seed": 42,
+  "split": "validation",
+  "n_samples": 100,
+  "class_distribution": {
+    "real": 50,
+    "ai": 50
+  },
+  "generator_distribution": {
+    "Real": 50,
+    "SD2.1": 10,
+    "SDXL": 10,
+    "SD3": 10,
+    "DALL-E3": 10,
+    "Midjourney": 10
+  },
+  "condition_A": "src.data.preprocessing.preprocess (DEC-008: centered square crop + INTER_AREA 256x256, RGB uint8)",
+  "condition_B": {
+    "decode": "PIL decode of Image['bytes'] -> RGB",
+    "geometry": "full content preserved, aspect ratio preserved",
+    "padding": "constant neutral gray (128, 128, 128), symmetric, content centered",
+    "resize": "cv2.INTER_AREA to 256x256",
+    "output": "RGB uint8"
+  },
+  "models": [
+    {
+      "experiment_id": "forensic_mlp_small_b111_r256_f100",
+      "experiment_dir": "outputs/benchmark_phase3/forensic_mlp_small_b111_r256_f100"
+    },
+    {
+      "experiment_id": "forensic_xgb_default_b111_pca83_r256_f100",
+      "experiment_dir": "outputs/benchmark_phase3/forensic_xgb_default_b111_pca83_r256_f100"
+    },
+    {
+      "experiment_id": "forensic_logreg_default_b111_pca83_r256_f100",
+      "experiment_dir": "outputs/benchmark_phase3/forensic_logreg_default_b111_pca83_r256_f100"
+    },
+    {
+      "experiment_id": "rgb_mobilenet_v3_small_mode_A_r256_f100",
+      "experiment_dir": "outputs/experiments/rgb_mobilenet_v3_small_mode_A_r256_f100"
+    }
+  ],
+  "ae_model_expected_dir": "outputs/experiments/hybrid_ae_v2_small",
+  "ae_checkpoints_present": false,
+  "target_runtime_s": 600.0,
+  "absolute_runtime_s": 720.0,
+  "feature_cache_dir_read_only": "outputs/feature_cache"
+}

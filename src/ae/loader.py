@@ -21,6 +21,8 @@ from typing import Any, Callable, Optional, Union
 import torch
 from torch.utils.data import DataLoader
 
+from src.data.parquet_rows import group_shuffled_sampler
+
 from .dataset import AEDataset, AIAEDataset, RealAEDataset
 
 
@@ -71,10 +73,12 @@ def create_ae_loader(
         return_dict=return_dict,
     )
 
+    sampler = group_shuffled_sampler(dataset) if shuffle else None
     return DataLoader(
         dataset,
         batch_size=batch_size,
-        shuffle=shuffle,
+        shuffle=bool(shuffle and sampler is None),
+        sampler=sampler,
         num_workers=num_workers,
         pin_memory=pin_memory,
         **kwargs,

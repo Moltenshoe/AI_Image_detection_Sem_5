@@ -1,0 +1,118 @@
+{
+  "sample": {
+    "train": 6000,
+    "test": 6000,
+    "per_class_per_split": 3000,
+    "seed": 42
+  },
+  "results": [
+    {
+      "feature_set": "P_pixel_stats",
+      "classifier": "logreg",
+      "accuracy": 0.669,
+      "balanced_accuracy": 0.669,
+      "roc_auc": 0.7534868888888888,
+      "average_precision": 0.733140719174256,
+      "tn": 2391,
+      "fp": 609,
+      "fn": 1377,
+      "tp": 1623
+    },
+    {
+      "feature_set": "P_pixel_stats",
+      "classifier": "tree_depth3",
+      "accuracy": 0.6211666666666666,
+      "balanced_accuracy": 0.6211666666666666,
+      "roc_auc": 0.638350611111111,
+      "average_precision": 0.5873174763919863,
+      "tn": 1591,
+      "fp": 1409,
+      "fn": 864,
+      "tp": 2136
+    },
+    {
+      "feature_set": "P_pixel_stats",
+      "classifier": "forest_d8_100",
+      "accuracy": 0.6885,
+      "balanced_accuracy": 0.6885,
+      "roc_auc": 0.7595024444444445,
+      "average_precision": 0.7570468860374614,
+      "tn": 2275,
+      "fp": 725,
+      "fn": 1144,
+      "tp": 1856
+    },
+    {
+      "feature_set": "Q_metadata_dims",
+      "classifier": "logreg",
+      "accuracy": 0.8975,
+      "balanced_accuracy": 0.8975,
+      "roc_auc": 0.9566228888888889,
+      "average_precision": 0.9520449144536169,
+      "tn": 2385,
+      "fp": 615,
+      "fn": 0,
+      "tp": 3000
+    },
+    {
+      "feature_set": "Q_metadata_dims",
+      "classifier": "tree_depth3",
+      "accuracy": 0.99,
+      "balanced_accuracy": 0.99,
+      "roc_auc": 0.99608,
+      "average_precision": 0.9923137254901961,
+      "tn": 2940,
+      "fp": 60,
+      "fn": 0,
+      "tp": 3000
+    },
+    {
+      "feature_set": "Q_metadata_dims",
+      "classifier": "forest_d8_100",
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "roc_auc": 1.0,
+      "average_precision": 1.0,
+      "tn": 3000,
+      "fp": 0,
+      "fn": 0,
+      "tp": 3000
+    },
+    {
+      "feature_set": "R_pixel_plus_dims",
+      "classifier": "logreg",
+      "accuracy": 0.803,
+      "balanced_accuracy": 0.803,
+      "roc_auc": 0.8896428888888889,
+      "average_precision": 0.8802092695377958,
+      "tn": 2530,
+      "fp": 470,
+      "fn": 712,
+      "tp": 2288
+    },
+    {
+      "feature_set": "R_pixel_plus_dims",
+      "classifier": "tree_depth3",
+      "accuracy": 0.99,
+      "balanced_accuracy": 0.99,
+      "roc_auc": 0.99608,
+      "average_precision": 0.9923137254901961,
+      "tn": 2940,
+      "fp": 60,
+      "fn": 0,
+      "tp": 3000
+    },
+    {
+      "feature_set": "R_pixel_plus_dims",
+      "classifier": "forest_d8_100",
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "roc_auc": 1.0,
+      "average_precision": 1.0,
+      "tn": 3000,
+      "fp": 0,
+      "fn": 0,
+      "tp": 3000
+    }
+  ]
+}

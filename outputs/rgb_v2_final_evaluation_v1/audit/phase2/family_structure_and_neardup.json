@@ -1,0 +1,23 @@
+{
+  "structural_verification": {
+    "groups_total": 9943,
+    "all_group_sizes_multiple_of_6": true,
+    "all_groups_whole_family_multiples": true,
+    "nonconforming_groups": 0,
+    "project_split_equals_official_split": true
+  },
+  "shared_caption_strings_across_project_splits": 55,
+  "rows_involved": {
+    "train": 378,
+    "validation": 192,
+    "test": 1020
+  },
+  "cross_split_same_caption_content_check": {
+    "method": "64-bit dHash (8x8 gradient) Hamming distance, decoded originals; <=6/64 considered near-duplicate-ish, <=12 weakly similar",
+    "comparisons": 63,
+    "min_hamming_over_all_comparisons": 9,
+    "comparisons_with_min_hamming_le_6": 0,
+    "comparisons_with_min_hamming_le_12": 5
+  },
+  "interpretation": "If all_group_sizes_multiple_of_6 and all_groups_whole_family_multiples hold, every 6-row source family lies entirely inside one official split; project splits equal official splits, so no true source family crosses train/validation/test. Same-caption cross-split rows are caption collisions between different families; the dHash check tests whether any such pair is actually near-duplicate content."
+}

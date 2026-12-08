@@ -1,0 +1,49 @@
+{
+  "experiment_id": "forensic_logreg_default_branch_ABCD_pca63_f100",
+  "status": "completed",
+  "completed_at": "2026-12-06T22:11:43+0530",
+  "duration_sec": 2.39,
+  "environment": {
+    "device": "cpu",
+    "cpu_threads": 4,
+    "versions": {
+      "python": "3.14.7",
+      "platform": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "torch": "2.14.0+cu132",
+      "lightgbm": "4.7.0",
+      "xgboost": "3.4.1",
+      "catboost": "1.2.10",
+      "sklearn": "1.9.1"
+    }
+  },
+  "ram_start_mb": 1658.13,
+  "ram_end_mb": 1700.38,
+  "train_samples": 42000,
+  "train_real_count": 7000,
+  "train_ai_count": 35000,
+  "train_identity_hash": "1c88eebe884096e2",
+  "val_samples": 9000,
+  "val_real_count": 1500,
+  "val_ai_count": 7500,
+  "val_identity_hash": "7cbdb7d8749806e2",
+  "feature_count": 63,
+  "representation": "A+B+C_LBP+D_MFR",
+  "frozen_threshold": 0.7641595712788557,
+  "val_roc_auc": 0.9087516049382716,
+  "val_pr_auc": 0.9755737347547406,
+  "val_f1_score": 0.9270523667962497,
+  "train_summary": {
+    "experiment_id": "forensic_logreg_default_branch_ABCD_pca63_f100",
+    "best_val_loss": 0.24835984528698482,
+    "best_epoch": 0,
+    "epochs_run": 4,
+    "optimizer_steps": 10,
+    "samples_seen": 42000,
+    "best_checkpoint": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABCD_pca63_f100/checkpoints/best_checkpoint.pt",
+    "last_checkpoint": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABCD_pca63_f100/checkpoints/last_checkpoint.pt",
+    "history_path": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABCD_pca63_f100/training_history.json"
+  },
+  "validation_predictions_path": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/forensic_matrix_phase6_v1/forensic_logreg_default_branch_ABCD_pca63_f100/validation_predictions.parquet"
+}

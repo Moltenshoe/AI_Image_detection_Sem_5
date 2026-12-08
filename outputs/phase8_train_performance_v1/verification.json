@@ -1,0 +1,69 @@
+{
+  "phase": 8,
+  "status": "PASS",
+  "issues": [],
+  "models": {
+    "forensic_mlp_small_b111_r256_f100": {
+      "train_rows": 42000,
+      "unique_sample_ids": 42000,
+      "unique_image_ids": 42000,
+      "label_counts": {
+        "0": 7000,
+        "1": 35000
+      },
+      "split_values": [
+        "train"
+      ],
+      "finite_scores": true,
+      "threshold": 0.7944972417902025,
+      "checkpoint_sha256": "004816cc1ea64e3f56797ab929c8a7e3692f6de03de82665a70806e524f03883",
+      "metrics_recomputed": true,
+      "metric_discrepancies": 0
+    },
+    "forensic_mlp_large_b111_r256_f100": {
+      "train_rows": 42000,
+      "unique_sample_ids": 42000,
+      "unique_image_ids": 42000,
+      "label_counts": {
+        "0": 7000,
+        "1": 35000
+      },
+      "split_values": [
+        "train"
+      ],
+      "finite_scores": true,
+      "threshold": 0.915649605369854,
+      "checkpoint_sha256": "d86519e50f9cc467af3de25f93e7b7f8742708375c8cfdf2343c709e6b0d60d5",
+      "metrics_recomputed": true,
+      "metric_discrepancies": 0
+    },
+    "forensic_xgb_default_b111_pca83_r256_f100": {
+      "train_rows": 42000,
+      "unique_sample_ids": 42000,
+      "unique_image_ids": 42000,
+      "label_counts": {
+        "0": 7000,
+        "1": 35000
+      },
+      "split_values": [
+        "train"
+      ],
+      "finite_scores": true,
+      "threshold": 0.8845131457329034,
+      "checkpoint_sha256": "cbde684ca2d5e5ca29b5077b728ec64651d0dffdbe9e2a5827e5378ca194c78b",
+      "metrics_recomputed": true,
+      "metric_discrepancies": 0
+    }
+  },
+  "training_population": {
+    "n": 42000,
+    "real": 7000,
+    "ai": 35000,
+    "identity_hash": "1c88eebe884096e2",
+    "fraction": 1.0
+  },
+  "validation_test_reuse": {
+    "source": "outputs/phase7_test_evaluation_v1/validation_vs_test.csv",
+    "max_abs_discrepancy": 0.0
+  }
+}

@@ -8,8 +8,8 @@ This guide explains how to run the three independent training pipelines using **
 
 | Order | Pipeline | File to Open in VS Code | Compute Device | Registered Experiments |
 |---|---|---|---|---:|
-| **1st** | **Forensics** | [`src/forensics/train_run.py`](../src/forensics/train_run.py) | CPU (4 threads) | 44 |
-| **2nd** | **RGB** | [`src/rgb/train_run.py`](../src/rgb/train_run.py) | CUDA (with AMP) / CPU fallback | 12 active (13 in registry; MobileNetV3-Large removed per DEC-016) |
+| **1st** | **Forensics** | [`src/forensics/train_run.py`](../src/forensics/train_run.py) | CPU (4 threads) | 75 |
+| **2nd** | **RGB** | [`src/rgb/train_run.py`](../src/rgb/train_run.py) | CUDA (with AMP) / CPU fallback | 11 |
 | **3rd** | **Autoencoder (AE)** | [`src/ae/train_run.py`](../src/ae/train_run.py) | CUDA (with AMP) / CPU fallback | 5 |
 
 > **Important:** Each runner is strictly independent. Running one pipeline never launches another. Execute them one at a time and wait for each to finish before starting the next.
@@ -27,7 +27,7 @@ This guide explains how to run the three independent training pipelines using **
 
 - **Preflight Check:** Verifies required Python packages, dataset manifests (`data/processed/train/`, `data/forensic_dataset/`, `data/defactify/data/`), local pretrained weights (no unexpected downloads), free disk space (`>= 2.0 GB`), write permissions, and available RAM/VRAM before any training begins.
 - **Sequential Execution:** Runs all configured experiments for that pipeline one after another (never concurrently).
-- **Safe Resume (`RESUME_BY_DEFAULT = True`):** Automatically skips experiments that are already verified as `completed` (with matching config, seed, `train_fraction`, and `preprocessing_version`), and resumes incomplete PyTorch/AE experiments from their `last` checkpoint.
+- **Safe Resume (`RESUME_BY_DEFAULT = True`):** Automatically skips experiments that are already verified as `completed` and may resume incomplete PyTorch/AE experiments from their `last` checkpoint. Do not resume a historical checkpoint if its dataset, manifest, or input contract differs from the active experiment.
 - **Validation-Only Evaluation:** Evaluates on the validation split using the project's 3-way validation partition (`3,600` model validation / `2,700` fusion calibration / `2,700` threshold selection). **Test data is never evaluated automatically during training.**
 
 ---
@@ -49,6 +49,8 @@ Pipeline-level summaries are saved to:
 - `outputs/experiments/rgb_run_summary.json`
 - `outputs/experiments/ae_run_summary.json`
 
+The later read-only training-history audit is stored separately at [`outputs/phase10_training_history_audit_v1/`](../outputs/phase10_training_history_audit_v1/training_dynamics_analysis.md). It root-qualifies repeated run IDs, extracts persisted checkpoint histories, records saved split/per-generator metrics, and links existing prediction files without copying or regenerating them. It is an audit of saved records, not a replacement for the original experiment artifacts.
+
 ---
 
 ## 4. How to Customize Settings (Top-of-File Configuration)
@@ -57,6 +59,7 @@ Each runner has a clearly marked `# USER CONFIGURATION` section near the top of 
 
 - **Run only selected experiments:**
   Set `RUN_MODE = "selected"` and list IDs in `SELECTED_EXPERIMENT_IDS = ["..."]` (or `RUN_MODE = "group"` and `SELECTED_GROUP = "..."` for Forensics/RGB).
+- **Optional PiD cache:** set `MINOR_PID_CACHE_DIR` only after reviewing `docs/RGB_PIPELINE.md` and passing the `python -m src.rgb.pid_cache preflight` storage gate. Cache construction is train/validation only and is not performed by the training runner.
 - **Change batch size (RGB / AE):**
   Adjust `INITIAL_BATCH_SIZE` / `MAX_BATCH_SIZE` in `src/rgb/train_run.py`, or `PIXEL_BATCH_SIZE` / `FEATURE_BATCH_SIZE` in `src/ae/train_run.py`.
 - **Change RAM / VRAM / CPU limits:**

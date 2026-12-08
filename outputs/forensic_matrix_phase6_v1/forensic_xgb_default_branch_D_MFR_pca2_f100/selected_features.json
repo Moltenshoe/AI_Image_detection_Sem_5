@@ -1,0 +1,8 @@
+{
+  "experiment_id": "forensic_xgb_default_branch_D_MFR_pca2_f100",
+  "feature_count": 2,
+  "features": [
+    "pca_000",
+    "pca_001"
+  ]
+}

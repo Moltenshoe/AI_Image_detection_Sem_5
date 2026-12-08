@@ -1,0 +1,52 @@
+{
+  "experiment_id": "rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100",
+  "pipeline": "rgb",
+  "resolution": 192,
+  "train_fraction": 1.0,
+  "feature_representation": {
+    "input": "rgb_pid",
+    "channel_order": [
+      "R",
+      "G",
+      "B",
+      "PiD_R",
+      "PiD_G",
+      "PiD_B"
+    ]
+  },
+  "model_architecture": "mobilenet_v3",
+  "model_variant": "small",
+  "model_params": {
+    "pretrained": false,
+    "dropout": 0.2
+  },
+  "optimizer": {
+    "name": "adamw",
+    "lr": 0.0003,
+    "weight_decay": 0.0001
+  },
+  "scheduler": {
+    "name": "reduce_on_plateau",
+    "factor": 0.5,
+    "patience": 4,
+    "min_lr": 1e-06
+  },
+  "batch_size": 16,
+  "max_epochs": 20,
+  "early_stopping": {
+    "patience": 8,
+    "min_delta": 1e-05,
+    "monitor": "val_loss"
+  },
+  "seed": 42,
+  "dataset_version": "defactify_v1_deduplicated_split_v1",
+  "preprocessing_version": "v2",
+  "validation_protocol": "standard_val",
+  "output_dir": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/experiments/rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100",
+  "checkpoint_dir": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/experiments/rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100/checkpoints",
+  "use_amp": true,
+  "notes": "MobileNetV3-Small RGB+PiD at 192x192; canonical RGB is resized before PiD extraction.",
+  "group": "rgb_resolutions",
+  "feature_cache_key": "5711426e89e78d7b",
+  "checkpoint_compatibility_key": "bc20c571559cc625"
+}

@@ -1,0 +1,85 @@
+{
+  "method": "pca_train_only",
+  "fit_split": "train",
+  "train_samples_used": 42000,
+  "candidate_count": 5,
+  "selected_count": 2,
+  "representation": "D_MFR",
+  "selected_features": [
+    "pca_000",
+    "pca_001"
+  ],
+  "source_feature_names": [
+    "mfr_absmean",
+    "mfr_std",
+    "mfr_energy",
+    "mfr_kurtosis",
+    "mfr_entropy"
+  ],
+  "pca": {
+    "schema_version": 1,
+    "spec": {
+      "feature_names": [
+        "mfr_absmean",
+        "mfr_std",
+        "mfr_energy",
+        "mfr_kurtosis",
+        "mfr_entropy"
+      ],
+      "n_components": 2,
+      "scaler": "standard",
+      "seed": 42,
+      "train_fraction": 1.0,
+      "resolution": 256,
+      "dataset_version": "defactify_v1",
+      "preprocessing_version": "v2"
+    },
+    "cache_key": "e102d08f08b34f17",
+    "original_feature_count": 5,
+    "retained_component_count": 2,
+    "component_names": [
+      "pca_000",
+      "pca_001"
+    ],
+    "explained_variance_ratio": [
+      0.7202618797754906,
+      0.18965014579569514
+    ],
+    "cumulative_explained_variance": [
+      0.7202618797754906,
+      0.9099120255711858
+    ],
+    "total_explained_variance": 0.9099120255711858,
+    "transformation": {
+      "scaler": "standard",
+      "scaler_mean": [
+        0.014415569797444775,
+        0.03285963061328567,
+        0.0013114727189218098,
+        44.52322312392507,
+        3.649187404032974
+      ],
+      "scaler_scale": [
+        0.008613410891685182,
+        0.015142200089820394,
+        0.0012655403437994786,
+        79.72469415134118,
+        0.8783576219101039
+      ],
+      "pca_solver": "full",
+      "pca_whiten": false,
+      "pca_components_shape": [
+        2,
+        5
+      ],
+      "seed": 42
+    },
+    "fit": {
+      "fit_split": "train",
+      "fit_num_samples": 42000,
+      "train_fraction": 1.0,
+      "deterministic": true
+    },
+    "loaded_from_cache": true
+  }
+}

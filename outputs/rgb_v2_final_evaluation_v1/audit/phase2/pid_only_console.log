@@ -1,0 +1,71 @@
+collecting PiD tensors (train)...
+  [train] 2000/6000
+  [train] 4000/6000
+  [train] 6000/6000
+collecting PiD tensors (thr)...
+collecting PiD tensors (test)...
+  [test] 2000/6000
+  [test] 4000/6000
+  [test] 6000/6000
+/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/rgb_v2_final_evaluation_v1/audit/phase2/phase2_pid_only_train.py:99: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  print(f"epoch {epoch}: loss={float(loss):.4f} "
+epoch 0: loss=0.6598 avail_ram=1.33GB vram=0.93GB
+epoch 1: loss=0.4154 avail_ram=1.43GB vram=0.93GB
+{
+  "model": "MobileNetV3-Small (3ch, PiD input only), diagnostic-only, 2 epochs, AdamW lr=1e-3, batch 32",
+  "train_subset": {
+    "n": 6000,
+    "real": 3000,
+    "ai": 3000,
+    "seed": 42
+  },
+  "threshold_slice": {
+    "n": 1200,
+    "seed": 43,
+    "youden_threshold": 0.4666000008583069,
+    "note": "threshold chosen on train-side slice only; no test labels used"
+  },
+  "test_subset": {
+    "n": 6000,
+    "real": 3000,
+    "ai": 3000,
+    "seed": 42,
+    "note": "identical selection to the PiD ablation subset"
+  },
+  "training_seconds": 27.5,
+  "metrics_at_youden_threshold": {
+    "num_samples": 6000,
+    "accuracy": 0.7031666666666667,
+    "balanced_accuracy": 0.7031666666666667,
+    "precision": 0.7825683820120538,
+    "recall": 0.5626666666666666,
+    "specificity": 0.8436666666666667,
+    "f1_score": 0.6546441729687804,
+    "roc_auc": 0.763239,
+    "average_precision": 0.7687265349666506,
+    "tn": 2531,
+    "fp": 469,
+    "fn": 1312,
+    "tp": 1688,
+    "mean_score_real": 0.4510006185869376,
+    "mean_score_ai": 0.4740786172846953
+  },
+  "metrics_at_0.5": {
+    "num_samples": 6000,
+    "accuracy": 0.5736666666666667,
+    "balanced_accuracy": 0.5736666666666667,
+    "precision": 0.8720538720538721,
+    "recall": 0.17266666666666666,
+    "specificity": 0.9746666666666667,
+    "f1_score": 0.2882582081246522,
+    "roc_auc": 0.763239,
+    "average_precision": 0.7687265349666506,
+    "tn": 2924,
+    "fp": 76,
+    "fn": 2482,
+    "tp": 518,
+    "mean_score_real": 0.4510006185869376,
+    "mean_score_ai": 0.4740786172846953
+  }
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "epoch": 0,
+    "C": 0.01,
+    "train_loss": NaN,
+    "val_loss": 0.26716823402718,
+    "lr": 0.0,
+    "epoch_duration_sec": 0.0282,
+    "optimizer_steps": 10,
+    "samples_seen": 42000,
+    "selected": false
+  },
+  {
+    "epoch": 1,
+    "C": 0.1,
+    "train_loss": NaN,
+    "val_loss": 0.2669116952664286,
+    "lr": 0.0,
+    "epoch_duration_sec": 0.0282,
+    "optimizer_steps": 10,
+    "samples_seen": 42000,
+    "selected": true
+  },
+  {
+    "epoch": 2,
+    "C": 1.0,
+    "train_loss": NaN,
+    "val_loss": 0.26694861362650285,
+    "lr": 0.0,
+    "epoch_duration_sec": 0.0282,
+    "optimizer_steps": 10,
+    "samples_seen": 42000,
+    "selected": false
+  },
+  {
+    "epoch": 3,
+    "C": 10.0,
+    "train_loss": NaN,
+    "val_loss": 0.26695312886095957,
+    "lr": 0.0,
+    "epoch_duration_sec": 0.0282,
+    "optimizer_steps": 10,
+    "samples_seen": 42000,
+    "selected": false
+  }
+]

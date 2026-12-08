@@ -267,7 +267,8 @@ class TestForensicTrainRun(unittest.TestCase):
         fake_cb_mod.CatBoostClassifier = _FakeCatBoostClassifier  # type: ignore[attr-defined]
 
         model_specs = [
-            ("lightgbm", "small", {"n_estimators": 20, "num_leaves": 15, "max_depth": 5, "n_jobs": 4}),
+            # LightGBM removed from future runs (Phase 2); historical LightGBM
+            # checkpoints stay inspectable (covered in test_registry_redesign).
             ("xgboost", "default", {"n_estimators": 20, "max_depth": 4, "max_bin": 64, "n_jobs": 4}),
             ("catboost", "default", {"iterations": 20, "depth": 4, "thread_count": 4}),
             ("logistic_regression", "default", {"c_grid": [0.1, 1.0], "max_iter": 200}),
@@ -343,7 +344,7 @@ class TestForensicTrainRun(unittest.TestCase):
 
             # Verify Block 4 comparison works across all 5 models
             comp = compare_experiments(exp_dirs, out_dir=os.path.join(tmp, "comparison"), pipeline_filter=["forensic"])
-            self.assertEqual(comp["num_experiments"], 5)
+            self.assertEqual(comp["num_experiments"], 4)
 
     def test_10_failure_recovery_does_not_corrupt_completed_experiment(self) -> None:
         reg = FeatureRegistry()
@@ -368,8 +369,8 @@ class TestForensicTrainRun(unittest.TestCase):
                 experiment_id="bad_exp",
                 pipeline="forensic",
                 feature_representation={"feature_names": feat_8},
-                model_architecture="lightgbm",
-                model_variant="small",
+                model_architecture="xgboost",
+                model_variant="default",
                 output_dir=bad_dir,
             )
 

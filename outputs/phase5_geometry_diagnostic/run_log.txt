@@ -1,0 +1,14 @@
+[    0.0s] PREFLIGHT: verifying checkpoints, PCA fits, and sample selection
+[    0.0s] PREFLIGHT OK: 100 samples (50 real / 50 AI), PCA fits found: 1
+[    0.0s] loaded forensic model forensic_mlp_small_b111_r256_f100 (pca=no)
+[    0.5s] loaded forensic model forensic_xgb_default_b111_pca83_r256_f100 (pca=yes)
+[    0.5s] loaded forensic model forensic_logreg_default_b111_pca83_r256_f100 (pca=yes)
+[    0.5s] loaded rgb model rgb_mobilenet_v3_small_mode_A_r256_f100
+[    2.2s] processed 25/100 images
+[    3.8s] processed 50/100 images
+[    5.3s] processed 75/100 images
+[    6.9s] processed 100/100 images
+[    6.9s] extraction done for 100 images in 6.4s
+[    7.0s] scored forensic_mlp_small_b111_r256_f100
+[    7.0s] scored forensic_xgb_default_b111_pca83_r256_f100
+[    7.0s] scored forensic_logreg_default_b111_pca83_r256_f100

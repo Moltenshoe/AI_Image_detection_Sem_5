@@ -1,0 +1,61 @@
+{
+  "pipeline": "forensic",
+  "counts": {
+    "completed": 1,
+    "skipped": 0,
+    "failed": 0,
+    "interrupted": 0
+  },
+  "total_requested": 1,
+  "results": [
+    {
+      "experiment_id": "forensic_mlp_small_b111_r256_f100",
+      "status": "completed",
+      "completed_at": "2026-12-06T16:26:07+0530",
+      "duration_sec": 19.646,
+      "environment": {
+        "device": "cpu",
+        "cpu_threads": 4,
+        "versions": {
+          "python": "3.14.7",
+          "platform": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+          "numpy": "2.5.3",
+          "pandas": "3.0.6",
+          "torch": "2.14.0+cu132",
+          "lightgbm": "4.7.0",
+          "xgboost": "3.4.1",
+          "catboost": "1.2.10",
+          "sklearn": "1.9.1"
+        }
+      },
+      "ram_start_mb": 1040.59,
+      "ram_end_mb": 1366.12,
+      "train_samples": 42000,
+      "train_real_count": 7000,
+      "train_ai_count": 35000,
+      "train_identity_hash": "1c88eebe884096e2",
+      "val_samples": 9000,
+      "val_real_count": 1500,
+      "val_ai_count": 7500,
+      "val_identity_hash": "7cbdb7d8749806e2",
+      "feature_count": 111,
+      "representation": "Full_111",
+      "frozen_threshold": 0.8648479864142905,
+      "val_roc_auc": 0.9920306172839506,
+      "val_pr_auc": 0.9983383784846231,
+      "val_f1_score": 0.9733031674208145,
+      "train_summary": {
+        "experiment_id": "forensic_mlp_small_b111_r256_f100",
+        "best_val_loss": 0.07988164292441474,
+        "best_epoch": 35,
+        "epochs_run": 40,
+        "optimizer_steps": 13160,
+        "samples_seen": 1680000,
+        "best_checkpoint": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/benchmark_phase3/forensic_mlp_small_b111_r256_f100/checkpoints/best_checkpoint.pt",
+        "last_checkpoint": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/benchmark_phase3/forensic_mlp_small_b111_r256_f100/checkpoints/last_checkpoint.pt",
+        "history_path": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/benchmark_phase3/forensic_mlp_small_b111_r256_f100/training_history.json"
+      },
+      "validation_predictions_path": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/benchmark_phase3/forensic_mlp_small_b111_r256_f100/validation_predictions.parquet"
+    }
+  ]
+}

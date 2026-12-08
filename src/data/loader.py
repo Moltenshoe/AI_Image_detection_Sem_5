@@ -71,6 +71,7 @@ from PIL import Image
 from torch.utils.data import Dataset
 from torchvision.transforms.functional import to_tensor
 
+from .parquet_rows import read_row_value
 from .preprocessing import preprocess
 
 # ---------------------------------------------------------------------------
@@ -251,9 +252,7 @@ class DefactifyDataset(Dataset):
         # Raw bytes for this one row group are read, one row extracted, then
         # the Python object is discarded after preprocessing.
         pf = self._parquet_files[entry.file_idx]
-        batch = pf.read_row_group(entry.rg_idx, columns=["Image"])
-        image_structs = batch.column("Image").to_pylist()
-        image_struct  = image_structs[entry.row_in_rg]
+        image_struct = read_row_value(pf, entry.rg_idx, "Image", entry.row_in_rg)
 
         # LEAKAGE CONTROL: extract bytes only; discard path.
         raw_bytes: bytes = image_struct["bytes"]

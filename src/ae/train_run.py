@@ -44,6 +44,7 @@ import torch
 from torch.utils.data import DataLoader, Subset
 
 from src.ae.dataset import AEDictAdapter
+from src.data.parquet_rows import group_shuffled_sampler
 from src.ae.evaluation import compute_class_error_stats, select_validation_threshold
 from src.ae.feature_dataset import (
     InMemoryFeatureDataset,
@@ -72,6 +73,7 @@ from src.ae.trainer import (
     set_seed,
 )
 from src.data.split_dataset import SplitImageDataset
+from src.data.deduplicated_manifest import DATASET_VERSION, manifest_dir
 from src.evaluation.analysis import analyze_by_generator, analyze_errors, analyze_real_vs_ai
 from src.evaluation.metrics import compute_binary_metrics
 from src.experiments.config import ExperimentConfig
@@ -157,6 +159,26 @@ def _close_logger(logger: logging.Logger) -> None:
         logger.removeHandler(h)
 
 
+def _make_model_progress_logger(logger: logging.Logger, experiment_id: str, model_name: str) -> Any:
+    def _log_epoch(event: Dict[str, Any]) -> None:
+        resources = event.get("resources", {})
+        logger.info(
+            "stage=train config=%s model=%s epoch=%d/%d train_loss=%.7f val_loss=%.7f lr=%.3g "
+            "best_epoch=%d early_stop_wait=%d/%d elapsed_epoch=%.1fs eta=%.1fh samples=%d "
+            "RSS=%.0fMB RAM_available=%.0fMB VRAM=%.0f/%.0fMB best_ckpt=%s",
+            experiment_id, model_name, event["epoch_number"], event["total_epochs"],
+            event["train_loss"], event["val_loss"], event["lr"], event["best_epoch"],
+            event["epochs_without_improvement"], event["early_stopping_patience"],
+            event.get("epoch_seconds", 0.0), event["estimated_remaining_sec"] / 3600.0,
+            event.get("samples_seen", 0), resources.get("process_rss_mb", 0.0),
+            resources.get("sys_available_ram_mb", 0.0), resources.get("cuda_allocated_mb", 0.0),
+            resources.get("cuda_total_vram_mb", 0.0), event["best_checkpoint_saved"],
+        )
+        for handler in logger.handlers:
+            handler.flush()
+    return _log_epoch
+
+
 def _make_bounded_loader(
     dataset: Any,
     batch_size: int,
@@ -166,20 +188,23 @@ def _make_bounded_loader(
     pin_memory: bool,
 ) -> DataLoader:
     nw = max(0, min(int(num_workers), 2))
+    sampler = group_shuffled_sampler(dataset) if shuffle else None
     generator = None
-    if shuffle:
+    if shuffle and sampler is None:
         generator = torch.Generator()
         generator.manual_seed(int(seed))
     kwargs: Dict[str, Any] = {
         "batch_size": int(batch_size),
-        "shuffle": shuffle,
+        "shuffle": bool(shuffle and sampler is None),
         "num_workers": nw,
         "pin_memory": pin_memory,
         "drop_last": False,
         "generator": generator,
     }
+    if sampler is not None:
+        kwargs["sampler"] = sampler
     if nw > 0:
-        kwargs["persistent_workers"] = False
+        kwargs["persistent_workers"] = True
         kwargs["prefetch_factor"] = 2
     return DataLoader(dataset, **kwargs)
 
@@ -351,6 +376,11 @@ def _save_validation_outputs(
     atomic_write_json(val_results, os.path.join(exp_dir, "validation_results.json"))
     val_pred_path = os.path.join(exp_dir, "validation_predictions.parquet")
     atomic_write_parquet(full_pred_df, val_pred_path)
+    if raw_error_df is not None:
+        error_path = os.path.join(exp_dir, "validation_reconstruction_errors.parquet")
+        atomic_write_parquet(raw_error_df.sort_values("sample_idx").reset_index(drop=True), error_path)
+        val_results["reconstruction_errors_path"] = error_path
+        atomic_write_json(val_results, os.path.join(exp_dir, "validation_results.json"))
     return val_results
 
 
@@ -389,6 +419,9 @@ def run_ae_experiment(
     guard.check_vram(resolved_dev, stage=f"before_{config.experiment_id}")
 
     cfg = ExperimentConfig.from_dict(config.to_dict())
+    if manifest_dir() is None:
+        raise RuntimeError("Set MINOR_DEDUP_MANIFEST_DIR to the verified deduplicated manifest before AE training.")
+    cfg.dataset_version = DATASET_VERSION
     cfg.output_dir = resolve_repo_path(cfg.output_dir)
     cfg.checkpoint_dir = resolve_repo_path(cfg.checkpoint_dir)
     cache_dir_resolved = resolve_repo_path(feature_cache_dir)
@@ -496,7 +529,9 @@ def run_ae_experiment(
             a_va = AEDictAdapter(split="validation", class_filter="ai", allowed_sample_idxs=val_parts["ae_val"])
 
             r_trainer = AETrainer(
-                ConvolutionalAutoencoder(m_cfg), "real", train_config=p_cfg, checkpoint_dir=sub_ckpt_dir, memory_guard=guard
+                ConvolutionalAutoencoder(m_cfg), "real",
+                train_config=p_cfg, checkpoint_dir=sub_ckpt_dir, memory_guard=guard,
+                progress_callback=_make_model_progress_logger(logger, cfg.experiment_id, "pixel_real"),
             )
             r_last = os.path.join(sub_ckpt_dir, "real_ae_last.pt") if resume else None
             r_sum = r_trainer.fit(
@@ -508,7 +543,9 @@ def run_ae_experiment(
             MemoryGuard.release(resolved_dev)
 
             a_trainer = AETrainer(
-                ConvolutionalAutoencoder(m_cfg), "ai", train_config=p_cfg, checkpoint_dir=sub_ckpt_dir, memory_guard=guard
+                ConvolutionalAutoencoder(m_cfg), "ai",
+                train_config=p_cfg, checkpoint_dir=sub_ckpt_dir, memory_guard=guard,
+                progress_callback=_make_model_progress_logger(logger, cfg.experiment_id, "pixel_ai"),
             )
             a_last = os.path.join(sub_ckpt_dir, "ai_ae_last.pt") if resume else None
             a_sum = a_trainer.fit(
@@ -528,7 +565,12 @@ def run_ae_experiment(
             def _cpath(split: str) -> Optional[str]:
                 if max_train_samples is not None or max_val_samples is not None:
                     return None
-                return os.path.join(cache_dir_resolved, f"{split}_{ext_cfg.backbone_name}_{ext_cfg.extractor_version}.pt")
+                namespace = cfg.dataset_version
+                return os.path.join(
+                    cache_dir_resolved,
+                    namespace,
+                    f"{split}_{ext_cfg.backbone_name}_{ext_cfg.extractor_version}.pt",
+                )
 
             tr_ds_in = _cap_dataset(AEDictAdapter(split="train", class_filter=None), max_train_samples)
             va_ds_in = AEDictAdapter(split="validation", class_filter=None, allowed_sample_idxs=eval_allowed)
@@ -542,7 +584,9 @@ def run_ae_experiment(
             a_va = _build_feature_subset_view(va_feats, class_filter="ai", allowed_sample_idxs=val_parts["ae_val"])
 
             r_trainer = FeatureAETrainer(
-                FeatureAutoencoder(fm_cfg), "real", train_config=f_cfg, checkpoint_dir=sub_ckpt_dir, extractor_config=ext_cfg, memory_guard=guard
+                FeatureAutoencoder(fm_cfg), "real",
+                train_config=f_cfg, checkpoint_dir=sub_ckpt_dir, extractor_config=ext_cfg, memory_guard=guard,
+                progress_callback=_make_model_progress_logger(logger, cfg.experiment_id, "feature_real"),
             )
             r_last = os.path.join(sub_ckpt_dir, "real_feature_ae_last.pt") if resume else None
             r_sum = r_trainer.fit(
@@ -554,7 +598,9 @@ def run_ae_experiment(
             MemoryGuard.release(resolved_dev)
 
             a_trainer = FeatureAETrainer(
-                FeatureAutoencoder(fm_cfg), "ai", train_config=f_cfg, checkpoint_dir=sub_ckpt_dir, extractor_config=ext_cfg, memory_guard=guard
+                FeatureAutoencoder(fm_cfg), "ai",
+                train_config=f_cfg, checkpoint_dir=sub_ckpt_dir, extractor_config=ext_cfg, memory_guard=guard,
+                progress_callback=_make_model_progress_logger(logger, cfg.experiment_id, "feature_ai"),
             )
             a_last = os.path.join(sub_ckpt_dir, "ai_feature_ae_last.pt") if resume else None
             a_sum = a_trainer.fit(
@@ -581,7 +627,7 @@ def run_ae_experiment(
             thr_raw = val_raw[val_raw["sample_idx"].isin(set(val_parts["threshold_sel"]))]
             thr_info = select_validation_threshold(thr_raw, criterion="balanced_accuracy", score_col="score")
             thr_pred_df = full_pred_df[full_pred_df["sample_idx"].isin(set(val_parts["threshold_sel"]))].reset_index(drop=True)
-            val_results = _save_validation_outputs(exp_dir, cfg, thr_pred_df, full_pred_df, thr_info, val_parts, raw_error_df=thr_raw)
+            val_results = _save_validation_outputs(exp_dir, cfg, thr_pred_df, full_pred_df, thr_info, val_parts, raw_error_df=val_raw)
             train_summaries = {"real": {k: v for k, v in r_sum.items() if k != "history"}, "ai": {k: v for k, v in a_sum.items() if k != "history"}}
             del real_ae, ai_ae, infer
 
@@ -601,7 +647,7 @@ def run_ae_experiment(
             thr_raw = val_raw[val_raw["sample_idx"].isin(set(val_parts["threshold_sel"]))]
             thr_info = select_validation_threshold(thr_raw, criterion="balanced_accuracy", score_col="score_feature")
             thr_pred_df = full_pred_df[full_pred_df["sample_idx"].isin(set(val_parts["threshold_sel"]))].reset_index(drop=True)
-            val_results = _save_validation_outputs(exp_dir, cfg, thr_pred_df, full_pred_df, thr_info, val_parts, raw_error_df=thr_raw)
+            val_results = _save_validation_outputs(exp_dir, cfg, thr_pred_df, full_pred_df, thr_info, val_parts, raw_error_df=val_raw)
             train_summaries = {"real": {k: v for k, v in r_sum.items() if k != "history"}, "ai": {k: v for k, v in a_sum.items() if k != "history"}}
             del real_fae, ai_fae, extractor, infer_f
 
@@ -659,7 +705,7 @@ def run_ae_experiment(
             full_raw = pd.concat([ae_val_df, cal_df, thr_df], ignore_index=True)
             full_pred_df = _enrich_and_validate_predictions(full_raw, "score_hybrid", val_meta_lookup)
             thr_pred_df = full_pred_df[full_pred_df["sample_idx"].isin(set(val_parts["threshold_sel"]))].reset_index(drop=True)
-            val_results = _save_validation_outputs(exp_dir, cfg, thr_pred_df, full_pred_df, thr_info, val_parts, raw_error_df=thr_df)
+            val_results = _save_validation_outputs(exp_dir, cfg, thr_pred_df, full_pred_df, thr_info, val_parts, raw_error_df=full_raw)
             train_summaries = {
                 "pixel_real": {k: v for k, v in rp_sum.items() if k != "history"},
                 "pixel_ai": {k: v for k, v in ap_sum.items() if k != "history"},
@@ -775,6 +821,9 @@ def main() -> None:
     adjusted_configs: List[ExperimentConfig] = []
     for cfg in configs:
         c = ExperimentConfig.from_dict(cfg.to_dict())
+        if manifest_dir() is None:
+            raise RuntimeError("Set MINOR_DEDUP_MANIFEST_DIR to the verified deduplicated manifest before AE training.")
+        c.dataset_version = DATASET_VERSION
         c.output_dir = os.path.join(out_root, c.experiment_id)
         c.checkpoint_dir = os.path.join(c.output_dir, "checkpoints")
         if args.max_epochs is not None:

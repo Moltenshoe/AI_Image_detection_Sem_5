@@ -1,0 +1,14 @@
+{
+  "experiment_id": "forensic_xgb_default_b8_r256_f100",
+  "feature_count": 8,
+  "features": [
+    "synth_r_p8_y_mean",
+    "lbp_bin_8",
+    "synth_b_p8_x_mean",
+    "lbp_std_code",
+    "synth_b_p8_y_mean",
+    "grid_h_ratio",
+    "synth_r_p8_x_mean",
+    "synth_g_p8_y_mean"
+  ]
+}

@@ -25,6 +25,7 @@ import torch
 from torch.utils.data import Dataset
 
 from src.forensics.branch_f.registry import FeatureMetadata, FeatureRegistry
+from src.data.pixel_input_contract import assert_pixel_only_feature_names
 
 
 class _TorchForensicDataset(Dataset):
@@ -110,6 +111,10 @@ class ForensicDataset:
             feature_names=feature_names,
             branches=branches,
             subbranches=subbranches,
+        )
+        # Pixel-only contract: metadata columns must never become model features.
+        assert_pixel_only_feature_names(
+            self._active_feature_names, context="ForensicDataset feature matrix"
         )
 
         # 3. Load Parquet Table

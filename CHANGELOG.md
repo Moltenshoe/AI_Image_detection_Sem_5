@@ -1066,3 +1066,745 @@ Synchronized all project documentation, architecture specifications, model matri
 - **Updated [`DECISIONS.md`](DECISIONS.md):** Added **DEC-016** recording the finalized removal of `MobileNetV3-Large` from the active RGB CNN experiment matrix (while clarifying its separate use as a frozen feature-extraction backbone in `src/ae/feature_extractor.py` and noting the pending registry cleanup in `src/experiments/registry.py`).
 - **Updated [`README.md`](README.md) & [`PROJECT.md`](PROJECT.md):** Updated to reflect the four-block architecture, three independent Block 2 pathways (Forensics, RGB on-the-fly, AE data interface), Block 3/4 implementation status, 44/44 completed Forensics validation runs, the interrupted first full-scale RGB run (`rgb_mobilenet_v3_small_mode_A_r256_f100`), and pending test/AE/fusion runs.
 - **Updated Architecture & Pipeline Docs:** Synchronized [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (with updated Mermaid diagram), [`docs/BLOCK_2_DUAL_PIPELINE.md`](docs/BLOCK_2_DUAL_PIPELINE.md), [`docs/RGB_PIPELINE.md`](docs/RGB_PIPELINE.md), [`docs/FORENSIC_PIPELINE.md`](docs/FORENSIC_PIPELINE.md), [`docs/BLOCK_3_MODELS.md`](docs/BLOCK_3_MODELS.md), [`docs/BLOCK_4_EVALUATION.md`](docs/BLOCK_4_EVALUATION.md), [`docs/EXPERIMENTAL_PROTOCOL.md`](docs/EXPERIMENTAL_PROTOCOL.md), [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md), [`docs/MODULE_MAP.md`](docs/MODULE_MAP.md), [`docs/TRAINING_GUIDE.md`](docs/TRAINING_GUIDE.md), and [`docs/README.md`](docs/README.md).
+
+---
+
+## 2026-12-06 — Training Data-Loading Fix: Row-Group Cache + Block-Shuffled Sampler (39.8× I/O Speedup)
+
+### Problem (PROBLEM)
+
+Full-scale RGB training ran at ~2,820 s (47 min) per epoch (~124 ms/image data
+loading), producing ~9-hour training runs. The GPU sat idle (`nvml_gpu_util_pct: 0.0`).
+
+**Root cause (measured):** every per-image read called
+`pf.read_row_group(rg_idx, columns=[...])` + `to_pylist()` to extract ONE image,
+decoding the entire row group (500 rows, ~85 MB compressed / ~98 MB decoded) and
+discarding 499 rows. With `shuffle=True` no read was ever reused. Measured cost:
+109–124 ms/image vs ~0.55 ms/image amortized — a ~60× I/O amplification.
+
+### Fix (FIX)
+
+1. **Row-group cache + single-row reads** (`src/data/parquet_rows.py`, NEW):
+   `read_row_value(pf, rg_idx, column, row)` caches the decoded Arrow column
+   (2 row groups per worker process) and returns one row's value. All per-sample
+   read paths now route through it:
+   - `src/rgb/dataset.py` (`RGBDataset._load_original_rgb`)
+   - `src/data/split_dataset.py` (`SplitImageDataset._load_canonical_rgb_uint8`)
+   - `src/ae/dataset.py` (`AEDataset._load_tensor`)
+   - `src/data/loader.py` (`DefactifyDataset.__getitem__`)
+   - `src/data/processed_loader.py` (`ProcessedTrainDataset.__getitem__`)
+2. **Block-shuffled sampler** (`GroupShuffledSampler` in `src/data/parquet_rows.py`):
+   shuffled training loaders now draw consecutive indices from the same Parquet
+   row group so the cache hits. Wired into `src/rgb/train_run.py`,
+   `src/ae/train_run.py` (`_make_bounded_loader`), `src/data/split_dataset.py`
+   (`create_dataloader`), and `src/ae/loader.py` (`create_ae_loader`).
+   Non-Parquet datasets (e.g. `TensorDataset`) fall back to normal global shuffle.
+3. **`persistent_workers=True`** in the same loader factories (workers and their
+   caches now survive across epochs).
+
+**Methodology note:** the per-epoch sample set is identical and batches remain
+label-mixed (verified: all 84 training row groups contain both classes), but batch
+composition now follows row-group blocks instead of a fully global shuffle.
+Feature values, splits, preprocessing, and evaluation are unchanged.
+
+### Verification (RESULT — all suites executed)
+
+- `src/data/tests/run_tests.py`: **23/23 PASS**
+- `src/rgb/tests/run_tests.py`: **30/30 PASS**
+- `src/forensics/tests/run_tests.py`: **89/89 PASS**
+- `src/ae/tests/test_dataset.py`: **11/11 PASS**
+- `tests/test_experiment_framework.py`: **13/13 PASS** (covers non-Parquet fallback)
+- `tests/test_forensic_train_run.py`: **10/10 PASS**
+- Data values byte-identical before/after (SHA-256 fingerprints of fixed-index
+  samples match exactly, modes A and B).
+
+**Benchmark (RESULT)** — 2,000-image train subset, batch 16, 2 workers, shuffle on
+(this machine; run sizes make the observed epoch times):
+
+| Loader config | Mode A (RGB only) | Mode B (RGB + Lab maps) |
+|---|---|---|
+| Before (global shuffle, no cache) | 127.2 s → **63.6 ms/img** | 198.9 s → **99.4 ms/img** |
+| Cache only (global shuffle) | 58.9 s → 29.5 ms/img | 132.9 s → 66.4 ms/img |
+| Cache + block sampler + persistent workers | 3.2 s → **1.6 ms/img** | 73.6 s → **36.8 ms/img** |
+| **Speedup** | **39.8×** | **2.7×** |
+
+Projected full RGB epoch (45,600 images): mode A ~48 min → **~1.2 min**; 30 epochs
+≈ 23.5 h → **~37 min**. Mode B/D remain CPU-bound on the per-image Lab correlation
+extraction (~35 ms/img); that is now the dominant cost and is unchanged by design
+(DEC-014 on-the-fly extraction).
+
+---
+
+## 2026-12-06 — Validation-Results Consistency Fix (P1) + Critical Feature-Column Permutation Bug (P5 Root Cause) + Shared Feature Caching (P2/P3/P4)
+
+### PROBLEM (critical, verified — P5 root cause)
+
+`forensic_validation_r256_all111.npz` stores its 9,000x111 feature matrix in
+`selected_features_111.json` (manifest) order — the order its writer
+(`load_or_extract_forensic_split` with `{"budget": 111}`) actually used — but
+`forensic_validation_r256_all111.json` claims registry order and
+`_load_canonical_validation_all111` sliced columns through registry-order
+indices. Verified empirically against 13 independently-extracted subset caches:
+0/85 columns matched at the claimed index; 85/85 matched at manifest indices.
+Consequence: **X_tr (by-name, correct) and X_va (permuted) had different column
+semantics in every forensic experiment.** This explains the observed
+degeneration: LightGBM early stopping saw unrelated eval features
+(`best_iteration_=1`, 1 tree, 5 unique validation scores, val logloss minimized
+at iteration 1 at class-prior level 0.4545 then rising), validation AUC 0.4144
+(below chance), and `optimizer_steps: 1` in training histories (a counting
+convention — `best_iteration_` — not a training-loop failure; LightGBM sanity
+smoke on synthetic signal trains normally: AUC 0.97, 83 trees).
+
+### Fixed
+
+- `_load_canonical_validation_all111` now maps names through the cache's TRUE
+  column order: the new explicit `column_features` key when present, else the
+  legacy writer's order (`resolve_forensic_feature_names({"budget": 111})`).
+  The JSON writer now records `column_features` truthfully. Legacy cache files
+  are preserved unchanged. Regression tests pin the legacy mislabel case.
+  Verified: fixed slicing equals ground-truth manifest-order slicing exactly.
+
+### PROBLEM (P1, verified) and FIX
+
+`validation_results.json` mixed two score sources and two populations: metrics
+were overwritten from `threshold_sel` (2,700 samples) while `per_generator` /
+`real_vs_ai` were computed on full validation (9,000) with a different score
+array (e.g. `forensic_lgb_small_b111_r256_f100`: JSON threshold 0.8539 with
+tp=497 while its parquet max score is 0.8405, which makes tp=0).
+
+- New `src/evaluation/validation_results.py`: all metric groups derive from ONE
+  canonical prediction table; the frozen threshold is selected exclusively on
+  the threshold-selection population identified by exact sample IDs; full-
+  validation and threshold-selection metrics are preserved separately in
+  `metric_groups`, each recording partition name, sample count, and sample-ID
+  hash; per-generator records are tagged with their evaluation population.
+  Backward-compatible keys (`frozen_threshold`, `metrics`, `per_generator`)
+  retained. `verify_results_consistent()` re-derives every metric from its own
+  population.
+- `src/forensics/train_run.py` / `src/rgb/train_run.py` / `evaluator.py`:
+  partial dict-overwrite removed; both pipelines build results through the
+  builder from the same `validation_predictions.parquet` table.
+- New `tests/test_validation_results_consistency.py` (13 tests), incl. a
+  regression on the real `lgb_small` parquet.
+
+### Changed (P2/P3/P4 — performance, value-neutral)
+
+- `load_or_extract_forensic_split` now serves any forensic feature subset by
+  column-slicing a shared `forensic_{split}_r{res}_all111` cache (created
+  atomically on first extraction for validation/test at 256px, with truthful
+  `column_features`). This removes per-experiment 9k-image re-extraction from
+  the evaluator path (P2) and pre-creates the 45k test cache on first test
+  extraction (P3).
+- RESULT: shared-cache slicing is **bit-exact** against all 13 existing
+  independently-extracted subset caches (X and y). Measured: 9,000-row slice
+  0.06-0.16 s vs ~387 s re-extraction (~2,400x+).
+- P4: RGB validation now runs a single inference pass (was two full passes);
+  the same table feeds metrics and the saved parquet.
+
+### Consequence / pending decision
+
+All 44 existing forensic experiments were produced with permuted validation
+features: their validation metrics, saved validation scores, and early-stopped
+boosters are unreliable and require re-evaluation (and for tabular models,
+re-training) after this fix. Existing artifacts are preserved untouched;
+regenerated results are written only to `outputs/reconciled/<experiment_id>/
+validation_results_v2.json` (batch run pending explicit approval).
+
+---
+
+## 2026-12-06 — Phase 2: Forensics Experiment Redesign (LightGBM Removal, Fraction Redesign) + Train-Only PCA Dimensionality Reduction
+
+### Changed (registry redesign — future generation only)
+
+- **LightGBM removed from future experiment generation**: zero LightGBM configs
+  in `build_default_registry()`; `SUPPORTED_FORENSIC_MODELS` no longer accepts
+  `lightgbm` for new training runs; `ExperimentConfig.model_architecture`
+  default changed to `xgboost`. Historical LightGBM artifacts, checkpoints and
+  their loading code (`LightGBMClassifierWrapper`, `build_model` branch,
+  evaluator/test-runner paths) are preserved and covered by regression tests —
+  old checkpoints still load, unpickle, and score.
+- **Data-fraction redesign** (forensics only): 10% and 25% fraction experiments
+  removed from the future matrix; f50/f75 retained with the three retained
+  tabular families; no f100 duplicates (f100 exists in `forensic_budgets`).
+  `SUPPORTED_TRAIN_FRACTIONS` and split/sampling methodology unchanged.
+- RGB and AE matrices untouched (per scope).
+
+### Added (PCA study)
+
+- `src/training/feature_pca.py`: train-only scaler+PCA for forensic feature
+  branches. Scaler and PCA are fit on TRAIN data only (verified by test: one
+  fit call, train rows only); validation/test are transformed with the exact
+  persisted fit objects; deterministic (`svd_solver="full"`); fit artifacts
+  persist scaler+PCA+full metadata (original feature count, retained component
+  count, explained variance ratio, cumulative explained variance,
+  transformation configuration); transformed matrices are cached per
+  (fit key, split) and reused across models only after exact sample-ID/label
+  alignment validation. Source columns are name-aligned (Phase 1 ordering fix
+  reused; ordering regression tests added).
+- `src/forensics/train_run.py` / `src/evaluation/evaluator.py`: PCA feature
+  representations `{"branches"|"budget", "pca": {"n_components": k}}`;
+  prediction interface unchanged; test evaluation applies the persisted
+  train-fitted transform.
+- Registry groups `forensic_branches` (16 non-PCA baselines: 8 branch
+  representations x {XGBoost, LogReg}) and `forensic_pca` (36: 9
+  representations x 2 component counts x {XGBoost, LogReg}). Component rule:
+  k50 = max(2, d//2), k75 = max(3, (3d)//4) — valid (k < d), deduplicated,
+  2 configs per representation.
+- `outputs/experiments/HISTORICAL_UNRELIABLE.json`: the 44 historical forensic
+  experiments marked UNRELIABLE_FOR_PERFORMANCE_COMPARISON (Phase 1
+  feature-ordering defect). Artifacts preserved; no retraining; regeneration
+  command still requires explicit user approval.
+- Tests: `tests/test_pca_features.py` (13), `tests/test_registry_redesign.py`
+  (12), incl. train-only-fit spy, determinism, persistence round-trip, cache
+  reuse without refit, alignment refusal, name-order regression class, and
+  historical LightGBM inspectability.
+
+### Note
+
+The PCA experiment matrix is PROPOSED and awaits user approval before any
+full-scale run. No training or full-scale evaluation was executed in this
+phase.
+
+---
+
+## 2026-12-06 — Pixel-Only Input Contract Enforced Across All Three Pipelines
+
+### FACT (audit result)
+
+- All three pipelines were already structurally pixel-only at model input:
+  Block 1 materialization stores headerless raw RGB bytes (schema is exactly
+  `image_rgb` + `label_a`; `label_b` kept in audit manifest only, `caption`
+  excluded); every forensic branch extractor takes only the canonical
+  `[3, 256, 256]` tensor; Branch E uses in-memory `cv2.imencode`/`imdecode`
+  recompression (no EXIF, quantization-table, file-size or container access —
+  verified by AST scan); RGB models consume the canonical tensor + pixel-derived
+  maps; AE pixel/feature models and MobileNetV3 take `[B, 3, H, W]` tensors;
+  AE fusion inputs are 6 model-derived error/score columns only.
+- The contract was implicit (schema discipline) with no runtime enforcement.
+
+### Added
+
+- `src/data/pixel_input_contract.py`: pixel-only input contract — non-pixel
+  denylist (dimensions, aspect, resolution, file size, EXIF/camera/timestamps,
+  filenames/paths, IDs, generator names, labels), `assert_pixel_only_*`
+  guards, feature-schema fingerprint + `verify_cache_schema` (stale /
+  incompatible cache detection), `verify_canonical_preprocessing` (all
+  pipelines share centered-square-crop + INTER_AREA + 256x256 RGB uint8).
+
+### Changed (guards wired; no feature definitions, models, splits or preprocessing changed)
+
+- `src/forensics/dataset.py`: feature-matrix names validated against the
+  contract at construction.
+- `src/forensics/train_run.py::validate_feature_matrices`: name guard before
+  training.
+- `src/training/forensic_features.py`: shared all111 caches are written with a
+  `schema_fingerprint`; loads verify it (mismatch raises; legacy unstamped
+  caches accepted after name verification — no regeneration required because
+  no feature definition changed).
+- `src/training/feature_pca.py::fit_pca_transformer`: input names validated.
+- `src/ae/fusion.py::transform_fusion_features`: fusion columns validated.
+
+### Note (documented distinction)
+
+- Metadata exclusion does NOT eliminate visual artifacts caused by original
+  image dimensions or resampling history (center-crop + resize leaves
+  generator-specific resampling signatures in the pixels). Those are
+  pixel-derived signals — a dataset shortcut risk (see Phase 4 diagnostics),
+  not metadata leakage — and are intentionally not removed by this change.
+
+### Tests
+
+- `tests/test_pixel_input_contract.py`: 22 tests covering the 8 required areas
+  (metadata invariance, filename/path invariance, dimension/file-size
+  exclusion, ID/generator exclusion, all-pipelines contract, Branch E
+  encoded-metadata freedom, sample alignment round-trip, cache invalidation).
+  Full battery green: 280/280 (23 data + 89 forensics + 30 RGB + 28 AE + 110
+  tests-modules incl. the 22 new).
+
+---
+
+## 2026-12-06 — Phase 5: 10-Minute Pixel-Shortcut Geometry Sensitivity Diagnostic (COMPLETE)
+
+Controlled A/B diagnostic on 100 validation images (50 real / 50 AI, 10 per AI
+generator family, seed 42) measuring whether existing detectors depend on
+visual traces of original resolution, aspect ratio and center cropping.
+Artifacts: `outputs/phase5_geometry_diagnostic/` (report: `report.md`).
+
+### Conditions
+
+- A: canonical Block 1 preprocessing (production `preprocess()`, DEC-008).
+- B (diagnostic only): full content + aspect ratio preserved, symmetric
+  constant neutral gray (128,128,128) padding to square, `cv2.INTER_AREA`
+  256×256. No metadata enters any model input (pixel-only contract guard
+  passed). FACT: conditions are pixel-identical for square originals
+  (50 AI + 4 real); the 46 non-square originals (all real) change strongly.
+
+### Pipelines run (existing checkpoints, read-only, no refit/retrain)
+
+- Forensics: `forensic_mlp_small_b111_r256_f100`,
+  `forensic_xgb_default_b111_pca83_r256_f100`,
+  `forensic_logreg_default_b111_pca83_r256_f100` (post-fix
+  `outputs/benchmark_phase3/` checkpoints; shared persisted PCA fit 83/111
+  loaded read-only). The 44 historical forensic experiments were excluded
+  (HISTORICAL_UNRELIABLE).
+- RGB: `rgb_mobilenet_v3_small_mode_A_r256_f100` (partially trained,
+  interrupted run; indicative only).
+- AE pixel CAE / MobileNetV3-hybrid AE v2: **not runnable — no trained
+  checkpoints exist**; reported as incomplete.
+
+### RESULT
+
+- Geometry-preserving preprocessing reduced measured classification for every
+  detector (ROC-AUC A→B): MLP 0.990→0.973, XGB-PCA83 0.978→0.945,
+  LogReg-PCA83 0.906→0.796, RGB MobileNetV3 0.915→0.724.
+- All score changes occur on non-square (real) images: mean signed Δ real
+  +0.17..+0.32 (toward AI), AI scores identical (square originals coincide).
+  Prediction flips 8..20 per 100, all real→AI. Real recall drops, e.g. RGB
+  0.72→0.32.
+- Feature sensitivity: forensic 111-d mean per-image L2 Δ 17.9 (real 35.8,
+  AI 0.0); largest train-σ shifts in wavelet entropy (LL3_entropy ~1.5σ),
+  LBP and DCT kurtosis; PCA-83 space mean L2 Δ 6.5; RGB 576-d embedding
+  cosine similarity 0.38 (real) vs 1.0 (AI).
+
+### INTERPRETATION (shortcut risk confirmed)
+
+Detectors use the crop-resize signature as a "real" cue (97.5% of real images
+are non-square and get center-cropped + anisotropically resampled; AI images
+are square and untouched). Removing that geometry signature shifts real images
+toward AI scores in all pipelines — including pure forensic features — i.e.
+part of current performance rests on preprocessing/resampling artifacts
+(pixel-derived dataset shortcut), exactly the sensitivity this diagnostic was
+designed to detect.
+
+### Verification
+
+100 identical IDs/labels in both conditions; validation split only; all
+prediction files complete and aligned; SHA-256 of all checkpoints and PCA fit
+artifacts unchanged (no retraining/refit); reproducible from
+`config.json` + `sample_manifest.csv` + `run_geometry_diagnostic.py`; total
+runtime 7 s (target 600 s / limit 720 s). No production code, checkpoints,
+caches or historical results were modified.
+
+---
+
+## 2026-12-06 — Phase 7/8/9 Completion and Documentation Synchronization
+
+### Completed
+
+- **Phase 7:** all **75/75** forensic experiments evaluated on the complete
+  45,000-image test split with frozen `threshold_sel_2700` thresholds. Mean
+  test ROC-AUC 0.8488, median 0.8824; top three are MLP-small (0.9616),
+  MLP-large (0.9609) and XGBoost-PCA83 (0.9496).
+- **Phase 8:** independently reproduced the three leading checkpoints on all
+  42,000 training rows; zero metric discrepancies. Training population hash
+  `1c88eebe884096e2`.
+- **Phase 9:** read-only training-dynamics, generalisation, threshold,
+  error-complementarity and documentation audit
+  (`outputs/phase9_training_dynamics_audit_v1/PHASE9_REPORT.md`).
+
+### Findings
+
+- MLP-small shows no strong optimisation overfitting in the recorded curves;
+  MLP-large overfits mildly after epoch 28 (validation loss rises while train
+  loss falls) and relies on the best-loss checkpoint; XGBoost-PCA83 shows no
+  validation-loss overfitting (early stopping never triggered, best iteration
+  299 of 300).
+- The validation-to-test degradation is dominated by class-conditional score
+  shift and generator-specific difficulty, not by threshold choice. The
+  retrospective test-oracle threshold would recover only 0.0016–0.0068 balanced
+  accuracy.
+- MLP-small is the leading balanced candidate; MLP-large is the lower-FP
+  alternative. No unseen-generator generalisation has been demonstrated, and
+  the test split has now been used comparatively, so it is no longer a clean
+  confirmatory set.
+- XGBoost's persisted training history is a one-row pseudo-epoch with
+  `train_loss=NaN` and `best_epoch=0` despite 300 trees; this is a reporting
+  defect, not a different selected model.
+
+### Documentation
+
+- Corrected stale 44/44 counts and pending-test statements in `README.md`,
+  `PROJECT.md`, `docs/PROJECT_STATUS.md`, `docs/ARCHITECTURE.md`,
+  `docs/BLOCK_3_MODELS.md`, `docs/BLOCK_4_EVALUATION.md`,
+  `docs/FORENSIC_PIPELINE.md`, `docs/MODULE_MAP.md` and `docs/README.md`.
+- Added Phase 7 and Phase 9 report links to the documentation index.
+- No historical report, source file, config, checkpoint, threshold, dataset or
+  prediction table was modified.
+
+### Recovery verification and corrections
+
+- Independent recovery verified no Phase 9 process remained; all JSON/CSV
+  outputs parse, all plots pass image integrity checks, and the 35-entry
+  manifest (excluding itself) matches every listed file by size and SHA-256.
+- Clarified in the Phase 9 report and `statistical_comparison_method.json`
+  that the AUC comparison is an exploratory image-level paired, class-stratified
+  bootstrap; its sign-tail quantity is not a null-calibrated p-value, no
+  multiple-comparison adjustment was applied, and a CI crossing zero does not
+  establish equivalence. Added test accuracy separately to the candidate table.
+- Corrected active-vs-legacy LightGBM and registered-fraction wording in
+  `README.md`, `PROJECT.md`, `docs/ARCHITECTURE.md`, `docs/BLOCK_3_MODELS.md`,
+  `docs/FORENSIC_PIPELINE.md`, and `docs/EXPERIMENTAL_PROTOCOL.md`; clarified
+  active-model diagrams to match the 75-config registry.
+
+---
+
+## 2026-12-06 — Phase 10 Training-History Audit (COMPLETE)
+
+### Scope and method
+
+- Completed a read-only evidence inventory of **123 root-qualified run
+  directories**: 75 Phase 6, 44 historical runs flagged unreliable, 3 separate
+  Phase 3 benchmark runs, and 1 partial RGB run. Repeated experiment IDs remain
+  distinct by artifact root.
+- Preserved all saved history JSON records and recovered per-round estimator
+  curves from checkpoint metadata when present. One-row tree wrapper summaries
+  remain labeled pseudo-epochs; Logistic Regression records remain C candidates.
+- Extracted saved train/validation/test split metrics and per-generator tables;
+  linked existing prediction artifacts by path without copying or rescoring.
+  Phase 7 test results are descriptive only and were not used for selection.
+- No training, inference, threshold changes, metric recomputation, or changes to
+  historical experiment artifacts were made.
+
+### Deliverables and verification
+
+- Added the eight requested deliverables under
+  `outputs/phase10_training_history_audit_v1/`: run inventory, epoch/round
+  history, actual configurations, split metrics, per-generator metrics,
+  training-dynamics analysis, missing-data report, and integrity manifest.
+- Coverage: **15,894** history records (15,487 boosting rounds), **278** saved
+  split-metric rows (200 validation, 75 test, 3 train), and **1,725**
+  per-generator records. Existing prediction references include 122 validation,
+  75 test, and 3 train tables.
+- All **692** source artifacts listed in the manifest were rechecked by size
+  and SHA-256; all seven companion-deliverable hashes and sizes match. Run,
+  metric, history, prediction-path and checkpoint-hash joins passed.
+
+### Limitations
+
+- The 44 historical runs flagged for a feature-column-order mismatch are
+  retained but unreliable for performance comparison. The incomplete RGB run
+  remains 9/20 epochs with metadata status `running`. Phase 8 train metrics and
+  predictions exist only for three exact checkpoint-hash matches. No AE,
+  hybrid-AE, or fusion full-scale training run was found in the inventoried
+  roots.
+- Predictions are referenced rather than duplicated; missing per-epoch
+  classification metrics, training loss for tree models, and unavailable split
+  metrics remain missing rather than inferred.
+
+---
+
+## 2026-12-07 — Active RGB Matrix Finalized to RGB / RGB+PiD (Lab Removed from Active Paths)
+
+### Changed
+
+- `src/experiments/registry.py`: RGB matrix replaced with exactly 11 distinct `rgb_v2_*`
+  configurations — RGB-only and RGB+PiD MobileNetV3-Small baselines (256px/100%),
+  three RGB+PiD backbone variants (MobileNetV3-Large, ShuffleNetV2-Small/Large),
+  three RGB+PiD resolution variants (128/192/224px), three RGB+PiD training-fraction
+  variants (10/25/50%). Shared baselines are not duplicated. The five AE/hybrid
+  registrations are unchanged. No Lab or RGB+Lab entry remains active.
+- `src/rgb/input_contract.py` (new): active input contract (`rgb` = 3ch R,G,B;
+  `rgb_pid` = 6ch R,G,B,PiD_R,PiD_G,PiD_B); Lab-dependent legacy modes rejected.
+- `src/rgb/split_dataset.py`, `src/rgb/dataset.py`: active datasets expose only
+  RGB / RGB+PiD; canonical RGB is resized to the target resolution **before** PiD
+  extraction. PiD remains the approved DEC-015 implementation, unchanged.
+- `src/training/models.py`: first-convolution expansion preserves pretrained RGB
+  weights in the original channels and zero-initializes added PiD channels for
+  every backbone (MobileNetV3-Small/Large, ShuffleNetV2-Small/Large each inspected
+  individually).
+- `src/rgb/pid_cache.py` (new): optional lossless Zarr v2 PiD cache for full
+  deduplicated train/validation splits only (test forbidden), with stable-ID/label
+  checks, manifest checksum + dataset/preprocessing/PiD metadata, per-map SHA-256,
+  bounded-memory chunked writes, atomic publication, stale/incomplete/corrupt
+  rejection, on-the-fly fallback when absent, and a storage gate (estimate +
+  temporary overhead + 5 GiB reserve). CLI: `preflight`, `build`, `benchmark`.
+  No full cache was built.
+- Historical Lab implementation files, historical tests, and all historical
+  checkpoints/outputs (including completed Mode A and the partial Mode B checkpoint)
+  are preserved untouched.
+
+### Verification (RESULT)
+
+- `src/rgb/tests/test_pid_cache.py`: 9/9 PASS (channel counts/order/shapes,
+  resize-before-PiD, PiD parity, stem weight transfer + zero PiD init, initial
+  output parity for all four backbones, 11-config registry without Lab, cache
+  round-trip with ID/label/manifest checks, stale/incomplete/corrupt rejection,
+  test-split build prohibition). No project images or test data accessed.
+- `tests/test_registry_redesign.py`: 12/12 PASS (one assertion updated to pin the
+  new requested 11-config RGB matrix instead of the old 13-config matrix).
+- `src/ae/tests/`: 28/28 PASS (AE pipeline unchanged).
+- `tests/test_experiment_framework.py` (non-test-split subset): 8/8 PASS;
+  `tests/test_test_runners.py` (import/preflight/error subset): 3/3 PASS.
+- Preflight CLI demonstrated: small probe passes with reserve accounted; the full
+  256px train cache is stopped by the storage gate (42.1 GB required vs ~8.2 GB
+  free) with no cache created.
+- Test-split-accessing suites were deliberately **not run** this phase.
+
+### Not changed / deviations
+
+- Historical `src/rgb/tests/test_branch_a_lab.py`, `test_branch_b_nqp.py`,
+  `test_dataset.py` exercise intentionally inactive Lab/mode paths and are
+  preserved verbatim but excluded from the active test run.
+- No RGB or AE training started; no test split accessed; sample IDs and official
+  splits untouched.
+
+---
+
+## 2026-12-07 — Lightweight Integration Verification & Documentation Finalization
+
+### Verified (RESULT — static inspection, imports, registry checks, synthetic smoke only)
+
+- Registry resolution: exactly 11 distinct `rgb_v2_*` RGB configurations
+  (groups: 2 baselines, 3 backbones, 3 resolutions, 3 fractions) and 5 unchanged
+  AE/hybrid configurations, resolved through `build_default_registry()`.
+- Channel contracts: RGB-only = 3ch (R,G,B), RGB+PiD = 6ch
+  (R,G,B,PiD_R,PiD_G,PiD_B); one RGB batch and one RGB+PiD batch passed through
+  the actual registry-configured models and a real optimizer training step
+  (MobileNetV3-Small smoke; MobileNetV3-Large and both ShuffleNetV2 variants
+  verified by 6-channel forward).
+- Runner resolution: `validate_rgb_experiment_config` accepts all 11 new IDs with
+  the correct input kind/channels; `run_rgb_experiment` requires the deduplicated
+  manifest (`MINOR_DEDUP_MANIFEST_DIR`), sets dataset version
+  `defactify_v1_deduplicated_split_v1`, and resolves the input contract, cache
+  lookup and model factory correctly.
+- PiD cache guards: test-split build/read rejected; storage gate stops the full
+  256px train cache (42.05 GB required vs ~8.15 GB free including 5 GiB reserve
+  and temporary overhead) without creating any cache.
+- Output-path isolation: no `rgb_v2_*` output directories exist; historical
+  outputs (`rgb_mobilenet_v3_small_mode_A_r256_f100`, audit roots) cannot collide
+  with the new IDs.
+- Active test suites re-run: `src/rgb/tests/test_pid_cache.py` 9/9 PASS;
+  `tests/test_registry_redesign.py` 12/12 PASS. No test-split access; no
+  full-dataset operations.
+
+### Documentation finalized
+
+- All current architecture/pipeline/training/protocol documentation updated to
+  describe RGB/RGB+PiD (3ch/6ch), resize-before-PiD, the exact 11-config matrix
+  with comparison purposes, the 5 unchanged AE/hybrid configs, the optional
+  PiD-only cache design and storage gate, and the Lab-removal rationale
+  (impractical cache storage on available hardware/storage). DEC-017 now records
+  the rationale, supersedes DEC-016's matrix scope (MobileNetV3-Large re-included
+  as an RGB+PiD backbone variant), and the operating constraints (historical
+  artifacts preserved / Mode B not resumed / new IDs / test untouched / training
+  not started). Historical entries in CHANGELOG/DECISIONS and historical docs
+  (`README_old.md`, `analysis/branch_b_screening/`, `docs/rgb_branch_B.md`) are
+  preserved as history.
+
+### Status
+
+- Implementation and lightweight verification complete. Training for the
+  redesigned matrix has not started and awaits a separate training-launch review.
+
+---
+
+## 2026-12-07 — RGB v2 Training Matrix Executed (11/11 Validation Runs Complete)
+
+### Run (RESULT)
+
+- All 11 registered `rgb_v2_*` RGB experiments trained sequentially, from scratch,
+  on the verified deduplicated train (41,969) / validation (8,991; three-way
+  3,596/2,697/2,698) manifests (`MINOR_DEDUP_MANIFEST_DIR`), RGB-only 3ch and
+  RGB+PiD 6ch input contracts, on-the-fly PiD after target-resolution resize (no
+  disk cache; the full cache still fails the storage gate and was not built).
+  Runner summary: `outputs/experiments/rgb_run_summary.json`
+  (`{'completed': 11, 'skipped': 0, 'failed': 0, 'interrupted': 0}`).
+- Per-experiment best validation metrics (thresholds frozen on `threshold_sel`
+  only; test split untouched):
+  - `rgb_v2_mobilenet_v3_small_rgb_r256_f100`: ROC-AUC 0.9168 (14 epochs)
+  - `rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100`: ROC-AUC 0.9973 (18 epochs)
+  - `rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100`: ROC-AUC 0.9995 (19 epochs)
+  - `rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100`: ROC-AUC 0.9973 (20 epochs)
+  - `rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100`: ROC-AUC 0.9984 (13 epochs)
+  - `rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100`: ROC-AUC 0.9918 (16 epochs)
+  - `rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100`: ROC-AUC 0.9965 (13 epochs)
+  - `rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100`: ROC-AUC 0.9980 (18 epochs)
+  - `rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10`: ROC-AUC 0.5502 (9 epochs)
+  - `rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25`: ROC-AUC 0.9863 (18 epochs)
+  - `rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50`: ROC-AUC 0.9971 (17 epochs)
+- Sum of per-experiment run durations 23,828.6 s (~6.62 h) plus one interrupted
+  attempt; wall clock 15:31–22:38 (~7.1 h). Mean epoch 105 s (RGB-only) and
+  172 s (RGB+PiD 256px, ~1.5 ms/sample PiD overhead, consistent with DEC-015).
+  GPU util averaged 13–37% and peak allocated VRAM ≤ 562 MB of 3,787 MB: the
+  serial CPU input pipeline (decode + on-the-fly PiD) remains the dominant
+  bottleneck, not the GPU. Per-epoch metrics/resources recorded in every
+  `training_history.json`.
+
+### PROBLEM → FIX (verified)
+
+- **PROBLEM (resume):** `PyTorchTrainer.load_checkpoint` restored RNG state
+  loaded via `torch.load(map_location=self.device)`; on CUDA the RNG ByteTensor
+  lands on the GPU and `torch.set_rng_state` raises
+  `TypeError: RNG state must be a torch.ByteTensor`, so interrupted-run resumption
+  failed on GPU. **FIX:** `src/training/trainer.py` restores CPU copies of the
+  torch/cuda RNG states. Verified by a kill-and-resume smoke (continued at the
+  checkpointed epoch with preserved counters) and
+  `tests/test_experiment_framework.py::test_08_and_09_checkpoint_save_load_resumption_and_compatibility` (PASS).
+- **PROBLEM (memory, first launch):** with the runner default `num_workers=2`,
+  the DataLoader worker tree retained ~9.7 GB over one epoch (measured ~4.8 GB
+  per worker vs the ~170 MB/worker design estimate in `src/data/parquet_rows.py`;
+  ~98 MB row-group column buffers retained across cache eviction). The approved
+  RAM guard correctly aborted the first experiment at epoch 2
+  (`ResourceLimitError`, 1.52 GB available < 3.81 GB threshold); no guard was
+  weakened. **Mitigation (not a pipeline/methodology change):** the run was
+  re-executed with the runner's documented safe option `num_workers=0`
+  ("0 or 2 recommended"), resuming experiment 1 from its own checkpoint; RAM
+  stabilized (~6.3 GB peak RSS, ~5.3 GB available) and all 11 experiments
+  completed with guards fully armed. The worker memory amplification is tracked
+  as pending work in PROJECT.md §19.
+- `src/training/resource_safety.py::MemoryGuard.snapshot` extended additively to
+  also record CPU%, swap and disk usage per epoch (requirement: per-epoch
+  resource records; no behavioral change to any check).
+
+### Not changed / deviations
+
+- No methodology change: hyperparameters, seeds, split membership, validation
+  protocol (three-way with `threshold_sel`-only frozen thresholds), model
+  settings and the approved PiD implementation are unchanged. Effective batch
+  size 16 vs registered 32 is the runner's own documented 4 GB-VRAM safeguard
+  (recorded as requested=32/actual=16 in every run), unchanged from the
+  historical Mode A execution. Execution used `num_workers=0` as described above.
+- Experiment 1 (`rgb_v2_mobilenet_v3_small_rgb_r256_f100`) has a mixed execution
+  record: epoch 0 ran under the aborted 2-worker attempt (guarded stop), epochs
+  1–13 under the resumed `num_workers=0` run; sample order/contents are sampler-
+  and checkpoint-RNG-deterministic across the resume.
+- Historical artifacts (Mode A outputs, partial Mode B checkpoint, audit roots,
+  raw Parquet, official splits, deduplicated manifests, phase 7/8/9/10 outputs)
+  verified untouched (mtime comparison over the full run window). No test-split
+  file or artifact was read or written during training or model selection.
+
+---
+
+## 2026-12-08 — RGB v2 Final Evaluation: Train + Test Predictions & Metrics (11/11)
+
+### Run (RESULT)
+
+- Evaluation-only phase (`outputs/rgb_v2_final_evaluation_v1/`). All 11 `rgb_v2_*`
+  checkpoints (`best_checkpoint.pt`, compatibility-verified) evaluated sequentially
+  with `torch.inference_mode()`, `num_workers=0`, full resource guards, incremental
+  writes and resumable progress. Populations: deduplicated train 41,969 and
+  deduplicated test 44,988 (count taken from the manifest). Frozen `threshold_sel`
+  thresholds (2,698 samples, `balanced_accuracy` criterion) reused verbatim from
+  each experiment's training-time `validation_results.json`; validation results
+  preserved read-only. `rgb_run` artifacts untouched.
+- Metric definitions are the forensic ones (`src.evaluation.metrics`), including
+  the phase7 per-generator definitions imported verbatim from the historical
+  `phase7_evaluate.py`. `pr_auc` is Average Precision (forensic definition);
+  trapezoidal PR-AUC is stored separately and labelled `pr_auc_trapezoidal`.
+  Supplementary (not in forensic impl): Brier score, 10-bin calibration/ECE,
+  score histograms, ROC/PR curve CSVs, TPR@10%FPR, and group-aware bootstrap
+  CIs (caption-family resampling, 200 reps, seed 42).
+- Test results (frozen thresholds): best model
+  `rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100` (ROC-AUC 0.9995, AP 0.9999,
+  balanced accuracy 0.9916, F1 0.9925); RGB-only baseline 0.8416/0.7781/0.7993.
+  Monotonic resolution trend (128→256px: 0.9827→0.9975); fraction trend
+  (10/25/50/100%: 0.5322/0.9792/0.9939/0.9975); architecture: MobileNetV3-Large
+  > ShuffleNetV2-Large ≈ MobileNetV3-Small > ShuffleNetV2-Small (test ROC-AUC).
+  Efficiency: 0.28–0.94 ms/img GPU model-only; end-to-end 158–610 img/s limited
+  by on-the-fly CPU preprocessing (consistent with the training-phase finding).
+
+### Integrity (FACT + limitation)
+
+- All §7 checks pass: manifest checksums verified; 0 train/test `image_id`
+  overlap; 0 label mismatches vs raw Parquet (86,957 rows checked); every sample
+  predicted exactly once per model; prediction/label alignment re-verified from
+  stored Parquet (independent metric recomputation matches stored metrics to
+  1e-12); no test information entered training, thresholds or model selection.
+- **Limitation (documented, not concealed):** exact-hash overlap between retained
+  train and test is 0, but 31 caption/source-image families span both manifests
+  (240 train rows, 930 test rows ≈ 2.07% of test). Test numbers do not prove
+  source-family-independent generalization; tracked as pending work
+  (PROJECT.md §19). No unseen-generator generalization is claimed.
+
+### Deviations / notes
+
+- New runner scripts live with their output following the phase7/phase8
+  convention (`rgb_v2_evaluate.py`, `rgb_v2_finalize.py`).
+- `src/evaluation/evaluator.py` RGB prediction path now uses
+  `torch.inference_mode()` (performance only; forensic path unchanged).
+- One cosmetic fix: per-experiment report "Files" line formatting (reports
+  regenerated from stored metrics; no metrics changed).
+- Historical forensic/RGB training artifacts, manifests, raw Parquet and frozen
+  thresholds verified untouched (mtime scan of protected trees).
+
+---
+
+## 2026-12-08 — RGB v2 Phase 1 Results Audit & Phase 2 Leakage/Shortcut Investigation (COMPLETE); Generalization Roadmap Adopted (DEC-018)
+
+### Phase 1 — Independent results audit (`outputs/rgb_v2_final_evaluation_v1/audit/`)
+
+- FACT: all 693 stored metric values (11 models × TRAIN/VALIDATION/TEST) were
+  independently recomputed from the saved prediction Parquets with formulas
+  separate from the project's metric module. Max absolute discrepancy 2.2e-16;
+  all confusion matrices exactly equal; positive class = `label_a` 1 (AI)
+  verified by label↔generator mapping and score orientation; threshold
+  application exactly `score >= frozen_threshold`; Average Precision and
+  trapezoidal PR-AUC correctly distinguished; train/test prediction files
+  distinct (no reuse). Full report:
+  `audit/phase1_complete_results.md`; machine-readable:
+  `audit/phase1_all_metrics.csv`, `audit/phase1_recompute_checks.json`.
+- FACT: notable results retained in the tables include the RGB-only model's
+  train−test gap (ROC-AUC −0.111) and the near-chance f10 model; no metric was
+  omitted for poor performance.
+
+### Phase 2 — Leakage, shortcut and implementation investigation
+(`outputs/rgb_v2_final_evaluation_v1/audit/phase2/phase2_leakage_investigation.md`)
+
+- FACT (model inputs): models receive only RGB pixels and pixel-derived PiD;
+  labels are targets only; `compute_pid_residual`'s `sample_id` is unused in the
+  computation; `src/data/pixel_input_contract.py` enforces the pixel-only
+  contract. **No metadata input leakage confirmed.**
+- FACT (families): every 6-row source family (1 real + 5 generated variants)
+  is whole within one official split (0 nonconforming groups of 9,943);
+  project splits ≡ official Defactify splits. **No true source-family crossing
+  confirmed.** The previously flagged "31 shared families" are caption
+  collisions between unrelated families (55 caption strings span splits,
+  240 train / 930 test rows); cross-split same-caption images showed 0
+  near-duplicate pairs under a dHash check (weak detector; residual caution
+  retained). This resolves pending item 6 in PROJECT.md §19.
+- FACT (shortcut): **original image dimensions alone classify real vs AI with
+  100% test accuracy** (AI images square at generator-specific native
+  resolutions 270²–1024²; real photos non-square ≤640px). Class-correlated
+  resampling/crop artifacts persist after canonical preprocessing (pixel-stat
+  classifier AUC 0.76). PROBLEM (classification: strong evidence of dataset
+  shortcut availability).
+- FACT (PiD): zero-PiD and PiD-permutation ablations reduce performance to
+  approximately chance (full-test zero-PiD ROC-AUC 0.575 vs 0.9975;
+  permuted-PiD 0.500; noise-PiD 0.564); a small-budget PiD-only diagnostic
+  reaches 0.763; PiD_R residual channel dominant. The models genuinely use
+  sample-specific PiD content (what that content encodes — forensic traces vs
+  the resampling shortcut — is unresolved).
+- FACT (robustness): PiD models are insensitive to JPEG recompression q95–q50
+  but Gaussian noise σ=5/255 degrades them catastrophically (0.9997 → 0.582)
+  while leaving the RGB-only baseline unchanged (0.854 → 0.851).
+- INTERPRETATION (not a result): the 0.9995 test ROC-AUC is valid for the
+  existing Defactify test distribution but does not establish generalization.
+
+### Changed
+
+- `docs/GENERALIZATION_ROADMAP.md` (NEW): prioritized generalization plan
+  (G1 shortcut-controlled evaluation, G2 source-family-disjoint, G3
+  leave-one-generator-out, G4 cross-dataset, G5 processing-robust training,
+  G6 representations, G7 robustness), each with objective/hypothesis/data/
+  protocol/metrics/risks/dependencies; completed precursors distinguished from
+  proposed work; `outputs/generalization_v1/` result-storage convention;
+  research references with relevance notes.
+- `DECISIONS.md`: **DEC-018** — generalization and shortcut-controlled
+  evaluation take priority over further architecture development; no model may
+  be called "generalizing" without shortcut-controlled, unseen-generator and
+  cross-dataset evaluation.
+- `PROJECT.md`: status/findings/limitations updated (Phase 1/2 complete,
+  shortcut confirmed, §8 known-issues refined, pending-work item 6 resolved,
+  roadmap added as the next milestone).
+- `README.md`: status block updated with the audit outcome and a roadmap link.
+- `docs/RGB_PIPELINE.md`: explicit metadata policy (bookkeeping/diagnostics
+  only, never predictive model input).
+- `MODULE_MAP.md`: unchanged (no architecture or module-responsibility change).
+
+### Preserved
+
+- All historical artifacts untouched: `outputs/experiments/rgb_v2_*`,
+  `outputs/rgb_v2_final_evaluation_v1/` (predictions, metrics, per-experiment
+  reports), its `audit/` phase 1/2 reports, forensic phase 7–10 outputs,
+  manifests and raw data. No source code, checkpoints, thresholds or PiD
+  implementation modified in this change.

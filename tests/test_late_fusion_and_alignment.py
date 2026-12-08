@@ -49,7 +49,10 @@ class TestLateFusionAndAlignment(unittest.TestCase):
         reg = build_default_registry()
         self.assertEqual(len(reg.filter(group="forensic_resolutions")), 0)
         branches = reg.filter(group="forensic_branches")
-        self.assertEqual(len(branches), 8)
+        # Phase 2: 8 canonical branch representations x 2 PCA-study families
+        self.assertEqual(len(branches), 16)
+        rep_sets = {tuple(cfg.feature_representation["branches"]) for cfg in branches}
+        self.assertEqual(len(rep_sets), 8)
         for cfg in branches:
             self.assertEqual(cfg.resolution, 256)
             self.assertEqual(cfg.pipeline, "forensic")

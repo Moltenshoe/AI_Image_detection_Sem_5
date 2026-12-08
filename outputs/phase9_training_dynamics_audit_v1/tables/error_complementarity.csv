@@ -1,0 +1,4 @@
+model,correct_where_other_two_wrong,wrong_where_other_two_correct,errors
+MLP-small,520,367,5710
+MLP-large,527,1469,6805
+XGB-PCA83,2228,3199,6834

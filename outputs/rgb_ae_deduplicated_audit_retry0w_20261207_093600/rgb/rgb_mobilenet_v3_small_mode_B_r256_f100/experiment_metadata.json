@@ -1,0 +1,27 @@
+{
+  "experiment_id": "rgb_mobilenet_v3_small_mode_B_r256_f100",
+  "status": "running",
+  "started_at": "2026-12-07T10:11:00+0530",
+  "device": "cuda",
+  "requested_batch_size": 32,
+  "actual_batch_size": 16,
+  "num_workers": 0,
+  "cpu_threads": 4,
+  "snapshot_start": {
+    "sys_available_ram_mb": 9925.09,
+    "sys_total_ram_mb": 15609.41,
+    "sys_ram_percent_used": 36.4,
+    "process_rss_mb": 1077.99,
+    "cuda_device": "NVIDIA GeForce RTX 3050 A Laptop GPU",
+    "cuda_total_vram_mb": 3787.31,
+    "cuda_free_vram_mb": 3647.62,
+    "cuda_used_vram_mb": 139.69,
+    "cuda_allocated_mb": 16.25,
+    "cuda_reserved_mb": 20.0,
+    "cuda_max_allocated_mb": 16.25,
+    "cuda_max_reserved_mb": 20.0,
+    "nvml_gpu_mem_used_mb": 140.0,
+    "nvml_gpu_mem_total_mb": 4094.0,
+    "nvml_gpu_util_pct": 0.0
+  }
+}

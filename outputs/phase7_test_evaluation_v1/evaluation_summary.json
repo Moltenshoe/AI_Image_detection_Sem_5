@@ -1,0 +1,695 @@
+{
+  "phase": 7,
+  "status": "completed",
+  "counts": {
+    "requested": 75,
+    "completed": 75,
+    "failed": 0,
+    "skipped": 0,
+    "not_started": 0
+  },
+  "runtime": {
+    "wall_sec": 1312.039277791977,
+    "feature_extraction_sec": 1260.2327163219452,
+    "cached_eval_total_sec": 39.311989068984985,
+    "cached_eval_mean_sec": 0.5312430955268241
+  },
+  "resources": {
+    "peak_process_rss_gb": 2.106767578125,
+    "min_available_ram_gb": 7.742177734375,
+    "min_free_disk_gb": 24.126
+  },
+  "test_population": {
+    "total": 45000,
+    "real": 7500,
+    "ai": 37500,
+    "generators": {
+      "Real": 7500,
+      "SD2.1": 7500,
+      "SDXL": 7500,
+      "SD3": 7500,
+      "DALL-E3": 7500,
+      "Midjourney": 7500
+    }
+  },
+  "metrics_summary": {
+    "roc_auc_mean": 0.8487699570962962,
+    "roc_auc_median": 0.8823755128888889,
+    "roc_auc_min": 0.5848348444444444,
+    "roc_auc_max": 0.9615943733333332,
+    "pr_auc_mean": 0.9579141532768296,
+    "pr_auc_median": 0.9698954871871452,
+    "balanced_accuracy_mean": 0.7737098666666667,
+    "accuracy_mean": 0.7692936296296297,
+    "precision_mean": 0.9455649077291319,
+    "recall_mean": 0.7670855111111111,
+    "specificity_mean": 0.7803342222222223,
+    "f1_mean": 0.8420267561916962
+  },
+  "top_by_test_roc_auc": [
+    {
+      "experiment_id": "forensic_mlp_small_b111_r256_f100",
+      "architecture": "tiny_mlp",
+      "roc_auc": 0.9615943733333332,
+      "pr_auc": 0.9916886613863228,
+      "balanced_accuracy": 0.8977333333333333
+    },
+    {
+      "experiment_id": "forensic_mlp_large_b111_r256_f100",
+      "architecture": "tiny_mlp",
+      "roc_auc": 0.960897534222222,
+      "pr_auc": 0.991901805714576,
+      "balanced_accuracy": 0.8902266666666667
+    },
+    {
+      "experiment_id": "forensic_xgb_default_b111_pca83_r256_f100",
+      "architecture": "xgboost",
+      "roc_auc": 0.949568464,
+      "pr_auc": 0.9885583776966425,
+      "balanced_accuracy": 0.8737333333333334
+    },
+    {
+      "experiment_id": "forensic_xgb_default_b111_r256_f50",
+      "architecture": "xgboost",
+      "roc_auc": 0.9458178826666668,
+      "pr_auc": 0.9878192654439084,
+      "balanced_accuracy": 0.87204
+    },
+    {
+      "experiment_id": "forensic_xgb_default_b111_r256_f75",
+      "architecture": "xgboost",
+      "roc_auc": 0.9448566595555556,
+      "pr_auc": 0.9878113740904196,
+      "balanced_accuracy": 0.85736
+    },
+    {
+      "experiment_id": "forensic_xgb_default_branch_ABE_pca67_f100",
+      "architecture": "xgboost",
+      "roc_auc": 0.9447185902222222,
+      "pr_auc": 0.9870400052855216,
+      "balanced_accuracy": 0.8664799999999999
+    },
+    {
+      "experiment_id": "forensic_xgb_default_b111_pca55_r256_f100",
+      "architecture": "xgboost",
+      "roc_auc": 0.9429360373333332,
+      "pr_auc": 0.9870136747427932,
+      "balanced_accuracy": 0.8664133333333333
+    },
+    {
+      "experiment_id": "forensic_xgb_default_branch_ABCD_pca63_f100",
+      "architecture": "xgboost",
+      "roc_auc": 0.9427062364444444,
+      "pr_auc": 0.9871934206822888,
+      "balanced_accuracy": 0.8649866666666666
+    },
+    {
+      "experiment_id": "forensic_xgb_default_b111_r256_f100",
+      "architecture": "xgboost",
+      "roc_auc": 0.9422113066666667,
+      "pr_auc": 0.9873311666375432,
+      "balanced_accuracy": 0.86888
+    },
+    {
+      "experiment_id": "forensic_catboost_default_b111_r256_f100",
+      "architecture": "catboost",
+      "roc_auc": 0.9409019946666668,
+      "pr_auc": 0.9867260283938768,
+      "balanced_accuracy": 0.8691466666666667
+    }
+  ],
+  "top_by_test_pr_auc": [
+    {
+      "experiment_id": "forensic_mlp_large_b111_r256_f100",
+      "architecture": "tiny_mlp",
+      "roc_auc": 0.960897534222222,
+      "pr_auc": 0.991901805714576
+    },
+    {
+      "experiment_id": "forensic_mlp_small_b111_r256_f100",
+      "architecture": "tiny_mlp",
+      "roc_auc": 0.9615943733333332,
+      "pr_auc": 0.9916886613863228
+    },
+    {
+      "experiment_id": "forensic_xgb_default_b111_pca83_r256_f100",
+      "architecture": "xgboost",
+      "roc_auc": 0.949568464,
+      "pr_auc": 0.9885583776966425
+    },
+    {
+      "experiment_id": "forensic_xgb_default_b111_r256_f50",
+      "architecture": "xgboost",
+      "roc_auc": 0.9458178826666668,
+      "pr_auc": 0.9878192654439084
+    },
+    {
+      "experiment_id": "forensic_xgb_default_b111_r256_f75",
+      "architecture": "xgboost",
+      "roc_auc": 0.9448566595555556,
+      "pr_auc": 0.9878113740904196
+    },
+    {
+      "experiment_id": "forensic_xgb_default_b111_r256_f100",
+      "architecture": "xgboost",
+      "roc_auc": 0.9422113066666667,
+      "pr_auc": 0.9873311666375432
+    },
+    {
+      "experiment_id": "forensic_xgb_default_branch_ABCD_pca63_f100",
+      "architecture": "xgboost",
+      "roc_auc": 0.9427062364444444,
+      "pr_auc": 0.9871934206822888
+    },
+    {
+      "experiment_id": "forensic_xgb_default_branch_ABE_pca67_f100",
+      "architecture": "xgboost",
+      "roc_auc": 0.9447185902222222,
+      "pr_auc": 0.9870400052855216
+    },
+    {
+      "experiment_id": "forensic_xgb_default_b111_pca55_r256_f100",
+      "architecture": "xgboost",
+      "roc_auc": 0.9429360373333332,
+      "pr_auc": 0.9870136747427932
+    },
+    {
+      "experiment_id": "forensic_catboost_default_b111_r256_f100",
+      "architecture": "catboost",
+      "roc_auc": 0.9409019946666668,
+      "pr_auc": 0.9867260283938768
+    }
+  ],
+  "family_test_means": [
+    {
+      "architecture": "tiny_mlp",
+      "n": 2,
+      "auc": 0.9612459537777776,
+      "pr": 0.9917952335504494,
+      "ba": 0.89398,
+      "acc": 0.8609444444444444,
+      "rec": 0.8444266666666667,
+      "spec": 0.9435333333333333,
+      "best": 0.9615943733333332
+    },
+    {
+      "architecture": "catboost",
+      "n": 7,
+      "auc": 0.8957695639365079,
+      "pr": 0.9734952409266041,
+      "ba": 0.8180190476190476,
+      "acc": 0.8067555555555556,
+      "rec": 0.8011238095238095,
+      "spec": 0.8349142857142857,
+      "best": 0.9409019946666668
+    },
+    {
+      "architecture": "xgboost",
+      "n": 33,
+      "auc": 0.8664613141010101,
+      "pr": 0.9643495243301441,
+      "ba": 0.7892775757575757,
+      "acc": 0.7736040404040404,
+      "rec": 0.7657672727272727,
+      "spec": 0.8127878787878787,
+      "best": 0.949568464
+    },
+    {
+      "architecture": "logistic_regression",
+      "n": 33,
+      "auc": 0.8142922594478115,
+      "pr": 0.946120304220616,
+      "ba": 0.7414541414141415,
+      "acc": 0.7514821548821549,
+      "rec": 0.7564961616161616,
+      "spec": 0.7264121212121212,
+      "best": 0.9283326826666668
+    }
+  ],
+  "group_test_means": [
+    {
+      "group": "forensic_models",
+      "n": 2,
+      "auc": 0.9612459537777776,
+      "pr": 0.9917952335504494,
+      "ba": 0.89398,
+      "acc": 0.8609444444444444,
+      "best": 0.9615943733333332
+    },
+    {
+      "group": "forensic_fractions",
+      "n": 6,
+      "auc": 0.9376852379259261,
+      "pr": 0.9856157402547221,
+      "ba": 0.8611244444444445,
+      "acc": 0.8543777777777778,
+      "best": 0.9458178826666668
+    },
+    {
+      "group": "forensic_budgets",
+      "n": 15,
+      "auc": 0.8656747395555555,
+      "pr": 0.9642233469364067,
+      "ba": 0.7820826666666666,
+      "acc": 0.7715481481481482,
+      "best": 0.9422113066666667
+    },
+    {
+      "group": "forensic_pca",
+      "n": 36,
+      "auc": 0.8303679875555555,
+      "pr": 0.9518773591861388,
+      "ba": 0.7574148148148149,
+      "acc": 0.7580567901234567,
+      "best": 0.949568464
+    },
+    {
+      "group": "forensic_branches",
+      "n": 16,
+      "auc": 0.8269234251111112,
+      "pr": 0.9509588407741179,
+      "ba": 0.75471,
+      "acc": 0.7491,
+      "best": 0.93984784
+    }
+  ],
+  "representation_test_means": [
+    {
+      "representation_label": "Full111",
+      "n": 11,
+      "auc": 0.9416714282020202,
+      "pr": 0.9867060681324972,
+      "ba": 0.8676775757575758,
+      "acc": 0.8557131313131312,
+      "lo": 0.9266690737777776,
+      "hi": 0.9615943733333332
+    },
+    {
+      "representation_label": "Budget64",
+      "n": 3,
+      "auc": 0.9272875111111111,
+      "pr": 0.9831935072154936,
+      "ba": 0.8438133333333333,
+      "acc": 0.8407851851851852,
+      "lo": 0.9054034666666666,
+      "hi": 0.9392755253333334
+    },
+    {
+      "representation_label": "Full111 / PCA83",
+      "n": 2,
+      "auc": 0.9239516453333333,
+      "pr": 0.9812386993234772,
+      "ba": 0.8472,
+      "acc": 0.8459555555555556,
+      "lo": 0.8983348266666666,
+      "hi": 0.949568464
+    },
+    {
+      "representation_label": "Branches_ABE",
+      "n": 2,
+      "auc": 0.9203916533333334,
+      "pr": 0.9794228899367523,
+      "ba": 0.8430333333333333,
+      "acc": 0.8376333333333333,
+      "lo": 0.9009354666666668,
+      "hi": 0.93984784
+    },
+    {
+      "representation_label": "Branches_ABE / PCA67",
+      "n": 2,
+      "auc": 0.9166778266666666,
+      "pr": 0.9774983690346715,
+      "ba": 0.8410066666666667,
+      "acc": 0.8755,
+      "lo": 0.888637063111111,
+      "hi": 0.9447185902222222
+    },
+    {
+      "representation_label": "Branches_ABC_LBPD_MFR / PCA63",
+      "n": 2,
+      "auc": 0.9145369226666666,
+      "pr": 0.9799461325072664,
+      "ba": 0.8280866666666666,
+      "acc": 0.8569444444444445,
+      "lo": 0.886367608888889,
+      "hi": 0.9427062364444444
+    },
+    {
+      "representation_label": "Branches_AB",
+      "n": 2,
+      "auc": 0.9128483342222223,
+      "pr": 0.9791190710328106,
+      "ba": 0.83186,
+      "acc": 0.8207444444444445,
+      "lo": 0.8922771057777779,
+      "hi": 0.9334195626666668
+    },
+    {
+      "representation_label": "Full111 / PCA55",
+      "n": 2,
+      "auc": 0.9126557751111111,
+      "pr": 0.9784545809649692,
+      "ba": 0.8317266666666666,
+      "acc": 0.8453222222222222,
+      "lo": 0.8823755128888889,
+      "hi": 0.9429360373333332
+    },
+    {
+      "representation_label": "Branches_AB / PCA48",
+      "n": 2,
+      "auc": 0.911564216,
+      "pr": 0.9786056492434896,
+      "ba": 0.8285133333333333,
+      "acc": 0.8342333333333334,
+      "lo": 0.8860584995555555,
+      "hi": 0.9370699324444446
+    },
+    {
+      "representation_label": "Branches_ABC_LBPD_MFR",
+      "n": 2,
+      "auc": 0.9106564720000001,
+      "pr": 0.9788396795099856,
+      "ba": 0.8224800000000001,
+      "acc": 0.8121777777777778,
+      "lo": 0.8850245013333333,
+      "hi": 0.9362884426666668
+    },
+    {
+      "representation_label": "Branches_AB / PCA32",
+      "n": 2,
+      "auc": 0.9081404728888889,
+      "pr": 0.9776931992482669,
+      "ba": 0.8207666666666666,
+      "acc": 0.7883888888888889,
+      "lo": 0.8807081884444445,
+      "hi": 0.9355727573333332
+    },
+    {
+      "representation_label": "Branches_ABC_LBPD_MFR / PCA42",
+      "n": 2,
+      "auc": 0.9062452053333334,
+      "pr": 0.9775221993523096,
+      "ba": 0.8207800000000001,
+      "acc": 0.8453444444444445,
+      "lo": 0.8766261688888889,
+      "hi": 0.9358642417777778
+    },
+    {
+      "representation_label": "Branches_ABE / PCA45",
+      "n": 2,
+      "auc": 0.9048695760000001,
+      "pr": 0.9743441211024473,
+      "ba": 0.8231200000000001,
+      "acc": 0.8728888888888888,
+      "lo": 0.8740319573333334,
+      "hi": 0.9357071946666669
+    },
+    {
+      "representation_label": "Budget32",
+      "n": 3,
+      "auc": 0.895057738074074,
+      "pr": 0.9739960559735973,
+      "ba": 0.8130044444444445,
+      "acc": 0.8156592592592592,
+      "lo": 0.8570627377777778,
+      "hi": 0.9163428817777778
+    },
+    {
+      "representation_label": "Branches_A / PCA25",
+      "n": 2,
+      "auc": 0.888986087111111,
+      "pr": 0.972907553894295,
+      "ba": 0.7979466666666666,
+      "acc": 0.8031111111111111,
+      "lo": 0.8624320248888888,
+      "hi": 0.9155401493333334
+    },
+    {
+      "representation_label": "Branches_A / PCA17",
+      "n": 2,
+      "auc": 0.8871169466666666,
+      "pr": 0.9718578665973971,
+      "ba": 0.7989933333333333,
+      "acc": 0.770988888888889,
+      "lo": 0.8619533795555556,
+      "hi": 0.9122805137777776
+    },
+    {
+      "representation_label": "Branches_A",
+      "n": 2,
+      "auc": 0.8858331013333334,
+      "pr": 0.9720754295598528,
+      "ba": 0.7981066666666666,
+      "acc": 0.8048444444444445,
+      "lo": 0.8650904248888889,
+      "hi": 0.9065757777777778
+    },
+    {
+      "representation_label": "Budget16",
+      "n": 3,
+      "auc": 0.843988078814815,
+      "pr": 0.9588726656257692,
+      "ba": 0.7377155555555556,
+      "acc": 0.6611703703703703,
+      "lo": 0.810952608,
+      "hi": 0.8606350044444445
+    },
+    {
+      "representation_label": "Branches_E",
+      "n": 2,
+      "auc": 0.8130296257777778,
+      "pr": 0.9416087848453195,
+      "ba": 0.7493466666666667,
+      "acc": 0.7739777777777778,
+      "lo": 0.771208,
+      "hi": 0.8548512515555555
+    },
+    {
+      "representation_label": "Branches_E / PCA19",
+      "n": 2,
+      "auc": 0.8079165857777778,
+      "pr": 0.939671630387835,
+      "ba": 0.7419533333333334,
+      "acc": 0.7805888888888889,
+      "lo": 0.7530512462222223,
+      "hi": 0.8627819253333333
+    },
+    {
+      "representation_label": "Branches_C_LBP / PCA12",
+      "n": 2,
+      "auc": 0.8049989955555557,
+      "pr": 0.9479664968501196,
+      "ba": 0.7320333333333333,
+      "acc": 0.6813444444444444,
+      "lo": 0.7680059697777778,
+      "hi": 0.8419920213333334
+    },
+    {
+      "representation_label": "Branches_C_LBP",
+      "n": 2,
+      "auc": 0.7995833813333333,
+      "pr": 0.946713452165878,
+      "ba": 0.7239066666666667,
+      "acc": 0.661,
+      "lo": 0.7674311537777778,
+      "hi": 0.8317356088888889
+    },
+    {
+      "representation_label": "Branches_E / PCA13",
+      "n": 2,
+      "auc": 0.7839150426666666,
+      "pr": 0.9332945521282026,
+      "ba": 0.7174200000000001,
+      "acc": 0.7359666666666667,
+      "lo": 0.737286016,
+      "hi": 0.8305440693333332
+    },
+    {
+      "representation_label": "Branches_B",
+      "n": 2,
+      "auc": 0.7710940497777778,
+      "pr": 0.9414268256692624,
+      "ba": 0.6939533333333333,
+      "acc": 0.6373888888888889,
+      "lo": 0.7313960071111112,
+      "hi": 0.8107920924444444
+    },
+    {
+      "representation_label": "Branches_B / PCA22",
+      "n": 2,
+      "auc": 0.7655321262222222,
+      "pr": 0.9397577273825797,
+      "ba": 0.6931466666666666,
+      "acc": 0.6005333333333334,
+      "lo": 0.7263286862222222,
+      "hi": 0.8047355662222222
+    },
+    {
+      "representation_label": "Branches_C_LBP / PCA8",
+      "n": 2,
+      "auc": 0.7620459768888889,
+      "pr": 0.9359021484234098,
+      "ba": 0.6812333333333334,
+      "acc": 0.5681,
+      "lo": 0.7179072142222221,
+      "hi": 0.8061847395555556
+    },
+    {
+      "representation_label": "Branches_B / PCA15",
+      "n": 2,
+      "auc": 0.7603774613333333,
+      "pr": 0.9385368305357236,
+      "ba": 0.6873,
+      "acc": 0.5965666666666667,
+      "lo": 0.7269507591111111,
+      "hi": 0.7938041635555555
+    },
+    {
+      "representation_label": "Budget8",
+      "n": 3,
+      "auc": 0.7254462447407407,
+      "pr": 0.919560558924427,
+      "ba": 0.6526311111111112,
+      "acc": 0.6852296296296295,
+      "lo": 0.7071278648888889,
+      "hi": 0.7403960533333334
+    },
+    {
+      "representation_label": "Branches_D_MFR",
+      "n": 2,
+      "auc": 0.601950783111111,
+      "pr": 0.8684645934730819,
+      "ba": 0.5749933333333332,
+      "acc": 0.6450333333333333,
+      "lo": 0.5922633031111111,
+      "hi": 0.611638263111111
+    },
+    {
+      "representation_label": "Branches_D_MFR / PCA2",
+      "n": 2,
+      "auc": 0.5952721653333333,
+      "pr": 0.8669506688581917,
+      "ba": 0.5710333333333333,
+      "acc": 0.6637666666666666,
+      "lo": 0.5909787555555556,
+      "hi": 0.5995655751111111
+    },
+    {
+      "representation_label": "Branches_D_MFR / PCA3",
+      "n": 2,
+      "auc": 0.5918207484444444,
+      "pr": 0.8616440395158471,
+      "ba": 0.5712066666666666,
+      "acc": 0.6794777777777777,
+      "lo": 0.5848348444444444,
+      "hi": 0.5988066524444444
+    }
+  ],
+  "generator_test_means": [
+    {
+      "subgroup": "DALL-E3",
+      "n": 75,
+      "auc": 0.8122498176,
+      "lo": 0.5096519822222222,
+      "hi": 0.9512397066666668,
+      "pr": 0.7863674986755158,
+      "rec": 0.6977422222222223,
+      "fpr": 0.21966577777777777,
+      "worst_count": 38
+    },
+    {
+      "subgroup": "Midjourney",
+      "n": 75,
+      "auc": 0.8760111506962964,
+      "lo": 0.6974718755555556,
+      "hi": 0.9639614933333334,
+      "pr": 0.8636002006180085,
+      "rec": 0.8065635555555556,
+      "fpr": 0.21966577777777777,
+      "worst_count": 3
+    },
+    {
+      "subgroup": "SD2.1",
+      "n": 75,
+      "auc": 0.8053490621629629,
+      "lo": 0.4984234577777777,
+      "hi": 0.9641606666666668,
+      "pr": 0.7847207196736431,
+      "rec": 0.6708675555555556,
+      "fpr": 0.21966577777777777,
+      "worst_count": 25
+    },
+    {
+      "subgroup": "SD3",
+      "n": 75,
+      "auc": 0.8533061253925925,
+      "lo": 0.4769040888888889,
+      "hi": 0.9826166044444444,
+      "pr": 0.8477486870393022,
+      "rec": 0.7921617777777779,
+      "fpr": 0.21966577777777777,
+      "worst_count": 9
+    },
+    {
+      "subgroup": "SDXL",
+      "n": 75,
+      "auc": 0.8969336296296296,
+      "lo": 0.6301191822222222,
+      "hi": 0.9931514933333332,
+      "pr": 0.8849431402343652,
+      "rec": 0.8680924444444444,
+      "fpr": 0.21966577777777777,
+      "worst_count": 0
+    }
+  ],
+  "generalization": {
+    "mean_delta_roc_auc": -0.02719316527407403,
+    "median_delta_roc_auc": -0.0274611697777779,
+    "mean_delta_pr_auc": -0.007926400916217236,
+    "mean_delta_balanced_accuracy": -0.03362079999999995,
+    "auc_drop_ge_0_03": 30,
+    "substantial_degradation": 51,
+    "spearman_val_thrsel_vs_test": 0.9813940256045519
+  },
+  "verification": {
+    "phase": 7,
+    "status": "PASS",
+    "experiments_expected": 75,
+    "experiments_completed": 75,
+    "prediction_files": 75,
+    "prediction_rows": 3375000,
+    "prediction_rows_expected": 3375000,
+    "rows_per_experiment": 45000,
+    "class_counts": {
+      "real": 7500,
+      "ai": 37500
+    },
+    "generator_counts": {
+      "Real": 7500,
+      "SD2.1": 7500,
+      "SDXL": 7500,
+      "SD3": 7500,
+      "DALL-E3": 7500,
+      "Midjourney": 7500
+    },
+    "test_feature_cache": {
+      "samples": 45000,
+      "features": 111,
+      "schema_fingerprint": "38bd7a0a10a8ddc9",
+      "fingerprint_match": true
+    },
+    "confusion_matrices": 75,
+    "per_experiment_metrics": 75,
+    "generator_metric_rows": 525,
+    "validation_comparison_rows": 75,
+    "threshold_partitions": {
+      "threshold_sel_2700": 75
+    },
+    "metrics_recomputed_identical": true,
+    "phase6_artifacts_modified": 0,
+    "phase6_feature_cache_modified": 0,
+    "test_split_only": true,
+    "issues": []
+  },
+  "winner_claim": "none - comparative final evaluation only"
+}

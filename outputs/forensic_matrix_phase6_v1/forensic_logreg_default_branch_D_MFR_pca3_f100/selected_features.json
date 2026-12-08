@@ -1,0 +1,9 @@
+{
+  "experiment_id": "forensic_logreg_default_branch_D_MFR_pca3_f100",
+  "feature_count": 3,
+  "features": [
+    "pca_000",
+    "pca_001",
+    "pca_002"
+  ]
+}

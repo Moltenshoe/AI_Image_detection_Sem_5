@@ -1,0 +1,97 @@
+{
+  "manifest_version": "deduplicated_split_v1",
+  "created_at": "2026-12-07T01:50:54+0530",
+  "source_dir": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/data/defactify/data",
+  "source_files_preserved": true,
+  "official_split_definitions_modified": false,
+  "preprocessing_version": "v2",
+  "hash_families": [
+    "original_bytes_sha256",
+    "decoded_rgb_sha256",
+    "canonical_rgb256_sha256"
+  ],
+  "duplicate_equivalence": "transitive closure of exact equality under any hash family",
+  "canonical_priority": [
+    "train",
+    "validation",
+    "test",
+    "lowest sample_idx within chosen split"
+  ],
+  "source_counts": {
+    "test": 45000,
+    "train": 42000,
+    "validation": 9000
+  },
+  "split_counts": {
+    "train": {
+      "source": 42000,
+      "retained": 41969,
+      "excluded": 31,
+      "retained_label_a": {
+        "0": 7000,
+        "1": 34969
+      },
+      "excluded_label_a": {
+        "1": 31
+      }
+    },
+    "validation": {
+      "source": 9000,
+      "retained": 8991,
+      "excluded": 9,
+      "retained_label_a": {
+        "0": 1500,
+        "1": 7491
+      },
+      "excluded_label_a": {
+        "1": 9
+      }
+    },
+    "test": {
+      "source": 45000,
+      "retained": 44988,
+      "excluded": 12,
+      "retained_label_a": {
+        "0": 7500,
+        "1": 37488
+      },
+      "excluded_label_a": {
+        "1": 12
+      }
+    }
+  },
+  "duplicate_group_count": 19,
+  "excluded_row_count": 52,
+  "conflict_check": "passed: every duplicate group has one label_a, label_b, and generator_name",
+  "integrity": {
+    "source_ids_unique": true,
+    "retained_ids_unique_within_split": true,
+    "retained_hashes_unique_all_families": true,
+    "all_labels_valid": true,
+    "samples_with_decode_or_preprocess_error": 0
+  },
+  "elapsed_seconds": 569.796,
+  "software": {
+    "python": "3.14.7",
+    "pandas": "3.0.6"
+  },
+  "manifest_checksums_sha256": {
+    "all_samples.parquet": "d837b7e401e3446355cbf2185b0c2f649ebffbb4727f0aa83118abe83910e8d9",
+    "retained_samples.parquet": "26ad0b6c05ecd6807c0f8bfcdf9d8ef9720a3e5d40477976a0faaa4b98aaae21",
+    "excluded_samples.parquet": "64bea7ddb8a80ef44522922be99c841d1544e3d07bba7d094d8b045364cbd373",
+    "train_retained.parquet": "89543e78890034774d65329388b8d2ee71d64de0a2964fe4dcfad4307a8e7e37",
+    "train_excluded.parquet": "c5f48705dffe1da0d985c5bdcca61213b00961be1f034503acc52d4c205751a7",
+    "validation_retained.parquet": "22c7133ffc02d5e402f9521e0d4f88431a8f92fdd62894e6103f19686d0bcfdd",
+    "validation_excluded.parquet": "4b7428648300054a6908b8030f31ea3348f070731e77d2a343c1f330e8414be4",
+    "test_retained.parquet": "fa85e215e2b64325836777ef8b0dd9f3b683c675fa0f1aff2341b9e66a838a89",
+    "test_excluded.parquet": "02c3119f1923e27931b4a8b678cd85d1b0e73eb16f9397b7784e9405e7c83626",
+    "duplicate_groups.json": "be3210db6f71ae979525679a7b7cd0f496f757cf9edd765f24d680f1f8615c55",
+    "INTEGRITY_REPORT.md": "a7ffdc56f62babedbe6a39b957c2161c51665a81e9dab74780c905aa29a4f208"
+  },
+  "verification": {
+    "dataset_entry_identity_labels_and_raw_source_mapping": "passed for RGB/AE loaders on all splits",
+    "materialized_train_canonical_pixel_hashes": "passed for all 41,969 retained samples",
+    "validation_partitions": "passed: disjoint and exhaustive after deduplication (3,596 / 2,697 / 2,698)",
+    "train_fraction": "passed: stable deterministic stratified selection after deduplication"
+  }
+}

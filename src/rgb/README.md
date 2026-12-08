@@ -1,65 +1,57 @@
-# Block 2 — RGB Representation Pipeline (`src/rgb/`)
+# Active RGB Input Pipeline (`src/rgb/`)
 
-## 1. Overview
+The active Block 3 RGB inputs are RGB-only and RGB+PiD. Lab is removed from the active pipeline because its cache storage requirements were impractical for the available hardware and storage (DEC-017). The Block 1 image data, official split membership, labels, and stable sample IDs remain the source of truth. Historical Lab and NQP modules and artifacts are preserved for reproducibility, but Lab is not part of the active dataset, runner, cache, or experiment registry.
 
-The RGB pipeline is the spatial representation component of Block 2 (alongside the 111-feature forensic feature bank). It derives complementary spatial representations from Block 1 images to support planned Block 3 ablation experiments.
+## Input contract
 
-## 2. Architecture & Modules
+- `rgb`: float32 `[3,R,R]`, channels R,G,B. It reads canonical RGB only and does not compute PiD.
+- `rgb_pid`: float32 `[6,R,R]`, channels R,G,B,PiD_R,PiD_G,PiD_B.
+- `R ∈ {128,192,224,256}`. Canonical preprocessing is unchanged (largest centered square crop, then 256×256 `cv2.INTER_AREA`). `SplitImageDataset` resizes canonical RGB to R before the approved `compute_pid_residual(..., s=0.2)` call.
+- Six-channel backbone stems retain original RGB weights and initialize the three PiD-channel weights to zero. Their initial outputs with zero PiD channels match the corresponding RGB model. The RGB-only baseline remains 3-channel.
 
-```text
-src/rgb/
-├── branch_a_lab/              # Branch A: Lab Local Correlation Maps (CHROMA-inspired)
-│   ├── color_conversion.py    # Canonical RGB -> CIE Lab conversion (OpenCV float32)
-│   ├── correlation.py         # Vectorized 7x7 sliding window Pearson correlation
-│   ├── features.py            # Composition API (extract_branch_a_lab_maps)
-│   └── __init__.py
-├── branch_b_nqp/              # Branch B: Spatial Color Inversion Residuals
-│   ├── pid.py                 # ACTIVE: PiD YUV residual extraction (s=0.2, DEC-015)
-│   ├── probe.py               # RESEARCH: NQP core probe (stochastic baseline, DEC-014)
-│   ├── pilot.py               # RESEARCH: NQP 100-image screening runner & pilot
-│   └── __init__.py
-├── branch_c_validation/       # Branch C: Final Representation Validation (Quality Control)
-│   ├── validator.py           # Integrity, shape, range, and ID alignment validation
-│   ├── reporter.py            # Summary report generation
-│   └── __init__.py
-├── pipeline.py                # RGBPipeline unified orchestrator (active branches A & B)
-├── dataset.py                 # RGBDataset on-the-fly loader for Block 3 ablations (A, B, C, D)
-├── materializer.py            # OPTIONAL: offline cache utility (data/rgb_cache/)
-├── README.md                  # This documentation
-└── tests/                     # Unit, integration, and benchmark test suites
-    ├── test_branch_a_lab.py
-    ├── test_branch_b_nqp.py
-    ├── test_branch_c_validation.py
-    ├── test_dataset.py
-    ├── benchmark_dataloader.py
-    └── run_tests.py
-```
+`RGBSplitDataset` is the split-aware dataset. `RGBDataset` is a train-only compatibility adapter for historical aliases A (RGB) and C (RGB+PiD); aliases B and D are rejected because they require inactive Lab.
 
-## 3. Data Contracts & On-The-Fly Workflow
+## Optional cache (not built by default)
 
-- **Block 1 as Single Canonical Image Source:** All RGB models read directly from Block 1 Parquet (`data/processed/train/part-*.parquet`).
-- **On-the-Fly Feature Extraction:** No redundant image dataset or pre-computed feature files are required or created on disk. Representations are extracted on demand during data loading via `RGBDataset`.
-- **Zero Image Duplication:** Block 1 images are never duplicated, copied, or re-exported.
-- **Sample ID Alignment:** Each sample preserves Block 1's stable `image_id` (e.g. `train_000000`) and ground-truth `label_a`.
-- **Ablation Configurations (Block 3):**
-  - **Experiment A:** Original RGB only ($[3, 256, 256]$)
-  - **Experiment B:** Original RGB + Branch A Lab correlation maps ($[6, 256, 256]$)
-  - **Experiment C:** Original RGB + Branch B PiD YCbCr residuals ($[6, 256, 256]$, $s=0.2$)
-  - **Experiment D:** Original RGB + Branch A Lab + Branch B PiD ($[9, 256, 256]$)
+The optional Zarr v2 cache stores only full deduplicated train or validation PiD maps; test is prohibited. It checks stable IDs, labels, active manifest checksum, dataset/preprocessing version, resolution, PiD parameters, completion markers, and per-map SHA-256. Builds use bounded staging (at most eight maps, about 6 MiB at 256px), lossless compression, no-overwrite behavior, and atomic publication. A missing cache uses the exact on-the-fly operator; a configured stale/incomplete/corrupt cache is rejected.
 
-## 4. Branch B Representation Decision (DEC-015)
-
-Following the isolated 100-image numerical screening across 8 configurations and the Stage 2 comparative analysis:
-- **Active Representation:** Projected Inversion Dynamics (PiD) with ITU-R BT.601 YCbCr conversion, scaling $s=0.2$, integer rounding, inverse projection ($1/s$), clipped reconstruction $\hat{x} \in [0, 255]$, and signed residual $\Delta = x - \hat{x}$ was selected as the active Branch B representation (**DEC-015**). It is deterministic, non-degenerate (~15% zero fraction), and computationally fast (~0.36 ms/sample).
-- **Research Retention:** The Noise Quantization Probe (NQP) implementation (`probe.py`) and screening artifacts (`analysis/branch_b_screening/`) are retained for historical auditability and reproducibility.
-
-## 5. Running Tests and Benchmarks
+The storage gate counts estimated output plus temporary overhead and protects at least 5 GiB free. Do not build unless this preflight passes and the build itself is authorized.
 
 ```bash
-# Run unit and integration tests (30 tests)
-.venv/bin/python src/rgb/tests/run_tests.py
+# Preflight only: does not read images and does not build a cache.
+.venv/bin/python -m src.rgb.pid_cache preflight \
+  --split train --resolution 256 --sample-count 41969 \
+  --output data/pid_cache/pid_train_r256.zarr
 
-# Run DataLoader performance benchmark across worker settings
-.venv/bin/python src/rgb/tests/benchmark_dataloader.py
+# Build only after successful preflight and separate authorization.
+.venv/bin/python -m src.rgb.pid_cache build \
+  --split train --resolution 256 \
+  --output data/pid_cache/pid_train_r256.zarr
+
+# Bounded integrity/read-throughput sample on an existing cache.
+.venv/bin/python -m src.rgb.pid_cache benchmark \
+  --cache data/pid_cache/pid_train_r256.zarr --split train \
+  --resolution 256 --max-samples 256
 ```
 
+Set `MINOR_PID_CACHE_DIR` to a directory with the expected `pid_train_r<R>.zarr` and `pid_validation_r<R>.zarr` caches to enable runtime lookup.
+
+## Active registry and tests
+
+`build_default_registry()` contains exactly **11 RGB** configurations:
+
+1. RGB-only MobileNetV3-Small baseline.
+2. RGB+PiD MobileNetV3-Small baseline.
+3. RGB+PiD MobileNetV3-Large, ShuffleNetV2 small, and ShuffleNetV2 large variants.
+4. RGB+PiD MobileNetV3-Small at 128, 192, and 224px (256px shared baseline).
+5. RGB+PiD MobileNetV3-Small at 10%, 25%, and 50% train fractions (100% shared baseline).
+
+The five AE/hybrid configurations remain unchanged. No training or test evaluation is initiated by importing or testing these modules.
+
+Run the focused synthetic suite (no project split or image data access):
+
+```bash
+.venv/bin/python -m unittest src.rgb.tests.test_pid_cache -v
+```
+
+The tests cover input channels/order/shape, resize-before-PiD, PiD parity, RGB weight transfer and zero-added weights, initial output parity for all registered backbone architectures, registry counts/no Lab, train/validation cache round-trip, identity/label and checksum rejection, incomplete/corrupt cache rejection, and test-split build prohibition.

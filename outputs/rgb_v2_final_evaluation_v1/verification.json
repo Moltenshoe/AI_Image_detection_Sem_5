@@ -1,0 +1,191 @@
+{
+  "verified_at": "2026-12-08T00:46:01+0530",
+  "checks": {
+    "all_models_have_train_and_test_predictions": {
+      "ok": true,
+      "details": {
+        "rgb_v2_mobilenet_v3_small_rgb_r256_f100": {
+          "train": {
+            "rows": 41969,
+            "expected": 41969,
+            "ok": true
+          },
+          "test": {
+            "rows": 44988,
+            "expected": 44988,
+            "ok": true
+          }
+        },
+        "rgb_v2_mobilenet_v3_small_rgb_pid_r256_f100": {
+          "train": {
+            "rows": 41969,
+            "expected": 41969,
+            "ok": true
+          },
+          "test": {
+            "rows": 44988,
+            "expected": 44988,
+            "ok": true
+          }
+        },
+        "rgb_v2_mobilenet_v3_large_rgb_pid_r256_f100": {
+          "train": {
+            "rows": 41969,
+            "expected": 41969,
+            "ok": true
+          },
+          "test": {
+            "rows": 44988,
+            "expected": 44988,
+            "ok": true
+          }
+        },
+        "rgb_v2_shufflenet_v2_small_rgb_pid_r256_f100": {
+          "train": {
+            "rows": 41969,
+            "expected": 41969,
+            "ok": true
+          },
+          "test": {
+            "rows": 44988,
+            "expected": 44988,
+            "ok": true
+          }
+        },
+        "rgb_v2_shufflenet_v2_large_rgb_pid_r256_f100": {
+          "train": {
+            "rows": 41969,
+            "expected": 41969,
+            "ok": true
+          },
+          "test": {
+            "rows": 44988,
+            "expected": 44988,
+            "ok": true
+          }
+        },
+        "rgb_v2_mobilenet_v3_small_rgb_pid_r128_f100": {
+          "train": {
+            "rows": 41969,
+            "expected": 41969,
+            "ok": true
+          },
+          "test": {
+            "rows": 44988,
+            "expected": 44988,
+            "ok": true
+          }
+        },
+        "rgb_v2_mobilenet_v3_small_rgb_pid_r192_f100": {
+          "train": {
+            "rows": 41969,
+            "expected": 41969,
+            "ok": true
+          },
+          "test": {
+            "rows": 44988,
+            "expected": 44988,
+            "ok": true
+          }
+        },
+        "rgb_v2_mobilenet_v3_small_rgb_pid_r224_f100": {
+          "train": {
+            "rows": 41969,
+            "expected": 41969,
+            "ok": true
+          },
+          "test": {
+            "rows": 44988,
+            "expected": 44988,
+            "ok": true
+          }
+        },
+        "rgb_v2_mobilenet_v3_small_rgb_pid_r256_f10": {
+          "train": {
+            "rows": 41969,
+            "expected": 41969,
+            "ok": true
+          },
+          "test": {
+            "rows": 44988,
+            "expected": 44988,
+            "ok": true
+          }
+        },
+        "rgb_v2_mobilenet_v3_small_rgb_pid_r256_f25": {
+          "train": {
+            "rows": 41969,
+            "expected": 41969,
+            "ok": true
+          },
+          "test": {
+            "rows": 44988,
+            "expected": 44988,
+            "ok": true
+          }
+        },
+        "rgb_v2_mobilenet_v3_small_rgb_pid_r256_f50": {
+          "train": {
+            "rows": 41969,
+            "expected": 41969,
+            "ok": true
+          },
+          "test": {
+            "rows": 44988,
+            "expected": 44988,
+            "ok": true
+          }
+        }
+      }
+    },
+    "prediction_counts_match_manifests": {
+      "ok": true,
+      "expected": {
+        "train": 41969,
+        "test": 44988
+      }
+    },
+    "every_experiment_has_complete_result_directory": {
+      "ok": true
+    },
+    "all_metrics_calculated_and_stored": {
+      "ok": true
+    },
+    "consolidated_comparison_present": {
+      "ok": true,
+      "rows": 11
+    },
+    "historical_forensic_training_artifacts_untouched": {
+      "ok": true,
+      "method": "no file in protected trees modified after evaluation start (2026-12-07T23:33:54+0530)",
+      "protected_trees": [
+        "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/phase7_test_evaluation_v1",
+        "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/phase8_train_performance_v1",
+        "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/forensic_matrix_phase6_v1",
+        "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/phase9_training_dynamics_audit_v1",
+        "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/phase10_training_history_audit_v1",
+        "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/rgb_ae_deduplicated_audit_20261207_092938",
+        "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/rgb_ae_deduplicated_audit_retry0w_20261207_093200",
+        "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/rgb_ae_deduplicated_audit_retry0w_20261207_093600",
+        "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/rgb_ae_audit_blocked_20261207",
+        "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/data_integrity",
+        "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/data/defactify",
+        "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/data/processed",
+        "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/experiments"
+      ],
+      "violations": []
+    },
+    "no_failed_evaluations": {
+      "ok": true,
+      "counts": {
+        "requested": 11,
+        "completed": 11,
+        "failed": 0
+      }
+    },
+    "test_split_not_used_for_selection": {
+      "ok": true,
+      "statement": "All classification thresholds are the frozen threshold_sel validation thresholds loaded from each experiment's training-time validation_results.json; no threshold, calibration or model-selection decision used train or test labels. Test was evaluated once, after all training and model selection had finished."
+    }
+  }
+}

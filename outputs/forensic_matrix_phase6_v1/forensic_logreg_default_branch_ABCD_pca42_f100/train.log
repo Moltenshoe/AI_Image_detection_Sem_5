@@ -1,0 +1,3 @@
+2026-12-06 22:11:34,398 [INFO] Starting Forensics experiment 'forensic_logreg_default_branch_ABCD_pca42_f100' | arch=logistic_regression | rep=A+B+C_LBP+D_MFR | budget=None | frac=1.00 | seed=42 | RAM=1654.9 MB
+2026-12-06 22:11:34,696 [INFO] Data verified: train=42000 (real=7000, ai=35000) | val=9000 (real=1500, ai=7500) | features=42 | RAM=1704.3 MB
+2026-12-06 22:11:36,768 [INFO] Completed 'forensic_logreg_default_branch_ABCD_pca42_f100' in 2.36s | val_roc_auc=0.8934 | thr=0.7650 | RAM=1693.9 MB

@@ -49,7 +49,6 @@ from src.data.split_dataset import (
     create_dataloader,
 )
 from src.evaluation.evaluator import ModelEvaluator
-from src.evaluation.metrics import compute_binary_metrics, select_threshold_on_validation
 from src.experiments.config import ExperimentConfig
 from src.experiments.registry import ExperimentRegistry, build_default_registry
 from src.forensics.branch_f.analysis.redundancy import FeatureRedundancyAnalyzer
@@ -62,6 +61,13 @@ from src.fusion.late_fusion import get_fusion_validation_partitions
 from src.training.forensic_features import (
     CANONICAL_FORENSIC_BRANCHES,
     load_or_extract_forensic_split,
+    resolve_forensic_feature_names,
+)
+from src.training.feature_pca import (
+    PCAFitSpec,
+    load_or_fit_pca,
+    load_transformed_split,
+    save_transformed_split,
 )
 from src.training.models import TinyMLP, build_model
 from src.training.resource_safety import (
@@ -113,7 +119,9 @@ REQUIRED_FORENSIC_PACKAGES: Tuple[str, ...] = (
     "psutil",
 )
 SUPPORTED_FORENSIC_MODELS: Tuple[str, ...] = (
-    "lightgbm",
+    # "lightgbm" removed from future runs (Phase 2, 2026-12-06). Historical
+    # LightGBM checkpoints remain loadable for inspection via the evaluator /
+    # test runner (LightGBMClassifierWrapper is preserved for unpickling).
     "xgboost",
     "catboost",
     "logistic_regression",
@@ -360,6 +368,9 @@ def validate_feature_matrices(
     feature_names: Sequence[str],
 ) -> None:
     """Validate shapes, dtypes, class balance, and absence of NaN/Inf before training."""
+    from src.data.pixel_input_contract import assert_pixel_only_feature_names
+
+    assert_pixel_only_feature_names(feature_names, context="forensic training feature matrix")
     for name, X, y in (("train", X_train, y_train), ("validation", X_val, y_val)):
         if X.ndim != 2:
             raise ValueError(f"{name} feature matrix must be 2D, got shape {X.shape}.")
@@ -519,27 +530,36 @@ def _load_canonical_validation_all111(
         full_json = os.path.join(cache_dir, "forensic_validation_r256_all111.json")
         reg = FeatureRegistry()
         all_111 = reg.feature_names
+        # TRUE column order of this cache. It is created via load_or_extract_forensic_split
+        # with {"budget": 111}, i.e. resolve_forensic_feature_names({"budget": 111}) =
+        # selected_features_111.json order. Legacy cache JSONs mislabel the column order
+        # as registry order, so readers must map names through the true order (newer
+        # JSONs record it explicitly as "column_features").
+        cache_col_order = resolve_forensic_feature_names({"budget": 111})
 
         if os.path.isfile(full_npz) and os.path.isfile(full_json):
             with open(full_json, "r", encoding="utf-8") as f:
                 c_meta = json.load(f)
-            if c_meta.get("feature_names") == all_111 and c_meta.get("split") == "validation":
-                loaded = np.load(full_npz, allow_pickle=False)
-                name_to_idx = {n: i for i, n in enumerate(all_111)}
-                col_idxs = [name_to_idx[n] for n in candidate_names]
-                X_val = loaded["X"][:, col_idxs].astype(np.float32)
-                y_val = loaded["y"].astype(np.int64)
-                meta_df = pd.DataFrame(
-                    {
-                        "sample_idx": loaded["sample_idx"],
-                        "image_id": loaded["image_id"],
-                        "label_a": loaded["label_a"],
-                        "label_b": loaded["label_b"],
-                        "generator_name": loaded["generator_name"],
-                        "split": "validation",
-                    }
-                )
-                return X_val, y_val, meta_df
+            if c_meta.get("split") == "validation":
+                order = list(c_meta.get("column_features") or cache_col_order)
+                name_to_idx = {n: i for i, n in enumerate(order)}
+                if all(n in name_to_idx for n in candidate_names):
+                    loaded = np.load(full_npz, allow_pickle=False)
+                    if loaded["X"].shape[1] == len(order):
+                        col_idxs = [name_to_idx[n] for n in candidate_names]
+                        X_val = loaded["X"][:, col_idxs].astype(np.float32)
+                        y_val = loaded["y"].astype(np.int64)
+                        meta_df = pd.DataFrame(
+                            {
+                                "sample_idx": loaded["sample_idx"],
+                                "image_id": loaded["image_id"],
+                                "label_a": loaded["label_a"],
+                                "label_b": loaded["label_b"],
+                                "generator_name": loaded["generator_name"],
+                                "split": "validation",
+                            }
+                        )
+                        return X_val, y_val, meta_df
 
         # Extract all 111 once and store shared cache atomically
         full_cfg = ExperimentConfig(
@@ -570,11 +590,12 @@ def _load_canonical_validation_all111(
                 "split": "validation",
                 "resolution": 256,
                 "feature_names": all_111,
+                "column_features": list(cache_col_order),
                 "num_samples": int(len(y_all)),
             },
             full_json,
         )
-        name_to_idx = {n: i for i, n in enumerate(all_111)}
+        name_to_idx = {n: i for i, n in enumerate(cache_col_order)}
         col_idxs = [name_to_idx[n] for n in candidate_names]
         return X_all[:, col_idxs].astype(np.float32), y_all, meta_df
 
@@ -797,20 +818,78 @@ def run_forensic_experiment(
         # 2. Verify zero train/validation/test contamination
         validate_no_split_contamination(meta_tr, meta_va)
 
-        # 3. Train-only mRMR feature selection (never touches validation/test)
-        selected_names, col_idxs, fs_meta = select_features_train_only(
-            X_train=X_tr,
-            y_train=y_tr,
-            candidate_names=candidate_names,
-            budget=budget,
-            train_fraction=cfg.train_fraction,
-            rep_label=rep_label,
-            seed=cfg.seed,
-            dataset_dir=ds_dir_resolved,
-        )
-        if len(col_idxs) != len(candidate_names):
-            X_tr = np.ascontiguousarray(X_tr[:, col_idxs], dtype=np.float32)
-            X_va = np.ascontiguousarray(X_va[:, col_idxs], dtype=np.float32)
+        # 3. Train-only feature transform (never touches validation/test for fitting):
+        #    - PCA mode (Phase 2): scaler+PCA fit on TRAIN only; validation is only
+        #      transformed with the fitted objects.
+        #    - Default: Branch F train-only mRMR selection.
+        pca_transform_meta: Optional[Dict[str, Any]] = None
+        pca_spec_dict = cfg.feature_representation.get("pca")
+        if pca_spec_dict:
+            pca_spec = PCAFitSpec(
+                feature_names=list(candidate_names),
+                n_components=int(pca_spec_dict["n_components"]),
+                scaler=str(pca_spec_dict.get("scaler", "standard")),
+                seed=cfg.seed,
+                train_fraction=cfg.train_fraction,
+                resolution=cfg.resolution,
+                dataset_version=cfg.dataset_version,
+                preprocessing_version=cfg.preprocessing_version,
+            )
+            transformer, pca_from_cache = load_or_fit_pca(X_tr, pca_spec, cache_dir_resolved)
+            tr_sidx = meta_tr["sample_idx"].to_numpy(dtype=np.int64)
+            va_sidx = meta_va["sample_idx"].to_numpy(dtype=np.int64)
+
+            def _tx(split_name: str, X_m: np.ndarray, y_m: np.ndarray, sidx: np.ndarray) -> np.ndarray:
+                cached = (
+                    load_transformed_split(cache_dir_resolved, pca_spec, split_name, sidx)
+                    if cache_dir_resolved is not None
+                    else None
+                )
+                if cached is not None:
+                    X_c, y_c = cached
+                    if not np.array_equal(y_c, np.asarray(y_m, dtype=np.int64)):
+                        raise RuntimeError(
+                            f"Transformed '{split_name}' cache labels disagree with source labels; "
+                            "refusing to reuse the cache."
+                        )
+                    return X_c
+                X_t = transformer.transform(X_m)
+                save_transformed_split(cache_dir_resolved, pca_spec, split_name, X_t, y_m, sidx)
+                return X_t
+
+            X_tr = _tx("train", X_tr, y_tr, tr_sidx)
+            X_va = _tx("validation", X_va, y_va, va_sidx)
+            selected_names = transformer.component_names
+            col_idxs = list(range(len(selected_names)))
+            pca_transform_meta = {
+                **transformer.metadata(),
+                "loaded_from_cache": bool(pca_from_cache),
+            }
+            fs_meta = {
+                "method": "pca_train_only",
+                "fit_split": "train",
+                "train_samples_used": int(len(y_tr)),
+                "candidate_count": len(candidate_names),
+                "selected_count": len(selected_names),
+                "representation": rep_label,
+                "selected_features": selected_names,
+                "source_feature_names": list(candidate_names),
+                "pca": pca_transform_meta,
+            }
+        else:
+            selected_names, col_idxs, fs_meta = select_features_train_only(
+                X_train=X_tr,
+                y_train=y_tr,
+                candidate_names=candidate_names,
+                budget=budget,
+                train_fraction=cfg.train_fraction,
+                rep_label=rep_label,
+                seed=cfg.seed,
+                dataset_dir=ds_dir_resolved,
+            )
+            if len(col_idxs) != len(candidate_names):
+                X_tr = np.ascontiguousarray(X_tr[:, col_idxs], dtype=np.float32)
+                X_va = np.ascontiguousarray(X_va[:, col_idxs], dtype=np.float32)
 
         # 4. Validate finite feature matrices & binary labels
         validate_feature_matrices(X_tr, y_tr, X_va, y_va, selected_names)
@@ -849,14 +928,14 @@ def run_forensic_experiment(
         # 5. Reconcile validation partition with project-wide 3-way split (3,600 / 2,700 / 2,700)
         val_protocol_mode = "full_validation"
         X_va_es, y_va_es = X_va, y_va
-        thr_mask = np.ones(len(y_va), dtype=bool)
+        thr_sel_ids: Optional[List[int]] = None
         if len(y_va) == 9000 and max_val_samples is None:
             val_parts = get_fusion_validation_partitions(seed=cfg.seed)
             es_set = set(val_parts["ae_val"])
             thr_set = set(val_parts["threshold_sel"])
             va_sidxs = meta_va["sample_idx"].to_numpy(dtype=np.int64)
             es_mask = np.array([int(s) in es_set for s in va_sidxs], dtype=bool)
-            thr_mask = np.array([int(s) in thr_set for s in va_sidxs], dtype=bool)
+            thr_sel_ids = sorted(thr_set)
             X_va_es = np.ascontiguousarray(X_va[es_mask], dtype=np.float32)
             y_va_es = y_va[es_mask]
             val_protocol_mode = "three_way_3600_2700_2700"
@@ -870,6 +949,9 @@ def run_forensic_experiment(
             "train_identity_hash": train_id_hash,
             "validation_partition_mode": val_protocol_mode,
         }
+        if pca_transform_meta is not None:
+            extra_meta["source_feature_names"] = list(candidate_names)
+            extra_meta["pca_transform"] = pca_transform_meta
 
         if cfg.model_architecture == "tiny_mlp":
             mean = X_tr.mean(axis=0)
@@ -896,18 +978,9 @@ def run_forensic_experiment(
             trainer = TabularForensicTrainer(model, cfg, extra_metadata=extra_meta)
             train_summary = trainer.fit(X_tr, y_tr, X_va_es, y_va_es)
 
-        # 7. Block 4 validation evaluation (threshold selected on threshold_sel when 3-way)
+        # 7. Canonical validation prediction table — single score source (P1)
         evaluator = ModelEvaluator(experiment_dir=exp_dir, device="cpu")
         evaluator.config.feature_representation = {"feature_names": selected_names}
-        val_results = evaluator.evaluate_validation(
-            threshold_criterion="balanced_accuracy",
-            max_samples=max_val_samples,
-            num_workers=0,
-            run_robustness=False,
-            feature_cache_dir=cache_dir_resolved,
-        )
-
-        # Compute & save per-sample continuous validation predictions for Block 4 / Fusion
         if cfg.model_architecture == "tiny_mlp":
             model_eval = evaluator.model
             model_eval.eval()
@@ -922,22 +995,6 @@ def run_forensic_experiment(
         else:
             val_scores = evaluator.model.predict_proba(X_va)
 
-        # Reconcile frozen_threshold strictly to threshold_sel (2,700) when full 9,000 val is present
-        if val_protocol_mode == "three_way_3600_2700_2700":
-            thr_info = select_threshold_on_validation(
-                y_va[thr_mask],
-                val_scores[thr_mask],
-                split="validation",
-                criterion="balanced_accuracy",
-            )
-            val_results["frozen_threshold"] = float(thr_info["threshold"])
-            val_results["threshold_selection"] = thr_info
-            val_results["threshold_selection_partition"] = "threshold_sel_2700"
-            val_results["metrics"] = compute_binary_metrics(
-                y_va[thr_mask], val_scores[thr_mask], threshold=float(thr_info["threshold"])
-            )
-            atomic_write_json(val_results, os.path.join(exp_dir, "validation_results.json"))
-
         pred_df = pd.DataFrame(
             {
                 "sample_idx": meta_va["sample_idx"].to_numpy(dtype=np.int64),
@@ -951,6 +1008,18 @@ def run_forensic_experiment(
         )[list(PREDICTION_COLUMNS)]
         pred_df = validate_prediction_dataframe(pred_df, expected_split="validation", expected_count=len(y_va))
         val_pred_path = os.path.join(exp_dir, "validation_predictions.parquet")
+
+        # 8. Consistent validation results built from the canonical table above.
+        #    Frozen threshold is selected exclusively on threshold_sel sample IDs.
+        val_results = evaluator.evaluate_validation(
+            threshold_criterion="balanced_accuracy",
+            max_samples=max_val_samples,
+            num_workers=0,
+            run_robustness=False,
+            feature_cache_dir=cache_dir_resolved,
+            pred_df=pred_df,
+            threshold_sel_ids=thr_sel_ids,
+        )
         _atomic_write_parquet(pred_df, val_pred_path)
 
         ram_end = _get_ram_mb()

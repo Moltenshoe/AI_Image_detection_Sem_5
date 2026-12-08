@@ -89,9 +89,9 @@ class TestExperimentFramework(unittest.TestCase):
     def test_05_resolution_handling(self) -> None:
         forensic_pipe = ForensicPipeline(branches=("A", "B", "C_LBP", "D_MFR", "E"))
         for res in SUPPORTED_RESOLUTIONS:
-            ds_rgb = RGBSplitDataset("validation", mode="D", resolution=res, return_metadata=True)
+            ds_rgb = RGBSplitDataset("validation", input_kind="rgb_pid", resolution=res, return_metadata=True)
             x, _, _ = ds_rgb[0]
-            self.assertEqual(x.shape, (9, res, res))
+            self.assertEqual(x.shape, (6, res, res))
             ds_img = SplitImageDataset("validation", resolution=res)
             img, _ = ds_img[0]
             self.assertEqual(img.shape, (3, res, res))
@@ -103,19 +103,22 @@ class TestExperimentFramework(unittest.TestCase):
         for budget in (8, 16, 32, 64, 111):
             names = resolve_forensic_feature_names({"budget": budget})
             self.assertEqual(len(names), budget)
-        for mode, ch in MODE_CHANNELS.items():
-            ds = RGBSplitDataset("validation", mode=mode, resolution=128, return_metadata=False)
+        for kind, ch in MODE_CHANNELS.items():
+            ds = RGBSplitDataset("validation", input_kind=kind, resolution=128, return_metadata=False)
             x, _ = ds[0]
             self.assertEqual(x.shape, (ch, 128, 128))
+        for legacy_mode in ("B", "D"):
+            with self.assertRaises(ValueError):
+                RGBSplitDataset("validation", mode=legacy_mode, resolution=128)
 
     def test_07_model_input_output_shapes(self) -> None:
         for arch, var in (("mobilenet_v3", "small"), ("mobilenet_v3", "large"), ("shufflenet_v2", "small"), ("shufflenet_v2", "large")):
-            for mode, ch in (("A", 3), ("D", 9)):
+            for kind, ch in (("rgb", 3), ("rgb_pid", 6)):
                 cfg = ExperimentConfig(
-                    experiment_id=f"test_{arch}_{var}_{mode}",
+                    experiment_id=f"test_{arch}_{var}_{kind}",
                     pipeline="rgb",
                     resolution=128,
-                    feature_representation={"mode": mode},
+                    feature_representation={"input": kind},
                     model_architecture=arch,
                     model_variant=var,
                 )
@@ -190,7 +193,7 @@ class TestExperimentFramework(unittest.TestCase):
             experiment_id="iso_test",
             pipeline="rgb",
             resolution=128,
-            feature_representation={"mode": "A"},
+            feature_representation={"input": "rgb"},
             model_architecture="mobilenet_v3",
             model_variant="small",
             max_epochs=1,
@@ -313,7 +316,7 @@ class TestExperimentFramework(unittest.TestCase):
                 pipeline="rgb",
                 resolution=128,
                 train_fraction=0.1,
-                feature_representation={"mode": "B"},
+                feature_representation={"input": "rgb_pid"},
                 model_architecture="mobilenet_v3",
                 model_variant="small",
                 batch_size=8,

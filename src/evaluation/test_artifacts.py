@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 
 from src.evaluation.analysis import analyze_by_generator, analyze_errors, analyze_real_vs_ai
-from src.evaluation.metrics import compute_binary_metrics
+from src.evaluation.metrics import compute_binary_metrics, compute_tpr_at_fpr
 from src.evaluation.visualizations import (
     plot_confusion_matrix,
     plot_per_generator_performance,
@@ -93,9 +93,32 @@ def save_standard_test_outputs(
     thr = float(frozen_threshold)
 
     metrics = compute_binary_metrics(y_true, y_score, threshold=thr)
+    metrics["tpr_at_10pct_fpr"] = compute_tpr_at_fpr(y_true, y_score, 0.10)
+    metrics["ai_prevalence"] = float(np.mean(y_true == 1)) if len(y_true) else float("nan")
     eval_df = std_df.rename(columns={"raw_score": "score"})
     real_vs_ai = analyze_real_vs_ai(eval_df, thr)
+    real_sub = eval_df[eval_df["label_a"] == 0]
     gen_records = analyze_by_generator(eval_df, thr)
+    for record in gen_records:
+        group = eval_df[eval_df["generator_name"].astype(str) == record["generator_name"]]
+        labels = group["label_a"].to_numpy(dtype=np.int64)
+        predictions = (group["score"].to_numpy(dtype=np.float64) >= thr).astype(np.int64)
+        if record["label_a"] == 1:
+            record["ai_recall_tpr"] = float(np.mean(predictions == 1)) if len(labels) else float("nan")
+            real_predictions = (real_sub["score"].to_numpy(dtype=np.float64) >= thr).astype(np.int64)
+            record["real_specificity_tnr"] = float(np.mean(real_predictions == 0)) if len(real_predictions) else float("nan")
+        else:
+            record["ai_recall_tpr"] = None
+            record["real_specificity_tnr"] = float(np.mean(predictions == 0)) if len(labels) else float("nan")
+    ai_gen_records = [r for r in gen_records if r["label_a"] == 1]
+    gen_macro = {
+        "generator_count": len(ai_gen_records),
+        "mean_roc_auc": float(np.nanmean([r["roc_auc_vs_real"] for r in ai_gen_records])) if ai_gen_records else float("nan"),
+        "mean_ai_recall_tpr": float(np.nanmean([r["ai_recall_tpr"] for r in ai_gen_records])) if ai_gen_records else float("nan"),
+        "real_specificity_tnr": float(np.nanmean([r["real_specificity_tnr"] for r in ai_gen_records])) if ai_gen_records else float("nan"),
+        "worst_generator_roc_auc": float(np.nanmin([r["roc_auc_vs_real"] for r in ai_gen_records])) if ai_gen_records else float("nan"),
+        "worst_generator_ai_recall_tpr": float(np.nanmin([r["ai_recall_tpr"] for r in ai_gen_records])) if ai_gen_records else float("nan"),
+    }
     errors = analyze_errors(eval_df, thr)
 
     # Save standardized predictions.parquet
@@ -157,6 +180,7 @@ def save_standard_test_outputs(
         "metrics": metrics,
         "real_vs_ai": real_vs_ai,
         "per_generator": gen_records,
+        "per_generator_macro": gen_macro,
         "error_analysis": errors,
         "plots": plots,
         "predictions_path": pred_path,
@@ -176,6 +200,7 @@ def save_standard_test_outputs(
         f"- **Pipeline:** `{pipeline}`",
         f"- **Split:** `{split}`",
         f"- **Samples:** `{metrics['num_samples']}`",
+        f"- **Evaluation population:** `{(extra_sections or {}).get('evaluation_population', 'official test split')}`",
         f"- **Frozen Validation Threshold:** `{thr:.6f}`",
         f"- **Seed:** `{seed}`",
         f"- **Evaluated At:** `{payload['evaluated_at']}`",

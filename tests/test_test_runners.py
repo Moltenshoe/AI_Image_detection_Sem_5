@@ -92,9 +92,9 @@ class TestStandaloneTestRunners(unittest.TestCase):
                 resolution=256,
                 train_fraction=0.25,
                 feature_representation={"budget": 16},
-                model_architecture="lightgbm",
-                model_variant="small",
-                model_params={"n_estimators": 20, "num_leaves": 15, "max_depth": 5, "n_jobs": 4},
+                model_architecture="xgboost",
+                model_variant="default",
+                model_params={"n_estimators": 20, "max_depth": 4, "max_bin": 64, "n_jobs": 4},
                 output_dir=f_dir,
             )
             run_forensic_experiment(
@@ -111,7 +111,7 @@ class TestStandaloneTestRunners(unittest.TestCase):
                 pipeline="rgb",
                 resolution=128,
                 train_fraction=0.25,
-                feature_representation={"mode": "D"},
+                feature_representation={"input": "rgb_pid"},
                 model_architecture="mobilenet_v3",
                 model_variant="small",
                 batch_size=4,

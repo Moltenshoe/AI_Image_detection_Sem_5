@@ -1,0 +1,44 @@
+{
+  "experiment_id": "rgb_mobilenet_v3_small_mode_B_r256_f100",
+  "pipeline": "rgb",
+  "resolution": 256,
+  "train_fraction": 1.0,
+  "feature_representation": {
+    "mode": "B"
+  },
+  "model_architecture": "mobilenet_v3",
+  "model_variant": "small",
+  "model_params": {
+    "pretrained": false,
+    "dropout": 0.2
+  },
+  "optimizer": {
+    "name": "adamw",
+    "lr": 0.0003,
+    "weight_decay": 0.0001
+  },
+  "scheduler": {
+    "name": "reduce_on_plateau",
+    "factor": 0.5,
+    "patience": 4,
+    "min_lr": 1e-06
+  },
+  "batch_size": 16,
+  "max_epochs": 20,
+  "early_stopping": {
+    "patience": 8,
+    "min_delta": 1e-05,
+    "monitor": "val_loss"
+  },
+  "seed": 42,
+  "dataset_version": "defactify_v1_deduplicated_split_v1",
+  "preprocessing_version": "v2",
+  "validation_protocol": "standard_val",
+  "output_dir": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/rgb_ae_deduplicated_audit_retry0w_20261207_093600/rgb/rgb_mobilenet_v3_small_mode_B_r256_f100",
+  "checkpoint_dir": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/rgb_ae_deduplicated_audit_retry0w_20261207_093600/rgb/rgb_mobilenet_v3_small_mode_B_r256_f100/checkpoints",
+  "use_amp": true,
+  "notes": "MobileNetV3-Small on RGB Mode B at 256x256.",
+  "group": "rgb_modes",
+  "feature_cache_key": "8cefcd81380466f7",
+  "checkpoint_compatibility_key": "afefc84a830a23ba"
+}

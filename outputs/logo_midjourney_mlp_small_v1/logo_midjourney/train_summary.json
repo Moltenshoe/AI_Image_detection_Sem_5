@@ -1,0 +1,11 @@
+{
+  "experiment_id": "forensic_mlp_small_b111_r256_f100_logo_midjourney",
+  "best_val_loss": 0.08590386700630188,
+  "best_epoch": 37,
+  "epochs_run": 40,
+  "optimizer_steps": 8760,
+  "samples_seen": 1120000,
+  "best_checkpoint": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/logo_midjourney_mlp_small_v1/logo_midjourney/run/checkpoints/best_checkpoint.pt",
+  "last_checkpoint": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/logo_midjourney_mlp_small_v1/logo_midjourney/run/checkpoints/last_checkpoint.pt",
+  "history_path": "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/logo_midjourney_mlp_small_v1/logo_midjourney/run/training_history.json"
+}

@@ -1,0 +1,10 @@
+{
+  "arm": "logo",
+  "held_out_generator": "Midjourney",
+  "frozen_threshold": 0.9999974370002747,
+  "criterion": "balanced_accuracy",
+  "validation_criterion_value": 0.47839987619931906,
+  "partition": "threshold_sel_2245",
+  "calibrated": false,
+  "partition_roc_auc": 0.45403775920767564
+}

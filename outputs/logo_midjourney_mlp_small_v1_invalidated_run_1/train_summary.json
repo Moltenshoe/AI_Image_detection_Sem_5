@@ -1,0 +1,11 @@
+{
+  "experiment_id": "forensic_mlp_small_b111_r256_f100_logo_midjourney",
+  "best_val_loss": 220.5860485514323,
+  "best_epoch": 5,
+  "epochs_run": 14,
+  "optimizer_steps": 3836,
+  "samples_seen": 490000,
+  "best_checkpoint": "outputs/logo_midjourney_mlp_small_v1/run/checkpoints/best_checkpoint.pt",
+  "last_checkpoint": "outputs/logo_midjourney_mlp_small_v1/run/checkpoints/last_checkpoint.pt",
+  "history_path": "outputs/logo_midjourney_mlp_small_v1/run/training_history.json"
+}

@@ -1,0 +1,11 @@
+[LOGO] Baseline 'forensic_mlp_small_b111_r256_f100' artifacts verified (config, metadata, Phase 7 metrics).
+[LOGO] Train rows=35000 (real=7000, ai=28000; removed Midjourney=7000) | Val rows=7500 | threshold_sel=2245
+[LOGO] Frozen threshold (filtered threshold_sel) = 0.766502
+Traceback (most recent call last):
+  File "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/logo_midjourney_mlp_small_v1/logo_midjourney_mlp_small.py", line 894, in <module>
+    main()
+    ~~~~^^
+  File "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/logo_midjourney_mlp_small_v1/logo_midjourney_mlp_small.py", line 845, in main
+    "val_roc_auc": float(val["roc_auc_full_validation"]),
+                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'roc_auc_full_validation'

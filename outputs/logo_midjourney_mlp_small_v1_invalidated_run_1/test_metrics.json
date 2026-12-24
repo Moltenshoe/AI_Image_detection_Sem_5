@@ -1,0 +1,139 @@
+{
+  "arm": "logo",
+  "frozen_threshold": 0.9999974370002747,
+  "num_samples": 45000,
+  "per_generator": [
+    {
+      "generator_name": "DALL-E3",
+      "label_a": 1,
+      "count": 7500,
+      "accuracy": 0.0,
+      "mean_score": 0.8956044193756612,
+      "roc_auc_vs_real": 0.9481307288888888,
+      "pr_auc_vs_real": 0.9515130469390638
+    },
+    {
+      "generator_name": "Midjourney",
+      "label_a": 1,
+      "count": 7500,
+      "accuracy": 0.0,
+      "mean_score": 0.36486506013690184,
+      "roc_auc_vs_real": 0.6303401955555555,
+      "pr_auc_vs_real": 0.6091799608114775
+    },
+    {
+      "generator_name": "Real",
+      "label_a": 0,
+      "count": 7500,
+      "accuracy": 1.0,
+      "mean_score": 0.23610110034863466,
+      "roc_auc_vs_real": NaN,
+      "pr_auc_vs_real": NaN
+    },
+    {
+      "generator_name": "SD2.1",
+      "label_a": 1,
+      "count": 7500,
+      "accuracy": 0.0,
+      "mean_score": 0.8844082191652308,
+      "roc_auc_vs_real": 0.9475862666666666,
+      "pr_auc_vs_real": 0.942396089804302
+    },
+    {
+      "generator_name": "SD3",
+      "label_a": 1,
+      "count": 7500,
+      "accuracy": 0.002533333333333333,
+      "mean_score": 0.9660550745526949,
+      "roc_auc_vs_real": 0.9845922133333334,
+      "pr_auc_vs_real": 0.9849991142860317
+    },
+    {
+      "generator_name": "SDXL",
+      "label_a": 1,
+      "count": 7500,
+      "accuracy": 0.004,
+      "mean_score": 0.9834446749279896,
+      "roc_auc_vs_real": 0.9920919466666667,
+      "pr_auc_vs_real": 0.991928974703159
+    }
+  ],
+  "bn_train_vs_eval_max_diff": 0.9567796587944031,
+  "a_unseen_generator": {
+    "generator": "Midjourney",
+    "n": 7500,
+    "recall": 0.0,
+    "roc_auc_vs_real": 0.6303401955555555,
+    "specificity": 1.0,
+    "predicted_ai_rate": 0.0
+  },
+  "b_seen_generators": {
+    "aggregate": {
+      "num_samples": 37500,
+      "threshold": 0.9999974370002747,
+      "accuracy": 0.20130666666666666,
+      "balanced_accuracy": 0.5008166666666667,
+      "roc_auc": 0.9681002888888888,
+      "log_loss": 0.1776304543018341
+    },
+    "per_generator_recall": {
+      "DALL-E3": 0.0,
+      "SD2.1": 0.004,
+      "SD3": 0.002533333333333333,
+      "SDXL": 0.0
+    },
+    "real_specificity": 1.0,
+    "mean_per_generator_roc_auc": 0.9681002888888889,
+    "min_per_generator_roc_auc": 0.9475862666666666
+  },
+  "c_overall_excluding_held_out": {
+    "num_samples": 37500,
+    "threshold": 0.9999974370002747,
+    "accuracy": 0.20130666666666666,
+    "balanced_accuracy": 0.5008166666666667,
+    "roc_auc": 0.9681002888888888,
+    "log_loss": 0.1776304543018341
+  },
+  "c_overall": {
+    "num_samples": 45000,
+    "threshold": 0.9999974370002747,
+    "accuracy": 0.16775555555555555,
+    "balanced_accuracy": 0.5006533333333333,
+    "roc_auc": 0.9005482702222222,
+    "log_loss": 0.4339579939842224
+  },
+  "c_overall_including_all_generators": {
+    "num_samples": 45000,
+    "threshold": 0.9999974370002747,
+    "accuracy": 0.16775555555555555,
+    "balanced_accuracy": 0.5006533333333333,
+    "roc_auc": 0.9005482702222222,
+    "log_loss": 0.4339579939842224
+  },
+  "BN_EVAL_BUG": {
+    "trainer_val_epoch_uses": "model.train(False) -> BatchNorm batch statistics",
+    "historical_checkpoint_train_vs_eval_max_abs_diff": 1.0,
+    "this_arm": "model.eval() before every score; diff reported per run",
+    "unpatched_because": "repo is out of scope; left untouched"
+  },
+  "environment": {
+    "platform": "Linux-7.3.8-300.fc45.x86_64-x86_64-with-glibc2.44",
+    "python": "3.14.7",
+    "device": "cpu",
+    "threads": 4,
+    "software": {
+      "python": "3.14.7",
+      "platform": "Linux-7.3.8-300.fc45.x86_64-x86_64-with-glibc2.44",
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "torch": "2.14.0+cu132",
+      "torchvision": "0.29.0+cu132",
+      "sklearn": "1.9.1",
+      "lightgbm": "4.7.0",
+      "xgboost": "3.4.1",
+      "catboost": "1.2.10",
+      "psutil": "7.2.2"
+    },
+    "deterministic_algorithms": true
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "arm": "logo",
+  "held_out_generator": "Midjourney",
+  "seed": 42,
+  "train": {
+    "rows": 35000,
+    "real": 7000,
+    "ai": 28000,
+    "rows_removed_held_out": 7000,
+    "generators": {
+      "DALL-E3": 7000,
+      "Real": 7000,
+      "SD2.1": 7000,
+      "SD3": 7000,
+      "SDXL": 7000
+    }
+  },
+  "validation": {
+    "rows": 7500,
+    "rows_removed_held_out": 1500,
+    "generators": {
+      "DALL-E3": 1500,
+      "Real": 1500,
+      "SD2.1": 1500,
+      "SD3": 1500,
+      "SDXL": 1500
+    }
+  },
+  "canonical_generator_source": {
+    "manifest_train_ids": 42000,
+    "manifest_splits": [
+      "train"
+    ],
+    "test_rows": 45000,
+    "test_image_id_equals_train_image_id_rowwise": false,
+    "test_generator_equals_train_generator_rowwise": false,
+    "test_label_equals_train_label_rowwise": false
+  },
+  "threshold_selection": {
+    "partition": "threshold_sel_2245",
+    "rows_removed_held_out": 455,
+    "generators": {
+      "DALL-E3": 451,
+      "Real": 450,
+      "SD2.1": 454,
+      "SD3": 439,
+      "SDXL": 451
+    }
+  },
+  "integrity": {
+    "train_validation_image_overlap": 0,
+    "held_out_rows_in_train_or_validation": 0,
+    "train_identity_hash_sha256": "5b9907192ee3d16095787fbd29dad52bdbacc828308357cff7bb402d715a2c6d",
+    "validation_identity_hash_sha256": "c6f64801df465b43f0860174b5d318cd38c3694555af81f93b36edf213cd1c74"
+  },
+  "config": {
+    "experiment_id": "forensic_mlp_small_b111_r256_f100_logo_midjourney",
+    "pipeline": "forensic",
+    "resolution": 256,
+    "train_fraction": 1.0,
+    "feature_representation": {
+      "budget": 111
+    },
+    "model_architecture": "tiny_mlp",
+    "model_variant": "small",
+    "model_params": {
+      "hidden_dims": [
+        64,
+        32
+      ],
+      "dropout": 0.2
+    },
+    "optimizer": {
+      "name": "adamw",
+      "lr": 0.001,
+      "weight_decay": 0.0001
+    },
+    "scheduler": {
+      "name": "reduce_on_plateau",
+      "factor": 0.5,
+      "patience": 4,
+      "min_lr": 1e-06
+    },
+    "batch_size": 128,
+    "max_epochs": 40,
+    "early_stopping": {
+      "patience": 8,
+      "min_delta": 1e-05,
+      "monitor": "val_loss"
+    },
+    "seed": 42,
+    "dataset_version": "defactify_v1",
+    "preprocessing_version": "v2",
+    "validation_protocol": "standard_val",
+    "output_dir": "outputs/logo_midjourney_mlp_small_v1/run",
+    "checkpoint_dir": "outputs/logo_midjourney_mlp_small_v1/run/checkpoints",
+    "use_amp": true,
+    "notes": "TinyMLP-small on 111 forensic features at 256x256.",
+    "group": "forensic_models",
+    "feature_cache_key": "006cc6f22673f6cf",
+    "checkpoint_compatibility_key": "6cff9a70d5f8c5dc"
+  }
+}

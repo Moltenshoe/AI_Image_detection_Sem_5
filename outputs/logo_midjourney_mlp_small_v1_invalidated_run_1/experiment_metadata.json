@@ -1,0 +1,16 @@
+{
+  "arm": "logo",
+  "completed_at": "2026-12-13T21:24:51",
+  "seed": 42,
+  "deterministic_algorithms": true,
+  "grad_clip_max_norm": 1.0,
+  "repeated_run_check": {
+    "identical_setup_run_twice_in_one_process": "bit-identical predictions, same epochs",
+    "note": "seeded immediately before model construction; verified before the arms were run",
+    "script": "tmp bisect: two train_model() calls -> same epochs/best epochs/weights"
+  },
+  "best_checkpoint_sha256": "aefb71d85e8e9ca94c2af75acdd6cdc47335da76bdeb41f176bb0964332ff95b",
+  "scaler_sha256": "7b54f4c36087410621e0a5a4533aee02bf1a1822e09717ab02f9f17499ec2045",
+  "split_definition_sha256": "ce4f33f4f1b2661d3e75dcd67bae82a1bfd5623dcec3d2cadd94a00dcc9576d0",
+  "duration_sec_scoring": 13.9
+}

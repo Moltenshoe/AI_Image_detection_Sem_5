@@ -1,0 +1,7 @@
+{
+  "arm": "logo",
+  "frozen_threshold": 0.7749154269695282,
+  "calibrated": true,
+  "partition": "threshold_slice_2100",
+  "validation_criterion_value": 0.9639880952380953
+}

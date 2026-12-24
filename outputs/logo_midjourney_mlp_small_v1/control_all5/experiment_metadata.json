@@ -1,0 +1,8 @@
+{
+  "arm": "control",
+  "seed": 42,
+  "best_checkpoint_sha256": "91df32e55d69fee69c66a828f9f53af9d89f0a509a8cc184163fb3fa311dee21",
+  "scaler_sha256": "372faca5a4a1505b309fbc83a392ad46f0bf4119aaf656b2480cf6312305e691",
+  "split_definition_sha256": "4e7ad8dde42549ea2cabbdfd923030dd7d161ceec1a3c0ef398acee0110003e8",
+  "duration_sec": 24.4
+}

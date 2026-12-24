@@ -1,0 +1,5 @@
+[logo] train=35000 val=7500 threshold_sel=2245 removed_held_out=7000
+[logo] trained 14 epochs, best_epoch=5 best_val_loss=220.5860 (7.3s)
+[logo] threshold=1.0000 calibrated=False partition_auc=0.4540 val_auc=0.4625 bn_train_eval_diff=nan
+[logo] test overall AUC=0.9005 BA=0.5007 Acc=0.1678
+[logo] Midjourney recall=0.0000 AUC=0.6303 | seen mean AUC=0.9681

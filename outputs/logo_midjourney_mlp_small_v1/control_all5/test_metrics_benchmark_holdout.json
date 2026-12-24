@@ -1,0 +1,78 @@
+{
+  "arm": "control",
+  "frozen_threshold": 0.8148797211079313,
+  "num_samples": 45000,
+  "per_generator": [
+    {
+      "generator_name": "DALL-E3",
+      "label_a": 1,
+      "count": 7500,
+      "accuracy": 0.8426666666666667,
+      "mean_score": 0.8912867234773395,
+      "roc_auc_vs_real": 0.9509463199999998,
+      "pr_auc_vs_real": 0.9522403073588521
+    },
+    {
+      "generator_name": "Midjourney",
+      "label_a": 1,
+      "count": 7500,
+      "accuracy": 0.7925333333333333,
+      "mean_score": 0.8485573957295467,
+      "roc_auc_vs_real": 0.9389531644444444,
+      "pr_auc_vs_real": 0.9389207192978297
+    },
+    {
+      "generator_name": "Real",
+      "label_a": 0,
+      "count": 7500,
+      "accuracy": 0.9277333333333333,
+      "mean_score": 0.17006847217819399,
+      "roc_auc_vs_real": NaN,
+      "pr_auc_vs_real": NaN
+    },
+    {
+      "generator_name": "SD2.1",
+      "label_a": 1,
+      "count": 7500,
+      "accuracy": 0.8498666666666667,
+      "mean_score": 0.9039240995334383,
+      "roc_auc_vs_real": 0.9593026755555555,
+      "pr_auc_vs_real": 0.9474426461655062
+    },
+    {
+      "generator_name": "SD3",
+      "label_a": 1,
+      "count": 7500,
+      "accuracy": 0.9326666666666666,
+      "mean_score": 0.9573061146489655,
+      "roc_auc_vs_real": 0.9823011644444446,
+      "pr_auc_vs_real": 0.982471809149089
+    },
+    {
+      "generator_name": "SDXL",
+      "label_a": 1,
+      "count": 7500,
+      "accuracy": 0.9890666666666666,
+      "mean_score": 0.991601075702409,
+      "roc_auc_vs_real": 0.99419008,
+      "pr_auc_vs_real": 0.9936709457591713
+    }
+  ],
+  "bn_train_vs_eval_max_diff": 0.9960135221481323,
+  "c_overall": {
+    "num_samples": 45000,
+    "threshold": 0.8148797211079313,
+    "accuracy": 0.8890888888888889,
+    "balanced_accuracy": 0.9045466666666666,
+    "roc_auc": 0.965138680888889,
+    "log_loss": 0.2066667526960373
+  },
+  "c_overall_including_all_generators": {
+    "num_samples": 45000,
+    "threshold": 0.8148797211079313,
+    "accuracy": 0.8890888888888889,
+    "balanced_accuracy": 0.9045466666666666,
+    "roc_auc": 0.965138680888889,
+    "log_loss": 0.2066667526960373
+  }
+}

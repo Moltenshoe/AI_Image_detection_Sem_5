@@ -1,0 +1,8 @@
+{
+  "arm": "logo",
+  "seed": 42,
+  "best_checkpoint_sha256": "f8be8e864e08bfc37967d391c22955fa97c5683e058dacabba8769f40ed62d83",
+  "scaler_sha256": "f6231aa5f813b67c5e696a10d34af1306ad3e9bcdb41063c742a54c2fe65b041",
+  "split_definition_sha256": "a2bb8184ae5cf3df21e8179fb978ebe4ce9e169edcb7918ef3e1ee6e0eea98d7",
+  "duration_sec": 22.1
+}

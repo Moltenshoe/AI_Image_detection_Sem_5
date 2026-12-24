@@ -1,0 +1,11 @@
+Frozen threshold|0.7749|0.8149
+Threshold calibrated (LogLoss<ln2)|True|True
+Hold-out overall ROC-AUC|0.9059|0.9651
+Hold-out Balanced Accuracy|0.8391|0.9045
+Hold-out Accuracy|0.7743|0.8891
+Hold-out LogLoss|0.5873|0.2067
+Real specificity|0.9364|0.9277
+Midjourney recall|0.0839|—
+Midjourney ROC-AUC (vs Real)|0.6286|—
+Seen-gen mean ROC-AUC|0.9752|0.9651
+Seen-gen min ROC-AUC|0.9580|0.9390

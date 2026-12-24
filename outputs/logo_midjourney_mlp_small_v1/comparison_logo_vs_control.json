@@ -1,0 +1,128 @@
+{
+  "benchmark": "clean internal hold-out of verified 42k parquet",
+  "summary": [
+    {
+      "metric": "Frozen threshold",
+      "logo": "0.7749",
+      "control": "0.8149"
+    },
+    {
+      "metric": "Threshold calibrated (LogLoss<ln2)",
+      "logo": "True",
+      "control": "True"
+    },
+    {
+      "metric": "Hold-out overall ROC-AUC",
+      "logo": "0.9059",
+      "control": "0.9651"
+    },
+    {
+      "metric": "Hold-out Balanced Accuracy",
+      "logo": "0.8391",
+      "control": "0.9045"
+    },
+    {
+      "metric": "Hold-out Accuracy",
+      "logo": "0.7743",
+      "control": "0.8891"
+    },
+    {
+      "metric": "Hold-out LogLoss",
+      "logo": "0.5873",
+      "control": "0.2067"
+    },
+    {
+      "metric": "Real specificity",
+      "logo": "0.9364",
+      "control": "0.9277"
+    },
+    {
+      "metric": "Midjourney recall",
+      "logo": "0.0839",
+      "control": "\u2014"
+    },
+    {
+      "metric": "Midjourney ROC-AUC (vs Real)",
+      "logo": "0.6286",
+      "control": "\u2014"
+    },
+    {
+      "metric": "Seen-gen mean ROC-AUC",
+      "logo": "0.9752",
+      "control": "0.9651"
+    },
+    {
+      "metric": "Seen-gen min ROC-AUC",
+      "logo": "0.9580",
+      "control": "0.9390"
+    }
+  ],
+  "per_generator": [
+    {
+      "generator": "Real",
+      "logo_roc_auc": null,
+      "control_roc_auc": null,
+      "logo_recall": 0.9364,
+      "control_recall": 0.9277333333333333
+    },
+    {
+      "generator": "SD2.1",
+      "logo_roc_auc": 0.9615154488888888,
+      "control_roc_auc": 0.9593026755555555,
+      "logo_recall": 0.8362666666666667,
+      "control_recall": 0.8498666666666667
+    },
+    {
+      "generator": "SDXL",
+      "logo_roc_auc": 0.9955952177777777,
+      "control_roc_auc": 0.99419008,
+      "logo_recall": 0.9876,
+      "control_recall": 0.9890666666666666
+    },
+    {
+      "generator": "SD3",
+      "logo_roc_auc": 0.9855124622222221,
+      "control_roc_auc": 0.9823011644444446,
+      "logo_recall": 0.9318666666666666,
+      "control_recall": 0.9326666666666666
+    },
+    {
+      "generator": "DALL-E3",
+      "logo_roc_auc": 0.9580200444444443,
+      "control_roc_auc": 0.9509463199999998,
+      "logo_recall": 0.8697333333333334,
+      "control_recall": 0.8426666666666667
+    },
+    {
+      "generator": "Midjourney",
+      "logo_roc_auc": 0.6286458755555555,
+      "control_roc_auc": 0.9389531644444444,
+      "logo_recall": 0.08386666666666667,
+      "control_recall": 0.7925333333333333
+    }
+  ],
+  "arms": {
+    "logo": {
+      "validation": {
+        "num_samples": 7000,
+        "threshold": 0.7749154269695282,
+        "accuracy": 0.9654285714285714,
+        "balanced_accuracy": 0.9585714285714286,
+        "roc_auc": 0.992134630102041,
+        "log_loss": 0.08590381592512131
+      },
+      "threshold": 0.7749154269695282
+    },
+    "control": {
+      "validation": {
+        "num_samples": 8400,
+        "threshold": 0.8148797211079313,
+        "accuracy": 0.9601190476190476,
+        "balanced_accuracy": 0.9495,
+        "roc_auc": 0.9892844387755102,
+        "log_loss": 0.08979447185993195
+      },
+      "threshold": 0.8148797211079313
+    }
+  }
+}

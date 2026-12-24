@@ -1,0 +1,126 @@
+{
+  "arm": "control_all5",
+  "held_out_generator": null,
+  "frozen_threshold": 4.486807295776911e-20,
+  "threshold_selection": {
+    "threshold": 4.486807295776911e-20,
+    "criterion": "balanced_accuracy",
+    "validation_criterion_value": 0.4953333333333333,
+    "split": "validation",
+    "roc_auc_on_partition": 0.48245283950617285,
+    "score_log_loss": 4.13509464263916,
+    "log_loss_at_threshold": 3.1844563484191895,
+    "calibrated": false,
+    "guard": "reject if score LogLoss >= ln(2) (model has not learned the task)",
+    "rows": 2700,
+    "generators": {
+      "DALL-E3": 451,
+      "Midjourney": 455,
+      "Real": 450,
+      "SD2.1": 454,
+      "SD3": 439,
+      "SDXL": 451
+    }
+  },
+  "metrics_full_validation": {
+    "num_samples": 9000,
+    "threshold": 4.486807295776911e-20,
+    "accuracy": 0.7672222222222222,
+    "balanced_accuracy": 0.487,
+    "roc_auc": 0.47317248888888885,
+    "log_loss": 4.2211995124816895
+  },
+  "metrics_threshold_sel": {
+    "num_samples": 2700,
+    "threshold": 4.486807295776911e-20,
+    "accuracy": 0.7737037037037037,
+    "balanced_accuracy": 0.4953333333333333,
+    "roc_auc": 0.48245283950617285,
+    "log_loss": 4.13509464263916
+  },
+  "bn_train_vs_eval_max_diff": NaN,
+  "per_generator": [
+    {
+      "generator_name": "DALL-E3",
+      "label_a": 1,
+      "count": 1500,
+      "accuracy": 0.844,
+      "mean_score": 0.7266448555813103,
+      "roc_auc_vs_real": 0.4035339999999999,
+      "pr_auc_vs_real": 0.44919034613648046
+    },
+    {
+      "generator_name": "Midjourney",
+      "label_a": 1,
+      "count": 1500,
+      "accuracy": 0.9693333333333334,
+      "mean_score": 0.927972509823797,
+      "roc_auc_vs_real": 0.5232202222222222,
+      "pr_auc_vs_real": 0.5121925908632013
+    },
+    {
+      "generator_name": "Real",
+      "label_a": 0,
+      "count": 1500,
+      "accuracy": 0.06666666666666667,
+      "mean_score": 0.8838702011368301,
+      "roc_auc_vs_real": NaN,
+      "pr_auc_vs_real": NaN
+    },
+    {
+      "generator_name": "SD2.1",
+      "label_a": 1,
+      "count": 1500,
+      "accuracy": 0.882,
+      "mean_score": 0.8199244784950906,
+      "roc_auc_vs_real": 0.45645755555555556,
+      "pr_auc_vs_real": 0.4773948887842203
+    },
+    {
+      "generator_name": "SD3",
+      "label_a": 1,
+      "count": 1500,
+      "accuracy": 0.8886666666666667,
+      "mean_score": 0.8332752498753646,
+      "roc_auc_vs_real": 0.4745237777777778,
+      "pr_auc_vs_real": 0.48723077967289047
+    },
+    {
+      "generator_name": "SDXL",
+      "label_a": 1,
+      "count": 1500,
+      "accuracy": 0.9526666666666667,
+      "mean_score": 0.9115596569353475,
+      "roc_auc_vs_real": 0.5081268888888889,
+      "pr_auc_vs_real": 0.5040473239373456
+    }
+  ],
+  "real_vs_ai": {
+    "real": {
+      "count": 1500,
+      "accuracy": 0.06666666666666667,
+      "error_rate": 0.9333333333333333,
+      "score_stats": {
+        "count": 1500,
+        "mean": 0.8838702011368301,
+        "std": 0.3179417655692363,
+        "median": 1.0,
+        "q25": 1.0,
+        "q75": 1.0
+      }
+    },
+    "ai": {
+      "count": 7500,
+      "accuracy": 0.9073333333333333,
+      "error_rate": 0.09266666666666666,
+      "score_stats": {
+        "count": 7500,
+        "mean": 0.8438753501421821,
+        "std": 0.3604330529353409,
+        "median": 1.0,
+        "q25": 1.0,
+        "q75": 1.0
+      }
+    }
+  }
+}

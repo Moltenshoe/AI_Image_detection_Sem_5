@@ -1,11 +1,3 @@
-"""Independent One-Click Multi-Experiment Training Runner for the RGB Pipeline.
-
-Designed for direct execution via VS Code's "Run Python File" button (no CLI args
-required) or via CLI flags. Executes all configured RGB experiments sequentially
-with strict RAM, VRAM, and CPU thread safeguards, bounded DataLoader workers,
-atomic checkpointing, safe resumption, 3-way validation reconciliation, and
-Block 4 / Late-Fusion compatible outputs.
-"""
 
 from __future__ import annotations
 

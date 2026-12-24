@@ -1,0 +1,10 @@
+[LOGO] reloaded frozen threshold = 0.5000000000320158 (0.3s)
+Traceback (most recent call last):
+  File "/tmp/logo_resume.py", line 12, in <module>
+    test_metrics = m.evaluate_test(model, val['threshold'], s['feature_names'])
+  File "/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor/outputs/logo_midjourney_mlp_small_v1/logo_midjourney_mlp_small.py", line 626, in evaluate_test
+    "test_feature_source": {"cache_npz": str(cache_path.relative_to(PROJECT_ROOT)),
+                                             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/moltenshoe/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py", line 490, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: 'outputs/phase7_test_evaluation_v1/feature_cache/forensic_test_r256_all111.npz' is not in the subpath of '/home/moltenshoe/Desktop/ArchFiles/UBUNTU_FILES/projects/Minor'
